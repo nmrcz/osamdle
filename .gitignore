@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+client/node_modules/
+client/dist/
+server/node_modules/
+server/dist/
+server/coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
