@@ -1,7 +1,31 @@
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import './App.css'
 
-type AssetType = 'sign' | 'bench' | 'table' | 'light' | 'bin' | 'bollard' | 'bikeRack'
+type AssetType =
+  | 'bench'
+  | 'bikeRack'
+  | 'bollard'
+  | 'drinkingFountain'
+  | 'fireFixture'
+  | 'flagPole'
+  | 'light'
+  | 'litterContainer'
+  | 'phone'
+  | 'plaque'
+  | 'prefabCurbing'
+  | 'sign'
+  | 'sportsFixture'
+  | 'statueArt'
+  | 'table'
+  | 'utilityPoint'
+  | 'fenceLine'
+  | 'sportsFixtureLine'
+  | 'utilityLine'
+  | 'bedsPolygon'
+  | 'bleachersPolygon'
+  | 'hydroFeaturesPolygon'
+  | 'playgroundsPolygon'
+  | 'sportsFixturesPolygon'
 
 type Asset = {
   id: string
@@ -12,52 +36,194 @@ type Asset = {
   coordinates: string
 }
 
-type ApiState = 'checking' | 'online' | 'offline'
-
-const assetTypes: { id: AssetType; label: string; short: string; color: string }[] = [
-  { id: 'sign', label: 'Signs', short: 'SI', color: '#b84b3c' },
-  { id: 'bench', label: 'Benches', short: 'BE', color: '#347c67' },
-  { id: 'table', label: 'Tables', short: 'TA', color: '#6f65a5' },
-  { id: 'light', label: 'Light fixtures', short: 'LI', color: '#bd8b2f' },
-  { id: 'bin', label: 'Waste bins', short: 'WB', color: '#39819a' },
-  { id: 'bollard', label: 'Bollards', short: 'BO', color: '#707b45' },
-  { id: 'bikeRack', label: 'Bike racks', short: 'BR', color: '#b46739' },
+const assetTypes: { id: AssetType; label: string; short: string; color: string; icon: string }[] = [
+  { id: 'bench', label: 'Benches', short: 'BE', color: '#00a884', icon: '/assets/bench.png' },
+  { id: 'bikeRack', label: 'Bike Racks', short: 'BR', color: '#ef00bd', icon: '/assets/bike-racks.png' },
+  { id: 'bollard', label: 'Bollards', short: 'BO', color: '#ffac00', icon: '/assets/bollard.png' },
+  { id: 'drinkingFountain', label: 'Drinking Fountains', short: 'DF', color: '#087bea', icon: '/assets/drinking-fountain.png' },
+  { id: 'fireFixture', label: 'Fire Fixtures', short: 'FF', color: '#ff0000', icon: '/assets/fire-fixture.png' },
+  { id: 'flagPole', label: 'Flag Poles', short: 'FP', color: '#0878ed', icon: '/assets/flag-pole.png' },
+  { id: 'light', label: 'Light Fixtures', short: 'LI', color: '#b600f2', icon: '/assets/light-fixture.png' },
+  { id: 'litterContainer', label: 'Litter Containers', short: 'LC', color: '#41ef00', icon: '/assets/litter-container.png' },
+  { id: 'phone', label: 'Phones', short: 'PH', color: '#4d5960', icon: '/assets/phones.png' },
+  { id: 'plaque', label: 'Plaques', short: 'PL', color: '#ed00bd', icon: '/assets/plaques.png' },
+  { id: 'prefabCurbing', label: 'Prefab Curbing', short: 'PC', color: '#ef00bd', icon: '/assets/prefab-curbing.png' },
+  { id: 'sign', label: 'Signs', short: 'SI', color: '#ffed00', icon: '/assets/signs.png' },
+  { id: 'sportsFixture', label: 'Sports Fixtures', short: 'SF', color: '#ff0000', icon: '/assets/sports-fixture.png' },
+  { id: 'statueArt', label: 'Statue Art', short: 'SA', color: '#ed00bd', icon: '/assets/statues-art.png' },
+  { id: 'table', label: 'Tables', short: 'TA', color: '#41df00', icon: '/assets/tables.png' },
+  { id: 'utilityPoint', label: 'Utility Points', short: 'UP', color: '#ff0000', icon: '/assets/utility-point.png' },
+  { id: 'fenceLine', label: 'Fence (Line)', short: 'FE', color: '#a855c4', icon: '/assets/fence-line.svg' },
+  { id: 'sportsFixtureLine', label: 'Sports Fixtures (Line)', short: 'SL', color: '#ff6418', icon: '/assets/sports-fixture-line.svg' },
+  { id: 'utilityLine', label: 'Utility Lines (Line)', short: 'UL', color: '#ff0000', icon: '/assets/utility-line.svg' },
+  { id: 'bedsPolygon', label: 'Beds (Polygon)', short: 'BD', color: '#00a884', icon: '/assets/beds-polygon.svg' },
+  { id: 'bleachersPolygon', label: 'Bleachers (Polygon)', short: 'BL', color: '#ffb400', icon: '/assets/bleachers.png' },
+  { id: 'hydroFeaturesPolygon', label: 'Hydro Features (Polygon)', short: 'HY', color: '#69c5df', icon: '/assets/hydro-features-polygon.svg' },
+  { id: 'playgroundsPolygon', label: 'Playgrounds (Polygon)', short: 'PG', color: '#f05acb', icon: '/assets/playgrounds-polygon.svg' },
+  { id: 'sportsFixturesPolygon', label: 'Sports Fixtures (Polygon)', short: 'SP', color: '#0058b8', icon: '/assets/sports-fixtures-polygon.svg' },
 ]
+
+const pinIconScales: Partial<Record<AssetType, number>> = {
+  bench: 1.22,
+  bikeRack: 1.23,
+  bollard: 1.23,
+  drinkingFountain: 1.22,
+  fireFixture: 1.22,
+  flagPole: 1.22,
+  light: 1.21,
+  litterContainer: 1.21,
+  phone: 1.22,
+  plaque: 1.22,
+  prefabCurbing: 1.23,
+  sign: 1.26,
+  sportsFixture: 1.23,
+  statueArt: 1.22,
+  table: 1.23,
+  utilityPoint: 1.21,
+  bleachersPolygon: 1.46,
+}
 
 const demoAssets: Asset[] = [
-  { id: 'SI-014', type: 'sign', name: 'Pathway direction sign', x: 50, y: 38, coordinates: '53.631024°N 113.556041°W' },
-  { id: 'BE-008', type: 'bench', name: 'Park bench', x: 42, y: 51, coordinates: '53.630941°N 113.555822°W' },
-  { id: 'LI-022', type: 'light', name: 'Path light', x: 34, y: 45, coordinates: '53.631127°N 113.555603°W' },
-  { id: 'TA-003', type: 'table', name: 'Picnic table', x: 47, y: 62, coordinates: '53.630785°N 113.555957°W' },
-  { id: 'SI-015', type: 'sign', name: 'Park entrance sign', x: 24, y: 35, coordinates: '53.631103°N 113.555279°W' },
-  { id: 'WB-006', type: 'bin', name: 'Waste bin', x: 56, y: 53, coordinates: '53.630895°N 113.556171°W' },
-  { id: 'BO-012', type: 'bollard', name: 'Trail bollard', x: 61, y: 42, coordinates: '53.631066°N 113.556317°W' },
-  { id: 'BE-009', type: 'bench', name: 'Trail bench', x: 69, y: 66, coordinates: '53.630707°N 113.556520°W' },
-  { id: 'BR-002', type: 'bikeRack', name: 'Bike rack', x: 75, y: 49, coordinates: '53.630962°N 113.556686°W' },
-  { id: 'LI-023', type: 'light', name: 'Street light', x: 82, y: 37, coordinates: '53.631059°N 113.556832°W' },
-  { id: 'SI-016', type: 'sign', name: 'Parking sign', x: 89, y: 59, coordinates: '53.630831°N 113.557037°W' },
-  { id: 'TA-004', type: 'table', name: 'Picnic table', x: 32, y: 72, coordinates: '53.630623°N 113.555541°W' },
-  { id: 'WB-007', type: 'bin', name: 'Waste bin', x: 18, y: 58, coordinates: '53.630840°N 113.555196°W' },
-  { id: 'BO-013', type: 'bollard', name: 'Path bollard', x: 43, y: 29, coordinates: '53.631232°N 113.555843°W' },
-  { id: 'BE-010', type: 'bench', name: 'Community garden bench', x: 92, y: 31, coordinates: '53.631151°N 113.557118°W' },
-  { id: 'BR-003', type: 'bikeRack', name: 'Community bike rack', x: 13, y: 42, coordinates: '53.631025°N 113.555081°W' },
-  { id: 'LI-024', type: 'light', name: 'Park light', x: 65, y: 73, coordinates: '53.630613°N 113.556411°W' },
-  { id: 'SI-017', type: 'sign', name: 'Trail information sign', x: 78, y: 78, coordinates: '53.630526°N 113.556755°W' },
-  { id: 'TA-005', type: 'table', name: 'Picnic table', x: 56, y: 27, coordinates: '53.631258°N 113.556172°W' },
-  { id: 'WB-008', type: 'bin', name: 'Waste bin', x: 36, y: 57, coordinates: '53.630858°N 113.555645°W' },
-  { id: 'BO-014', type: 'bollard', name: 'Trail bollard', x: 85, y: 69, coordinates: '53.630685°N 113.556926°W' },
-  { id: 'BE-011', type: 'bench', name: 'Garden bench', x: 27, y: 26, coordinates: '53.631267°N 113.555405°W' },
+  { id: 'BE-001', type: 'bench', name: 'Park bench', x: 53.77, y: 42.97, coordinates: '53.631024°N 113.556041°W' },
+  { id: 'BR-001', type: 'bikeRack', name: 'Trail bike rack', x: 58.31, y: 13.15, coordinates: '53.630941°N 113.555822°W' },
+  { id: 'BO-001', type: 'bollard', name: 'Pathway bollard', x: 42.15, y: 60.16, coordinates: '53.631127°N 113.555603°W' },
+  { id: 'DF-001', type: 'drinkingFountain', name: 'Park drinking fountain', x: 36.62, y: 46.35, coordinates: '53.630785°N 113.555957°W' },
+  { id: 'FF-001', type: 'fireFixture', name: 'Fire fixture', x: 74.92, y: 83.85, coordinates: '53.631103°N 113.555279°W' },
+  { id: 'FP-001', type: 'flagPole', name: 'Park flag pole', x: 49.38, y: 63.28, coordinates: '53.630895°N 113.556171°W' },
+  { id: 'LI-001', type: 'light', name: 'Path light fixture', x: 49.92, y: 31.38, coordinates: '53.631066°N 113.556317°W' },
+  { id: 'LC-001', type: 'litterContainer', name: 'Park litter container', x: 52.77, y: 61.07, coordinates: '53.630707°N 113.556520°W' },
+  { id: 'PH-001', type: 'phone', name: 'Emergency phone', x: 83.92, y: 33.2, coordinates: '53.630962°N 113.556686°W' },
+  { id: 'PL-001', type: 'plaque', name: 'Park information plaque', x: 54.3, y: 80.6, coordinates: '53.631059°N 113.556832°W' },
+  { id: 'PC-001', type: 'prefabCurbing', name: 'Garden prefab curbing', x: 70.3, y: 17.45, coordinates: '53.630831°N 113.557037°W' },
+  { id: 'SI-001', type: 'sign', name: 'Pathway direction sign', x: 78.69, y: 22.14, coordinates: '53.630623°N 113.555541°W' },
+  { id: 'SF-001', type: 'sportsFixture', name: 'Court sports fixture', x: 70.38, y: 47, coordinates: '53.630840°N 113.555196°W' },
+  { id: 'SA-001', type: 'statueArt', name: 'Garden statue art', x: 46.62, y: 41.67, coordinates: '53.631232°N 113.555843°W' },
+  { id: 'TA-001', type: 'table', name: 'Picnic table', x: 66.15, y: 90.23, coordinates: '53.631151°N 113.557118°W' },
+  { id: 'UP-001', type: 'utilityPoint', name: 'Utility access point', x: 62.46, y: 38.28, coordinates: '53.631025°N 113.555081°W' },
+  { id: 'FE-001', type: 'fenceLine', name: 'Garden fence line', x: 5.62, y: 14.06, coordinates: '53.630613°N 113.556411°W' },
+  { id: 'SL-001', type: 'sportsFixtureLine', name: 'Court fixture line', x: 72.3, y: 47.9, coordinates: '53.630526°N 113.556755°W' },
+  { id: 'UL-001', type: 'utilityLine', name: 'Underground utility line', x: 55.38, y: 89.2, coordinates: '53.631258°N 113.556172°W' },
+  { id: 'BD-001', type: 'bedsPolygon', name: 'Flower bed', x: 57.77, y: 63.8, coordinates: '53.630858°N 113.555645°W' },
+  { id: 'BL-001', type: 'bleachersPolygon', name: 'Sports field bleachers', x: 63, y: 34, coordinates: '53.630685°N 113.556926°W' },
+  { id: 'HY-001', type: 'hydroFeaturesPolygon', name: 'Pond feature', x: 34.2, y: 48.5, coordinates: '53.630576°N 113.555245°W' },
+  { id: 'PG-001', type: 'playgroundsPolygon', name: 'Playground area', x: 70.6, y: 67.5, coordinates: '53.631251°N 113.556568°W' },
+  { id: 'SP-001', type: 'sportsFixturesPolygon', name: 'Sports fixture area', x: 57.9, y: 65, coordinates: '53.631012°N 113.557002°W' },
 ]
 
-const distressByType: Record<AssetType, string[]> = {
+const geometryTypes: AssetType[] = [
+  'fenceLine',
+  'sportsFixtureLine',
+  'utilityLine',
+  'bedsPolygon',
+  'hydroFeaturesPolygon',
+  'playgroundsPolygon',
+  'sportsFixturesPolygon',
+]
+
+type GeometryPoint = { x: number; y: number }
+type MapGeometry = { kind: 'line' | 'polygon'; shapes: GeometryPoint[][] }
+type MapGeometries = Partial<Record<AssetType, MapGeometry>>
+
+const geometryStorageKey = 'osamdle-map-geometries'
+const fenceGeometryStorageKey = 'osamdle-fence-geometry'
+const sportsFixtureLineStorageKey = 'osamdle-sports-fixture-line-geometry'
+const utilityLineStorageKey = 'osamdle-utility-line-geometry'
+
+const defaultGeometries: MapGeometries = {
+  fenceLine: { kind: 'line', shapes: [[{ x: 1075, y: 158 }, { x: 1032, y: 215 }, { x: 1002, y: 278 }, { x: 993, y: 328 }, { x: 1001, y: 376 }, { x: 1012, y: 432 }, { x: 1055, y: 468 }, { x: 1060, y: 500 }, { x: 1060, y: 530 }, { x: 1050, y: 558 }, { x: 1030, y: 590 }, { x: 996, y: 611 }, { x: 962, y: 632 }, { x: 928, y: 653 }, { x: 894, y: 674 }, { x: 879, y: 693 }]] },
+  utilityLine: { kind: 'line', shapes: [[
+    { x: 624, y: 154 }, { x: 607, y: 127 }, { x: 615, y: 101 }, { x: 640, y: 79 },
+    { x: 678, y: 61 }, { x: 725, y: 51 }, { x: 775, y: 52 }, { x: 825, y: 63 },
+    { x: 867, y: 81 }, { x: 896, y: 105 }, { x: 905, y: 132 }, { x: 893, y: 160 },
+    { x: 870, y: 185 }, { x: 834, y: 205 }, { x: 790, y: 218 }, { x: 744, y: 225 },
+    { x: 700, y: 220 }, { x: 661, y: 202 }, { x: 635, y: 179 },
+  ]] },
+  sportsFixtureLine: { kind: 'line', shapes: [[
+    { x: 938.3, y: 62.92 }, { x: 983.1, y: 87.93 }, { x: 1035.9, y: 120.62 }, { x: 1001.26, y: 195.68 },
+    { x: 956.61, y: 178.93 }, { x: 920.08, y: 162.14 }, { x: 887.18, y: 152.47 }, { x: 823.61, y: 135.13 },
+    { x: 758.13, y: 139.74 }, { x: 705.82, y: 169.23 }, { x: 645.87, y: 202.26 }, { x: 608.88, y: 150.73 },
+    { x: 594.21, y: 78.63 }, { x: 678, y: 33.25 }, { x: 797.38, y: 24.87 }, { x: 891.64, y: 50.48 },
+  ]] },
+  bedsPolygon: { kind: 'polygon', shapes: [
+    [{ x: 458, y: 514 }, { x: 479, y: 501 }, { x: 511, y: 515 }, { x: 533, y: 528 }, { x: 555, y: 542 }, { x: 570, y: 553 }, { x: 556, y: 571 }, { x: 541, y: 590 }, { x: 510, y: 589 }, { x: 489, y: 578 }, { x: 466, y: 568 }, { x: 442, y: 539 }],
+  ] },
+  hydroFeaturesPolygon: { kind: 'polygon', shapes: [[
+    { x: 324, y: 169 }, { x: 350, y: 145 }, { x: 381, y: 137 }, { x: 415, y: 140 }, { x: 455, y: 143 }, { x: 488, y: 163 }, { x: 519, y: 180 }, { x: 546, y: 195 }, { x: 569, y: 218 }, { x: 572, y: 246 }, { x: 576, y: 277 }, { x: 551, y: 298 }, { x: 535, y: 326 }, { x: 518, y: 355 }, { x: 514, y: 386 }, { x: 535, y: 412 }, { x: 554, y: 437 }, { x: 585, y: 457 }, { x: 606, y: 489 }, { x: 621, y: 511 }, { x: 607, y: 545 }, { x: 594, y: 570 }, { x: 578, y: 601 }, { x: 547, y: 614 }, { x: 509, y: 610 }, { x: 469, y: 606 }, { x: 440, y: 589 }, { x: 409, y: 574 }, { x: 374, y: 557 }, { x: 340, y: 541 }, { x: 324, y: 509 }, { x: 310, y: 481 }, { x: 310, y: 449 }, { x: 315, y: 417 }, { x: 321, y: 376 }, { x: 303, y: 346 }, { x: 310, y: 308 }, { x: 317, y: 273 }, { x: 300, y: 237 }, { x: 309, y: 203 }, { x: 312, y: 188 }, { x: 317, y: 178 },
+  ]] },
+  playgroundsPolygon: { kind: 'polygon', shapes: [[{ x: 1094, y: 234 }, { x: 1121, y: 228 }, { x: 1162, y: 237 }, { x: 1178, y: 260 }, { x: 1166, y: 285 }, { x: 1161, y: 320 }, { x: 1141, y: 346 }, { x: 1107, y: 339 }, { x: 1070, y: 331 }, { x: 1078, y: 296 }, { x: 1069, y: 274 }, { x: 1081, y: 250 }]] },
+  sportsFixturesPolygon: { kind: 'polygon', shapes: [[{ x: 610, y: 86 }, { x: 682, y: 47 }, { x: 796, y: 39 }, { x: 888, y: 64 }, { x: 933, y: 76 }, { x: 976, y: 100 }, { x: 1018, y: 126 }, { x: 994, y: 178 }, { x: 962, y: 166 }, { x: 925, y: 149 }, { x: 891, y: 139 }, { x: 825, y: 121 }, { x: 754, y: 126 }, { x: 699, y: 157 }, { x: 650, y: 184 }, { x: 622, y: 145 }]] },
+}
+
+const distressByType: Partial<Record<AssetType, string[]>> = {
   sign: ['Rusting', 'Deformation (bent)', 'Paint peeling', 'Loose connections / missing parts'],
   bench: ['Rot or decay', 'Cracked or broken slats', 'Loose connections', 'Surface finish deterioration'],
   table: ['Rot or decay', 'Cracked or broken surface', 'Loose connections', 'Surface finish deterioration'],
   light: ['Not functioning', 'Damage to fixture or lens', 'Corrosion', 'Loose connection'],
-  bin: ['Damage to body or lid', 'Corrosion', 'Loose connection', 'Missing parts'],
+  litterContainer: ['Damage to body or lid', 'Corrosion', 'Loose connection', 'Missing parts'],
   bollard: ['Deformation (bent)', 'Corrosion', 'Loose connection', 'Paint peeling'],
   bikeRack: ['Deformation (bent)', 'Corrosion', 'Loose connection', 'Missing parts'],
 }
+
+function MapAssetGeometries({
+  visibleAssets,
+  selectedAsset,
+  onSelect,
+  geometries,
+}: {
+  visibleAssets: Asset[]
+  selectedAsset: Asset
+  onSelect: (asset: Asset) => void
+  geometries: MapGeometries
+}) {
+  return (
+    <svg
+      className="map-geometries"
+      viewBox="0 0 1300 768"
+      preserveAspectRatio="none"
+      aria-label="Map asset geometries"
+    >
+      {visibleAssets.filter((asset) => geometryTypes.includes(asset.type)).map((asset) => {
+        const geometry = geometries[asset.type]
+        if (!geometry) return null
+        const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
+        const isSelected = asset.id === selectedAsset.id
+        return (
+          <g
+            className={`map-geometry map-geometry--${geometry.kind} map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}`}
+            key={asset.id}
+            style={{ '--geometry-color': type.color } as CSSProperties}
+            role="button"
+            tabIndex={0}
+            aria-label={`${asset.id}, ${asset.name}`}
+            aria-pressed={isSelected}
+            onClick={() => onSelect(asset)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                onSelect(asset)
+              }
+            }}
+          >
+            {geometry.shapes.map((points, shapeIndex) => {
+              const pointString = points.map(({ x, y }) => `${x},${y}`).join(' ')
+              const Shape = geometry.kind === 'polygon' ? 'polygon' : 'polyline'
+              return (
+                <g key={shapeIndex}>
+                  <Shape
+                    className="map-geometry-shape"
+                    points={pointString}
+                  />
+                </g>
+              )
+            })}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+const generalDistress = ['Damage or deterioration', 'Loose connections / missing parts', 'Surface condition', 'Not functioning']
 
 const severityOptions = ['No value', 'Low', 'Moderate', 'High', 'Not observed']
 
@@ -182,80 +348,120 @@ function MapBackdrop() {
 }
 
 function AssetIllustration({ type }: { type: AssetType }) {
-  const common = { fill: 'none', stroke: '#294c46', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  const assetType = assetTypes.find((item) => item.id === type)
+  if (!assetType) throw new Error(`Unknown asset type: ${type}`)
 
-  return (
-    <svg className={`asset-illustration asset-illustration--${type}`} viewBox="0 0 360 170" role="img" aria-label={`${assetTypes.find((item) => item.id === type)?.label} training illustration`}>
-      <rect width="360" height="170" rx="14" fill="#e9eee7" />
-      <circle cx="277" cy="44" r="22" fill="#f3f1df" />
-      <path d="M0 129c57-23 96-9 145-18 59-10 122 1 215-16v75H0z" fill="#d5ddcb" />
-      <path d="M26 139h308" stroke="#bdcbb9" strokeWidth="3" strokeLinecap="round" />
-      {type === 'sign' && (
-        <g {...common}>
-          <path d="M177 129V42" strokeWidth="9" />
-          <path d="M128 43h99v51h-99z" fill="#f7f7ef" strokeWidth="4" />
-          <path d="M140 57h71M140 68h53M140 79h62" stroke="#53766a" strokeWidth="4" />
-          <path d="M171 129h25" strokeWidth="6" />
-        </g>
-      )}
-      {type === 'bench' && (
-        <g {...common} strokeWidth="7">
-          <path d="M121 76h116M121 91h116M121 106h116" />
-          <path d="M135 76l-8 49M223 76l9 49M132 106l-5 24M222 106l10 24" />
-          <path d="M118 131h24M215 131h26" strokeWidth="5" />
-        </g>
-      )}
-      {type === 'table' && (
-        <g {...common} strokeWidth="7">
-          <path d="M113 70h134v18H113z" fill="#9c8058" />
-          <path d="M131 92h98M137 92l-13 37M223 92l14 37M106 104h47M207 104h47" />
-          <path d="M120 131h26M224 131h26" strokeWidth="5" />
-        </g>
-      )}
-      {type === 'light' && (
-        <g {...common}>
-          <path d="M181 130V48q0-24 23-24h25" strokeWidth="8" />
-          <path d="M216 30h25l13 17h-45z" fill="#f6d37e" strokeWidth="4" />
-          <path d="M249 48l10 22" stroke="#d9b866" strokeWidth="3" />
-          <path d="M166 131h31" strokeWidth="6" />
-        </g>
-      )}
-      {type === 'bin' && (
-        <g {...common}>
-          <path d="M144 61h72l-7 69h-58z" fill="#71968a" strokeWidth="4" />
-          <path d="M137 54h86M157 47h46v7M163 75v42M179 75v42M195 75v42" strokeWidth="5" />
-          <path d="M153 131h56" strokeWidth="5" />
-        </g>
-      )}
-      {type === 'bollard' && (
-        <g {...common}>
-          <path d="M164 129l6-70h30l7 70z" fill="#d7b76b" strokeWidth="4" />
-          <path d="M168 78h34M166 97h37M160 130h50" strokeWidth="5" />
-          <path d="M176 63h18" stroke="#f8f2d9" strokeWidth="4" />
-        </g>
-      )}
-      {type === 'bikeRack' && (
-        <g {...common}>
-          <path d="M117 129V89a63 63 0 0 1 126 0v40M117 129h24M219 129h24" strokeWidth="8" />
-          <path d="M139 129v-39a41 41 0 0 1 82 0v39" stroke="#78a08b" strokeWidth="6" />
-          <path d="M108 132h153" strokeWidth="5" />
-        </g>
-      )}
-      <text x="20" y="27" fill="#71837b" fontSize="10" fontWeight="700" letterSpacing="1.6">TRAINING ILLUSTRATION</text>
-    </svg>
-  )
+  return <img className="asset-illustration" src={assetType.icon} alt={`${assetType.label} icon`} />
+}
+
+function isStoredGeometry(value: unknown): value is MapGeometries {
+  if (!value || typeof value !== 'object') return false
+  const geometries = value as Record<string, unknown>
+  return geometryTypes.every((type) => {
+    const geometry = geometries[type]
+    if (geometry === undefined) return true
+    if (!geometry || typeof geometry !== 'object') return false
+    const candidate = geometry as { kind?: unknown; shapes?: unknown }
+    if (!Array.isArray(candidate.shapes) || (candidate.kind !== 'line' && candidate.kind !== 'polygon')) return false
+    return candidate.shapes.every((shape: unknown) =>
+      Array.isArray(shape)
+      && shape.length >= (candidate.kind === 'polygon' ? 3 : 2)
+      && shape.every((point: unknown) =>
+        point !== null
+        && typeof point === 'object'
+        && Number.isFinite((point as GeometryPoint).x)
+        && Number.isFinite((point as GeometryPoint).y),
+      ),
+    )
+  })
+}
+
+function loadMapGeometries(): MapGeometries {
+  let savedGeometries: MapGeometries = {}
+  let fenceLine = defaultGeometries.fenceLine
+  let sportsFixtureLine = defaultGeometries.sportsFixtureLine
+
+  try {
+    const stored = localStorage.getItem(geometryStorageKey)
+    if (stored) {
+      const parsed: unknown = JSON.parse(stored)
+      if (isStoredGeometry(parsed)) savedGeometries = parsed
+      else console.error('Saved map geometry data is invalid; using the default geometries.')
+    }
+  } catch (error) {
+    console.error('Could not read saved map geometries.', error)
+  }
+
+  sportsFixtureLine = savedGeometries.sportsFixtureLine ?? defaultGeometries.sportsFixtureLine
+
+  try {
+    const storedFence = localStorage.getItem(fenceGeometryStorageKey)
+    if (storedFence) {
+      const parsed: unknown = JSON.parse(storedFence)
+      const candidate = { fenceLine: parsed }
+      if (isStoredGeometry(candidate) && candidate.fenceLine) {
+        fenceLine = candidate.fenceLine
+      } else {
+        console.error('Saved fence geometry data is invalid; using the default fence line.')
+      }
+    }
+  } catch (error) {
+    console.error('Could not read saved fence geometry.', error)
+  }
+
+  try {
+    const storedSportsFixtureLine = localStorage.getItem(sportsFixtureLineStorageKey)
+    if (storedSportsFixtureLine) {
+      const parsed: unknown = JSON.parse(storedSportsFixtureLine)
+      const candidate = { sportsFixtureLine: parsed }
+      if (isStoredGeometry(candidate) && candidate.sportsFixtureLine) {
+        sportsFixtureLine = candidate.sportsFixtureLine
+      } else {
+        console.error('Saved sports fixture line geometry is invalid; using the default sports fixture line.')
+      }
+    }
+  } catch (error) {
+    console.error('Could not read saved sports fixture line geometry.', error)
+  }
+
+  let utilityLine = savedGeometries.utilityLine ?? defaultGeometries.utilityLine
+  try {
+    const storedUtilityLine = localStorage.getItem(utilityLineStorageKey)
+    if (storedUtilityLine) {
+      const parsed: unknown = JSON.parse(storedUtilityLine)
+      const candidate = { utilityLine: parsed }
+      if (isStoredGeometry(candidate) && candidate.utilityLine) {
+        utilityLine = candidate.utilityLine
+      } else {
+        console.error('Saved utility line geometry is invalid; using the default utility line.')
+      }
+    }
+  } catch (error) {
+    console.error('Could not read saved utility line geometry.', error)
+  }
+
+  const savedBeds = savedGeometries.bedsPolygon
+  return {
+    ...defaultGeometries,
+    ...savedGeometries,
+    fenceLine,
+    sportsFixtureLine,
+    utilityLine,
+    bedsPolygon: savedBeds
+      ? { ...savedBeds, shapes: savedBeds.shapes.slice(-1) }
+      : defaultGeometries.bedsPolygon,
+  }
 }
 
 function App() {
-  const [apiState, setApiState] = useState<ApiState>('checking')
   const [selectedId, setSelectedId] = useState(demoAssets[0].id)
   const [filterType, setFilterType] = useState<AssetType | 'all'>('all')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
+  const [geometries] = useState<MapGeometries>(loadMapGeometries)
   const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>({})
   const [savedIds, setSavedIds] = useState<string[]>([])
   const [photo, setPhoto] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState('')
-  const [zoom, setZoom] = useState(1)
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
@@ -264,33 +470,6 @@ function App() {
     [filterType],
   )
   const assetAssessment = assessments[selectedAsset.id] ?? {}
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    async function checkApi() {
-      try {
-        const response = await fetch('/api/health', { signal: controller.signal })
-        if (!response.ok) throw new Error(`API responded with status ${response.status}`)
-        const health: unknown = await response.json()
-        if (
-          typeof health !== 'object' ||
-          health === null ||
-          !('status' in health) ||
-          health.status !== 'ok'
-        ) {
-          throw new Error('API reported an unhealthy status')
-        }
-        setApiState('online')
-      } catch (error) {
-        if (error instanceof Error && error.name === 'AbortError') return
-        setApiState('offline')
-      }
-    }
-
-    void checkApi()
-    return () => controller.abort()
-  }, [])
 
   useEffect(() => {
     if (!photo) {
@@ -331,30 +510,18 @@ function App() {
   }
 
   return (
-    <main className="map-app">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Fieldwork home">
-          <span className="brand-mark" aria-hidden="true"><span /></span>
-          <span className="brand-copy"><strong>Fieldwork</strong><small>ASSET TRAINING</small></span>
-        </a>
-        <div className="site-heading">
-          <span className="site-kicker">TRAINING AREA</span>
-          <strong>Willow Creek Park</strong>
-        </div>
-        <div className="topbar-right">
-          <span className={`connection connection--${apiState}`}>
-            <span className="connection-dot" />
-            {apiState === 'online' ? 'Connected' : apiState === 'checking' ? 'Connecting' : 'API offline'}
-          </span>
-          <button className="avatar" type="button" aria-label="Technician profile">T</button>
-        </div>
-      </header>
-
+    <main className="map-app" aria-label="osamdle">
       <section className="map-workspace" aria-label="Asset assessment map">
         <div className="map-stage">
-          <div className="map-zoom" style={{ transform: `scale(${zoom})` }}>
+          <div className="map-zoom">
             <MapBackdrop />
-            {visibleAssets.map((asset) => {
+            <MapAssetGeometries
+              visibleAssets={visibleAssets}
+              selectedAsset={selectedAsset}
+              onSelect={chooseAsset}
+              geometries={geometries}
+            />
+            {visibleAssets.filter((asset) => !geometryTypes.includes(asset.type)).map((asset) => {
               const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
               const isSelected = asset.id === selectedAsset.id
               const isSaved = savedIds.includes(asset.id)
@@ -363,13 +530,18 @@ function App() {
                   className={`map-pin${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}`}
                   key={asset.id}
                   type="button"
-                  style={{ left: `${asset.x}%`, top: `${asset.y}%`, '--pin-color': type.color } as CSSProperties}
+                  style={{
+                    left: `${asset.x}%`,
+                    top: `${asset.y}%`,
+                    '--pin-color': type.color,
+                    '--pin-icon-scale': pinIconScales[asset.type] ?? 1.22,
+                  } as CSSProperties}
                   onClick={() => chooseAsset(asset)}
                   aria-label={`${asset.id}, ${asset.name}${isSaved ? ', assessment saved' : ''}`}
                   aria-pressed={isSelected}
                   title={`${asset.id} · ${asset.name}`}
                 >
-                  <span className="pin-code">{type.short}</span>
+                  <img className="pin-icon" src={type.icon} alt="" draggable={false} />
                   {isSaved && <span className="pin-check" aria-hidden="true">✓</span>}
                 </button>
               )
@@ -391,18 +563,7 @@ function App() {
             </label>
           </div>
 
-          <div className="map-controls" aria-label="Map controls">
-            <button type="button" onClick={() => setZoom((current) => Math.min(1.35, current + 0.1))} aria-label="Zoom in">+</button>
-            <button type="button" onClick={() => setZoom((current) => Math.max(0.85, current - 0.1))} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => setZoom(1)} aria-label="Reset map zoom">⌖</button>
-          </div>
-
           <div className="map-attribution">Illustrative training map · Sample asset locations</div>
-          <div className="map-legend" aria-label="Asset types on map">
-            {assetTypes.map((type) => (
-              <span key={type.id}><i style={{ backgroundColor: type.color }} />{type.label}</span>
-            ))}
-          </div>
         </div>
 
         {!isPanelOpen && (
@@ -455,7 +616,7 @@ function App() {
               <p className="form-helper">Record what you observe. Confirm severity levels and photo requirements in your assessment manual.</p>
 
               <div className="distress-fields">
-                {distressByType[selectedAsset.type].map((distress) => (
+                {(distressByType[selectedAsset.type] ?? generalDistress).map((distress) => (
                   <label className="distress-field" key={distress}>
                     <span>{distress}</span>
                     <span className="select-wrap">

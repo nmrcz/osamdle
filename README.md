@@ -23,10 +23,14 @@ npm run dev
 ```
 
 The React app is served at <http://localhost:5173>. The map is an illustrative,
-fictional training area with sample locations for signs, benches, tables, light
-fixtures, waste bins, bollards, and bike racks. Select a map marker to view its
-asset illustration and example distress form. Assessments and uploaded photos
-are kept in the current browser session only.
+fictional training area with sample locations for benches, bike racks, bollards,
+drinking fountains, fire fixtures, flag poles, light fixtures, litter containers,
+phones, plaques, prefab curbing, signs, sports fixtures, statue art, tables,
+utility points, fence lines, sports fixture lines, utility lines, beds, bleachers,
+hydro features, playgrounds, and polygon sports fixtures.
+Map symbols use transparent backgrounds. Select a marker to view its icon and
+example distress form. Assessments and uploaded photos are kept in the current
+browser session only.
 
 The form labels and severity choices are demo content, not official inspection
 guidance. Replace them with approved asset definitions, severity levels,
