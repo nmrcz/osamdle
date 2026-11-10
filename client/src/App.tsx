@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import './App.css'
 
 type AssetType =
@@ -38,7 +38,7 @@ type Asset = {
 
 const assetTypes: { id: AssetType; label: string; short: string; color: string; icon: string }[] = [
   { id: 'bench', label: 'Benches', short: 'BE', color: '#00a884', icon: '/assets/bench.png' },
-  { id: 'bikeRack', label: 'Bike Racks', short: 'BR', color: '#ef00bd', icon: '/assets/bike-racks.png' },
+  { id: 'bikeRack', label: 'Bike Racks', short: 'BR', color: '#8a2be2', icon: '/assets/bike-racks.png' },
   { id: 'bollard', label: 'Bollards', short: 'BO', color: '#ffac00', icon: '/assets/bollard.png' },
   { id: 'drinkingFountain', label: 'Drinking Fountains', short: 'DF', color: '#087bea', icon: '/assets/drinking-fountain.png' },
   { id: 'fireFixture', label: 'Fire Fixtures', short: 'FF', color: '#ff0000', icon: '/assets/fire-fixture.png' },
@@ -54,7 +54,7 @@ const assetTypes: { id: AssetType; label: string; short: string; color: string; 
   { id: 'table', label: 'Tables', short: 'TA', color: '#41df00', icon: '/assets/tables.png' },
   { id: 'utilityPoint', label: 'Utility Points', short: 'UP', color: '#ff0000', icon: '/assets/utility-point.png' },
   { id: 'fenceLine', label: 'Fence (Line)', short: 'FE', color: '#a855c4', icon: '/assets/fence-line.svg' },
-  { id: 'sportsFixtureLine', label: 'Sports Fixtures (Line)', short: 'SL', color: '#ff6418', icon: '/assets/sports-fixture-line.svg' },
+  { id: 'sportsFixtureLine', label: 'Sports Fixtures (Line)', short: 'SL', color: '#ff7800', icon: '/assets/sports-fixture-line.svg' },
   { id: 'utilityLine', label: 'Utility Lines (Line)', short: 'UL', color: '#ff0000', icon: '/assets/utility-line.svg' },
   { id: 'bedsPolygon', label: 'Beds (Polygon)', short: 'BD', color: '#00a884', icon: '/assets/beds-polygon.svg' },
   { id: 'bleachersPolygon', label: 'Bleachers (Polygon)', short: 'BL', color: '#ffb400', icon: '/assets/bleachers.png' },
@@ -85,26 +85,26 @@ const pinIconScales: Partial<Record<AssetType, number>> = {
 
 const demoAssets: Asset[] = [
   { id: 'BE-001', type: 'bench', name: 'Park bench', x: 53.77, y: 42.97, coordinates: '53.631024°N 113.556041°W' },
-  { id: 'BR-001', type: 'bikeRack', name: 'Trail bike rack', x: 58.31, y: 13.15, coordinates: '53.630941°N 113.555822°W' },
-  { id: 'BO-001', type: 'bollard', name: 'Pathway bollard', x: 42.15, y: 60.16, coordinates: '53.631127°N 113.555603°W' },
+  { id: 'BR-001', type: 'bikeRack', name: 'Trail bike rack', x: 68.693692, y: 13.095238, coordinates: '53.630941°N 113.555822°W' },
+  { id: 'BO-001', type: 'bollard', name: 'Pathway bollard', x: 42.905407, y: 60.60606, coordinates: '53.631127°N 113.555603°W' },
   { id: 'DF-001', type: 'drinkingFountain', name: 'Park drinking fountain', x: 36.62, y: 46.35, coordinates: '53.630785°N 113.555957°W' },
-  { id: 'FF-001', type: 'fireFixture', name: 'Fire fixture', x: 74.92, y: 83.85, coordinates: '53.631103°N 113.555279°W' },
+  { id: 'FF-001', type: 'fireFixture', name: 'Fire fixture', x: 76.745495, y: 86.363638, coordinates: '53.631103°N 113.555279°W' },
   { id: 'FP-001', type: 'flagPole', name: 'Park flag pole', x: 49.38, y: 63.28, coordinates: '53.630895°N 113.556171°W' },
   { id: 'LI-001', type: 'light', name: 'Path light fixture', x: 49.92, y: 31.38, coordinates: '53.631066°N 113.556317°W' },
   { id: 'LC-001', type: 'litterContainer', name: 'Park litter container', x: 52.77, y: 61.07, coordinates: '53.630707°N 113.556520°W' },
-  { id: 'PH-001', type: 'phone', name: 'Emergency phone', x: 83.92, y: 33.2, coordinates: '53.630962°N 113.556686°W' },
+  { id: 'PH-001', type: 'phone', name: 'Emergency phone', x: 86.036035, y: 34.415585, coordinates: '53.630962°N 113.556686°W' },
   { id: 'PL-001', type: 'plaque', name: 'Park information plaque', x: 54.3, y: 80.6, coordinates: '53.631059°N 113.556832°W' },
-  { id: 'PC-001', type: 'prefabCurbing', name: 'Garden prefab curbing', x: 70.3, y: 17.45, coordinates: '53.630831°N 113.557037°W' },
+  { id: 'PC-001', type: 'prefabCurbing', name: 'Garden prefab curbing', x: 58.783783, y: 16.774891, coordinates: '53.630831°N 113.557037°W' },
   { id: 'SI-001', type: 'sign', name: 'Pathway direction sign', x: 78.69, y: 22.14, coordinates: '53.630623°N 113.555541°W' },
   { id: 'SF-001', type: 'sportsFixture', name: 'Court sports fixture', x: 70.38, y: 47, coordinates: '53.630840°N 113.555196°W' },
   { id: 'SA-001', type: 'statueArt', name: 'Garden statue art', x: 46.62, y: 41.67, coordinates: '53.631232°N 113.555843°W' },
   { id: 'TA-001', type: 'table', name: 'Picnic table', x: 66.15, y: 90.23, coordinates: '53.631151°N 113.557118°W' },
-  { id: 'UP-001', type: 'utilityPoint', name: 'Utility access point', x: 62.46, y: 38.28, coordinates: '53.631025°N 113.555081°W' },
+  { id: 'UP-001', type: 'utilityPoint', name: 'Utility access point', x: 58.952703, y: 45.887447, coordinates: '53.631025°N 113.555081°W' },
   { id: 'FE-001', type: 'fenceLine', name: 'Garden fence line', x: 5.62, y: 14.06, coordinates: '53.630613°N 113.556411°W' },
   { id: 'SL-001', type: 'sportsFixtureLine', name: 'Court fixture line', x: 72.3, y: 47.9, coordinates: '53.630526°N 113.556755°W' },
   { id: 'UL-001', type: 'utilityLine', name: 'Underground utility line', x: 55.38, y: 89.2, coordinates: '53.631258°N 113.556172°W' },
   { id: 'BD-001', type: 'bedsPolygon', name: 'Flower bed', x: 57.77, y: 63.8, coordinates: '53.630858°N 113.555645°W' },
-  { id: 'BL-001', type: 'bleachersPolygon', name: 'Sports field bleachers', x: 63, y: 34, coordinates: '53.630685°N 113.556926°W' },
+  { id: 'BL-001', type: 'bleachersPolygon', name: 'Sports field bleachers', x: 68.130628, y: 55.73593, coordinates: '53.630685°N 113.556926°W' },
   { id: 'HY-001', type: 'hydroFeaturesPolygon', name: 'Pond feature', x: 34.2, y: 48.5, coordinates: '53.630576°N 113.555245°W' },
   { id: 'PG-001', type: 'playgroundsPolygon', name: 'Playground area', x: 70.6, y: 67.5, coordinates: '53.631251°N 113.556568°W' },
   { id: 'SP-001', type: 'sportsFixturesPolygon', name: 'Sports fixture area', x: 57.9, y: 65, coordinates: '53.631012°N 113.557002°W' },
@@ -124,45 +124,401 @@ type GeometryPoint = { x: number; y: number }
 type MapGeometry = { kind: 'line' | 'polygon'; shapes: GeometryPoint[][] }
 type MapGeometries = Partial<Record<AssetType, MapGeometry>>
 
-const geometryStorageKey = 'osamdle-map-geometries'
-const fenceGeometryStorageKey = 'osamdle-fence-geometry'
-const sportsFixtureLineStorageKey = 'osamdle-sports-fixture-line-geometry'
-const utilityLineStorageKey = 'osamdle-utility-line-geometry'
-
 const defaultGeometries: MapGeometries = {
-  fenceLine: { kind: 'line', shapes: [[{ x: 1075, y: 158 }, { x: 1032, y: 215 }, { x: 1002, y: 278 }, { x: 993, y: 328 }, { x: 1001, y: 376 }, { x: 1012, y: 432 }, { x: 1055, y: 468 }, { x: 1060, y: 500 }, { x: 1060, y: 530 }, { x: 1050, y: 558 }, { x: 1030, y: 590 }, { x: 996, y: 611 }, { x: 962, y: 632 }, { x: 928, y: 653 }, { x: 894, y: 674 }, { x: 879, y: 693 }]] },
+  fenceLine: { kind: 'line', shapes: [[
+    { x: 1065.033747, y: 152.103903 }, { x: 1024.042825, y: 217.766237 }, { x: 1002, y: 278 }, { x: 993, y: 328 },
+    { x: 1001, y: 376 }, { x: 1010.867127, y: 426.389597 }, { x: 1010.867127, y: 470.44157 }, { x: 998.423456, y: 505.350635 },
+    { x: 984.515732, y: 533.610419 }, { x: 960.360305, y: 560.207796 }, { x: 947.916634, y: 585.974016 }, { x: 937.668931, y: 610.909081 },
+    { x: 930.349056, y: 633.350677 }, { x: 918.637356, y: 657.454522 }, { x: 912.049507, y: 682.389586 }, { x: 898.873865, y: 702.337651 },
+  ]] },
   utilityLine: { kind: 'line', shapes: [[
-    { x: 624, y: 154 }, { x: 607, y: 127 }, { x: 615, y: 101 }, { x: 640, y: 79 },
-    { x: 678, y: 61 }, { x: 725, y: 51 }, { x: 775, y: 52 }, { x: 825, y: 63 },
-    { x: 867, y: 81 }, { x: 896, y: 105 }, { x: 905, y: 132 }, { x: 893, y: 160 },
-    { x: 870, y: 185 }, { x: 834, y: 205 }, { x: 790, y: 218 }, { x: 744, y: 225 },
-    { x: 700, y: 220 }, { x: 661, y: 202 }, { x: 635, y: 179 },
+    { x: 655.855822, y: 93.922078 }, { x: 695.382859, y: 74.805194 }, { x: 759.065323, y: 55.688313 },
+    { x: 809.572033, y: 52.363637 }, { x: 882.770229, y: 54.025973 },
   ]] },
   sportsFixtureLine: { kind: 'line', shapes: [[
-    { x: 938.3, y: 62.92 }, { x: 983.1, y: 87.93 }, { x: 1035.9, y: 120.62 }, { x: 1001.26, y: 195.68 },
-    { x: 956.61, y: 178.93 }, { x: 920.08, y: 162.14 }, { x: 887.18, y: 152.47 }, { x: 823.61, y: 135.13 },
-    { x: 758.13, y: 139.74 }, { x: 705.82, y: 169.23 }, { x: 645.87, y: 202.26 }, { x: 608.88, y: 150.73 },
-    { x: 594.21, y: 78.63 }, { x: 678, y: 33.25 }, { x: 797.38, y: 24.87 }, { x: 891.64, y: 50.48 },
+    { x: 984.515732, y: 399.79222 }, { x: 964.752241, y: 448.000005 }, { x: 917.905385, y: 445.506505 },
   ]] },
-  bedsPolygon: { kind: 'polygon', shapes: [
-    [{ x: 458, y: 514 }, { x: 479, y: 501 }, { x: 511, y: 515 }, { x: 533, y: 528 }, { x: 555, y: 542 }, { x: 570, y: 553 }, { x: 556, y: 571 }, { x: 541, y: 590 }, { x: 510, y: 589 }, { x: 489, y: 578 }, { x: 466, y: 568 }, { x: 442, y: 539 }],
-  ] },
+  bedsPolygon: { kind: 'polygon', shapes: [[
+    { x: 718.806315, y: 471.272726 }, { x: 715.878376, y: 453.818193 }, { x: 729.054018, y: 441.350661 },
+    { x: 768.581055, y: 438.025973 }, { x: 793.468452, y: 463.792194 }, { x: 775.900874, y: 513.662323 },
+    { x: 752.477474, y: 531.116887 }, { x: 710.022498, y: 551.064951 }, { x: 687.331069, y: 551.896107 },
+    { x: 690.259007, y: 533.610419 }, { x: 715.146405, y: 518.649355 }, { x: 725.394108, y: 487.896102 },
+  ]] },
   hydroFeaturesPolygon: { kind: 'polygon', shapes: [[
-    { x: 324, y: 169 }, { x: 350, y: 145 }, { x: 381, y: 137 }, { x: 415, y: 140 }, { x: 455, y: 143 }, { x: 488, y: 163 }, { x: 519, y: 180 }, { x: 546, y: 195 }, { x: 569, y: 218 }, { x: 572, y: 246 }, { x: 576, y: 277 }, { x: 551, y: 298 }, { x: 535, y: 326 }, { x: 518, y: 355 }, { x: 514, y: 386 }, { x: 535, y: 412 }, { x: 554, y: 437 }, { x: 585, y: 457 }, { x: 606, y: 489 }, { x: 621, y: 511 }, { x: 607, y: 545 }, { x: 594, y: 570 }, { x: 578, y: 601 }, { x: 547, y: 614 }, { x: 509, y: 610 }, { x: 469, y: 606 }, { x: 440, y: 589 }, { x: 409, y: 574 }, { x: 374, y: 557 }, { x: 340, y: 541 }, { x: 324, y: 509 }, { x: 310, y: 481 }, { x: 310, y: 449 }, { x: 315, y: 417 }, { x: 321, y: 376 }, { x: 303, y: 346 }, { x: 310, y: 308 }, { x: 317, y: 273 }, { x: 300, y: 237 }, { x: 309, y: 203 }, { x: 312, y: 188 }, { x: 317, y: 178 },
+    { x: 341.835579, y: 160.415591 }, { x: 358.671159, y: 147.116887 }, { x: 381, y: 137 }, { x: 415.765746, y: 135.480527 },
+    { x: 455.292783, y: 135.480527 }, { x: 499.211728, y: 152.103903 }, { x: 525.563067, y: 172.051952 }, { x: 554.842346, y: 192 },
+    { x: 569, y: 218 }, { x: 576.801804, y: 256.000005 }, { x: 565.090104, y: 290.909086 }, { x: 542.398619, y: 314.181807 },
+    { x: 507.995489, y: 325.818183 }, { x: 468.468452, y: 329.142871 }, { x: 446.508994, y: 357.402592 }, { x: 448.704934, y: 403.116876 },
+    { x: 467.004483, y: 451.324662 }, { x: 497.747731, y: 485.402602 }, { x: 548.254497, y: 505.350635 }, { x: 575.337807, y: 515.324667 },
+    { x: 592.905385, y: 539.428575 }, { x: 594, y: 570 }, { x: 578, y: 601 }, { x: 547, y: 614 }, { x: 509, y: 610 },
+    { x: 469, y: 606 }, { x: 440, y: 589 }, { x: 415.033775, y: 572.675328 }, { x: 400.394136, y: 552.727264 },
+    { x: 385.754497, y: 532.779199 }, { x: 368.918917, y: 499.532478 }, { x: 358.671159, y: 467.948038 }, { x: 346.959459, y: 438.025973 },
+    { x: 333.783789, y: 413.090909 }, { x: 321, y: 376 }, { x: 312.556301, y: 344.935059 }, { x: 310, y: 308 },
+    { x: 308.164421, y: 273.454554 }, { x: 310.360361, y: 237.714285 }, { x: 314.020271, y: 218.597408 }, { x: 321.34009, y: 190.337656 },
+    { x: 330.123879, y: 172.051952 },
   ]] },
-  playgroundsPolygon: { kind: 'polygon', shapes: [[{ x: 1094, y: 234 }, { x: 1121, y: 228 }, { x: 1162, y: 237 }, { x: 1178, y: 260 }, { x: 1166, y: 285 }, { x: 1161, y: 320 }, { x: 1141, y: 346 }, { x: 1107, y: 339 }, { x: 1070, y: 331 }, { x: 1078, y: 296 }, { x: 1069, y: 274 }, { x: 1081, y: 250 }]] },
-  sportsFixturesPolygon: { kind: 'polygon', shapes: [[{ x: 610, y: 86 }, { x: 682, y: 47 }, { x: 796, y: 39 }, { x: 888, y: 64 }, { x: 933, y: 76 }, { x: 976, y: 100 }, { x: 1018, y: 126 }, { x: 994, y: 178 }, { x: 962, y: 166 }, { x: 925, y: 149 }, { x: 891, y: 139 }, { x: 825, y: 121 }, { x: 754, y: 126 }, { x: 699, y: 157 }, { x: 650, y: 184 }, { x: 622, y: 145 }]] },
+  playgroundsPolygon: { kind: 'polygon', shapes: [[
+    { x: 895.213956, y: 502.025978 }, { x: 929.617085, y: 476.259726 }, { x: 958.164449, y: 476.259726 },
+    { x: 974.268029, y: 489.558446 }, { x: 972.072061, y: 533.610419 }, { x: 947.184719, y: 558.545483 },
+    { x: 925.957175, y: 559.37664 }, { x: 904.729687, y: 564.36364 }, { x: 887.894136, y: 551.064951 },
+    { x: 882.770229, y: 543.584419 }, { x: 882.770229, y: 531.116887 }, { x: 883.502255, y: 521.142855 },
+  ]] },
+  sportsFixturesPolygon: { kind: 'polygon', shapes: [[
+    { x: 911.317536, y: 401.454532 }, { x: 822.01576, y: 397.298688 }, { x: 812.499972, y: 379.013 },
+    { x: 812.499972, y: 349.090903 }, { x: 815.427911, y: 318.337651 }, { x: 824.211672, y: 289.246742 },
+    { x: 842.511221, y: 263.480521 }, { x: 869.594587, y: 252.675317 }, { x: 897.409868, y: 246.857145 },
+    { x: 919.369327, y: 246.857145 }, { x: 942.792783, y: 254.337661 }, { x: 950.112602, y: 266.805209 },
+    { x: 949.380576, y: 375.688312 }, { x: 971.340034, y: 402.28572 }, { x: 960.360305, y: 435.532473 },
+    { x: 925.225205, y: 433.038973 },
+  ]] },
 }
 
-const distressByType: Partial<Record<AssetType, string[]>> = {
-  sign: ['Rusting', 'Deformation (bent)', 'Paint peeling', 'Loose connections / missing parts'],
-  bench: ['Rot or decay', 'Cracked or broken slats', 'Loose connections', 'Surface finish deterioration'],
-  table: ['Rot or decay', 'Cracked or broken surface', 'Loose connections', 'Surface finish deterioration'],
-  light: ['Not functioning', 'Damage to fixture or lens', 'Corrosion', 'Loose connection'],
-  litterContainer: ['Damage to body or lid', 'Corrosion', 'Loose connection', 'Missing parts'],
-  bollard: ['Deformation (bent)', 'Corrosion', 'Loose connection', 'Paint peeling'],
-  bikeRack: ['Deformation (bent)', 'Corrosion', 'Loose connection', 'Missing parts'],
+type AssessmentField = {
+  label: string
+  options?: string[]
+  kind?: 'severity' | 'text'
+  materialField?: string
+  materials?: string[]
 }
+
+type AssetAttributeField = {
+  label: string
+  options?: string[]
+  kind?: 'text' | 'textarea' | 'number' | 'tel'
+  unit?: string
+  min?: number
+  max?: number
+  step?: number
+  helperText?: string
+}
+
+const severityOptions = ['Minor', 'Major - Not Affecting', 'Major - Affecting', 'Not observed']
+const drinkingFountainSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affect Stability']
+const assetPresenceOptions = ['Yes', 'No / Missing', 'Removed', 'Abandoned in Place', 'Yes - Not Assessed']
+const anyDistressOptions = ['Yes', 'No']
+const bedCoverageOptions = ['Less than 2/3', '2/3 to full']
+const materialBasedDistressTypes: AssetType[] = [
+  'bollard',
+  'statueArt',
+  'flagPole',
+  'litterContainer',
+  'plaque',
+  'bedsPolygon',
+  'table',
+  'fireFixture',
+  'utilityPoint',
+  'sportsFixture',
+  'sportsFixtureLine',
+  'prefabCurbing',
+  'bikeRack',
+  'sign',
+  'phone',
+  'bench',
+  'light',
+]
+
+const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
+  bench: [
+    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Type', options: ['Park Bench', 'Players Bench', 'Other Bench'] },
+    { label: 'BENCHMARK_PLAQUABLE', options: ['Yes - Can add a plaque', 'No - Cannot add a plaque', 'Already Has a Plaque'] },
+  ],
+  bikeRack: [
+    { label: 'Type', options: ['Single', 'Multi Bike', 'Decorative Multi Bike', 'Multi Mobility Rack', 'Unknown'] },
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Unknown'], helperText: 'Used to show applicable distress types.' },
+  ],
+  bollard: [
+    { label: 'Type', options: ['Standard', 'T-Gate', 'Knock Down', 'Ornamental'] },
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal / Concrete', 'Brick / Stone', 'Unknown'] },
+    { label: 'SUBSTANDARD_FLAG', options: ['Standard (60cm Height)', 'Substandard (Below 60cm Height)', 'Unknown'] },
+  ],
+  drinkingFountain: [
+    { label: 'Material', options: ['Brick/Stone', 'Concrete', 'Metal', 'Unknown'] },
+  ],
+  fireFixture: [
+    { label: 'Fire Fixture Material', options: ['Metal', 'Block', 'Stone'] },
+    { label: 'Type', options: ['Picnic Stove', 'Fire Pit', 'Fire Ring', 'Fireplace', 'Gas BBQ', 'Other'] },
+  ],
+  flagPole: [
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal/Concrete', 'Brick/Stone', 'Unknown'] },
+  ],
+  light: [
+    { label: 'Material', options: ['Metal', 'Wood', 'Concrete', 'Fiberglass'] },
+    { label: 'Type', options: ['Pedestal', 'Light Standard', 'Decorative', 'Sign Light', 'Multi Flood', 'Single Flood', 'Bollard', 'Inground', 'Other', 'Unknown'] },
+    { label: 'LUMINAIRE_TYPE', options: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
+  ],
+  litterContainer: [
+    { label: 'Waste Type', options: ['Garbage', 'Recycling', 'Garbage and Recycling', 'Smoking Material', 'Dog Waste'], helperText: 'Dog Waste is listed in the manual as pending a domain addition.' },
+    { label: 'Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Plastic', 'Wood/Metal', 'Plastic/Metal', 'Wood', 'Unknown', 'Composite', 'Composite/Metal', 'Aggregate Finish/Metal'] },
+    { label: 'Mobility', options: ['No', 'Yes'] },
+    { label: 'Type', options: ['45 Gallon Drum', 'Ashtray', 'Bear Proof', 'In Ground', 'Frame – Round', 'Frame – Rectangular'] },
+  ],
+  phone: [
+    { label: 'Phone Number', kind: 'tel', helperText: 'Enter the ten-digit number if available.' },
+    { label: 'Type', options: ['Emergency (Bluefone)', 'Public Phone'] },
+    { label: 'Material', options: ['Metal', 'Plastic', 'Concrete', 'Wood', 'Other', 'Unknown'], helperText: 'Used to show applicable distress types.' },
+  ],
+  plaque: [
+    { label: 'Text', kind: 'textarea', helperText: 'Transcribe the central theme; verbatim text is not required.' },
+    { label: 'Material', options: ['Brass', 'Bronze', 'Copper', 'Plastic', 'Steel', 'Concrete', 'Stone', 'Unknown', 'Aluminum'] },
+    { label: 'Base Structure', options: ['Boulder', 'Building', 'Ground', 'Post', 'Unknown', 'Bench', 'Fence', 'Retaining Structure', 'Statue/Art', 'Table', 'Cairn', 'Bridge'] },
+    { label: 'Base Material', options: ['Concrete', 'Aggregate Finish', 'Metal', 'Other', 'Stone', 'Wood', 'Unknown', 'Granite/Marble'] },
+    { label: 'PARENT_ASSET_ID', kind: 'text', helperText: 'GlobalID of the parent asset, if applicable.' },
+    { label: 'PARENT_ASSET_TYPE', options: ['Boulder', 'Building', 'Ground', 'Post', 'Bench', 'Fence', 'Retaining Structure', 'Statue/Art', 'Table', 'Cairn', 'Bridge'] },
+  ],
+  prefabCurbing: [
+    { label: 'Height', kind: 'number', unit: 'm', min: 0.2, max: 1.5, step: 0.1, helperText: 'Round to one decimal place.' },
+    { label: 'Material', options: ['Concrete', 'Wood', 'Composite', 'Rubber', 'Plastic', 'Unknown'] },
+    { label: 'Type', options: ['Jersey Barrier', 'Parking Stopper', 'Mini Barrier', 'Unknown'] },
+  ],
+  sign: [
+    { label: 'Text', kind: 'textarea', helperText: 'Transcribe the central theme; verbatim text is not required.' },
+    { label: 'Braille', options: ['Yes', 'No'] },
+    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
+    { label: 'Illuminated', options: ['Yes', 'No', 'N/A'] },
+    { label: 'Structure Material', options: ['Metal', 'Composite', 'Plastic', 'Wood', 'Concrete', 'Brick', 'Unknown'] },
+    { label: 'Structure', options: ['U Channel', 'Post', 'Building', 'Fence', 'Bollard', 'Light Fixture', 'Other', 'Power Pole', 'Utility', 'Cairn', 'Playground Equipment'] },
+    { label: 'Type', options: ['Regulatory', 'Park', 'Descriptive', 'Third Party', 'Wayfinding', 'Bylaw'] },
+    { label: 'Height', kind: 'number', unit: 'mm', min: 0, step: 1 },
+    { label: 'Length', kind: 'number', unit: 'mm', min: 0, step: 1 },
+    { label: 'Style', options: ['Static', 'Changeable Copy', 'Digital', 'Neon'] },
+    { label: 'Orientation', options: ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'] },
+    { label: 'Shape', options: ['Rectangle', 'Triangle', 'Circle', 'Square', 'Octagon', 'Other'] },
+    { label: 'Reflectivity', options: ['Yes', 'No'] },
+    { label: 'Background Colour', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
+    { label: 'Foreground Colour', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
+    { label: 'Description', kind: 'textarea' },
+    { label: 'Power Source', options: ['N/A', 'Grid Connected', 'Solar', 'Battery'] },
+  ],
+  sportsFixture: [
+    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
+    { label: 'Type', options: ['Basketball Net', 'Chess Table', 'Chin-up Bar', 'Other', 'Skateboard Fixture', 'Tetherball Pole', 'Net Post', 'Pitching Board', 'Outdoor Exercise Equipment', 'Frisbee Golf', 'Ball Washer', 'Funnel Ball', 'Home Plate', 'Foul Pole'] },
+  ],
+  statueArt: [
+    { label: 'Artist', kind: 'text', helperText: 'Enter the artist name if possible.' },
+    { label: 'Material', options: ['Brass', 'Concrete', 'Multi', 'Steel', 'Stone', 'Bronze', 'Unknown'] },
+    { label: 'HISTORICAL_RESOURCE', options: ['Yes', 'No', 'Unknown'] },
+    { label: 'TYPE', options: ['Sculpture', 'Public Art', 'Monument', 'Memorial - War', 'Memorial - Other', 'Unknown', 'Plinth', 'Pillar'] },
+  ],
+  table: [
+    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Type', options: ['Round Picnic Table', 'Square Picnic Table', 'Other Table', 'Unknown'] },
+  ],
+  utilityPoint: [
+    { label: 'Material', options: ['Concrete', 'Copper', 'Metal', 'Other', 'Plastic', 'PVC', 'Steel', 'Tile', 'Wire', 'Unknown'] },
+    { label: 'Position', options: ['Underground', 'Surface', 'Overhead', 'Unknown'] },
+    { label: 'Utility Type', options: ['Water', 'Storm', 'Irrigation', 'Power', 'Gas', 'Phone', 'Cable', 'Sanitary', 'Structural Anchor', 'Communications', 'Unknown'] },
+    { label: 'Object Type', options: ['Access Hatch', 'Battery Box', 'Catch Basin', 'Culvert', 'Drain', 'Electrical Plug-In', 'Faucet', 'Hydrant', 'Manhole', 'Meter', 'Operating Fixture', 'Other', 'Outfall', 'Panel', 'Pedestal', 'Piling', 'Plugin', 'Pole', 'Solar Panel', 'Sprinkler', 'Switch', 'Switching Cubicle', 'Testing Well', 'Transformer', 'Valve', 'Vent Pipe', 'Wind Turbine', 'Unknown'] },
+  ],
+  fenceLine: [
+    { label: 'Feature', kind: 'text' },
+    { label: 'Post Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Unknown'] },
+    { label: 'Fence Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Unknown'] },
+    { label: 'Type', options: ['Chain Link', 'Board Fence', 'Bollard Fence', 'Rail Fence', 'Decorative', 'Guard Rail', 'Wire Fence', 'Chain Link with Barbwire', 'Sound Wall', 'Wall', 'Unknown'] },
+    { label: 'Height', kind: 'number', unit: 'm', min: 0, step: 0.1, helperText: 'Record to one decimal place.' },
+    { label: 'Number_Of_Posts', kind: 'number', min: 0, step: 1 },
+    { label: 'Colour', kind: 'text' },
+  ],
+  sportsFixtureLine: [
+    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
+    { label: 'Type', options: ['Backstop', 'Backstop with Canopy', 'Bike Bump Fixture', 'Cricket Stop', 'Goal Posts with Uprights', 'Goal Posts', 'Other', 'Teaching Station'] },
+    { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'] },
+  ],
+  utilityLine: [
+    { label: 'Material', options: ['Concrete', 'Copper', 'Metal', 'Other', 'Plastic', 'PVC', 'Steel', 'Tile', 'Wire', 'Unknown'] },
+    { label: 'Position', options: ['Underground', 'Surface', 'Overhead', 'Unknown'] },
+    { label: 'Utility Type', options: ['Water', 'Storm', 'Irrigation', 'Power', 'Gas', 'Phone', 'Cable', 'Sanitary', 'Structural Anchor', 'Communications', 'Unknown'] },
+    { label: 'Object Type', options: ['Swale', 'Line', 'Other'] },
+  ],
+  bedsPolygon: [
+    { label: 'Surface Type', options: ['Mulch', 'Gravel', 'Soil', 'Shale', 'Other', 'Converting to Naturalized', 'Field Stones', 'Unknown'] },
+    { label: 'Content', options: ['Shrubs', 'Trees', 'Flowers', 'Other', 'Unknown', 'Converting to Naturalized'] },
+    { label: 'Raised Bed', options: ['Yes', 'No'] },
+    { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'], helperText: 'Condition is based only on surface material; vegetation condition is irrelevant to this rating.' },
+    { label: 'Raised Bed Structure Material', options: ['Blocks / Bricks', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown'] },
+    { label: 'Low Impact Development Type', options: ['Bioretention Garden', 'Bioretention Basin', 'Box Planter', 'Not Applicable'] },
+  ],
+  bleachersPolygon: [
+    { label: 'Type', options: ['Permanent', 'Portable'] },
+    { label: 'Material', options: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Unknown'] },
+    { label: 'Number of Rows', kind: 'number', min: 0, step: 1, helperText: 'Count seats, not floors.' },
+    { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'] },
+  ],
+  hydroFeaturesPolygon: [
+    { label: 'Type', options: ['Activity Pond', 'Creek', 'Dry Pond', 'Fountain', 'Natural Spring', 'Ornamental Pond', 'Pond', 'Unknown'] },
+  ],
+  playgroundsPolygon: [
+    { label: 'Surface Type', options: ['Sand', 'Bike bump', 'Rubber', 'Mulch', 'Sand and Mulch', 'Mulch and Rubber', 'Sand and Rubber', 'Gravel', 'Asphalt', 'Concrete', 'Ground.'] },
+    { label: 'Type', options: ['Playground', 'Outdoor Exercise Area', 'Spray Deck', 'Spray Park', 'Wading Pool', 'Skateboard Park', 'Play Sandbox', 'Bike Bumps'] },
+  ],
+  sportsFixturesPolygon: [
+    { label: 'Material', options: ['Shale', 'Engineered Fill'] },
+    { label: 'Type', options: ['Sports Field Surface Area'] },
+  ],
+}
+
+const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
+  bench: [
+    { label: 'Base / Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
+    { label: 'Base / Support: Paint Peeling over 30%', materialField: 'Structure Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Base / Support: Rusting', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Support: Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Support: Loose Connections / Missing Parts', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Splitting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Base / Support: Distortion / Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Cracking', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Composite', 'Concrete', 'Other'] },
+    { label: 'Plank / Slab: Paint Peeling over 30%', materialField: 'Surface Material', materials: ['Wood', 'Metal', 'Other'] },
+    { label: 'Plank / Slab: Rusting / Deformation (Bent)', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
+    { label: 'Plank / Slab: Loose Connections / Missing Parts', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Splitting / Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Plank / Slab: Worn / Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+  ],
+  bikeRack: [
+    { label: 'Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+  ],
+  bollard: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Brick / Stone', 'Metal / Concrete', 'Other'] },
+    { label: 'Paint Peeling over 30%', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal / Concrete', 'Other'] },
+    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal / Concrete', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
+  ],
+  drinkingFountain: [
+    { label: 'Loose Connections / Missing Parts', options: drinkingFountainSeverityOptions },
+    { label: 'Leaning', options: drinkingFountainSeverityOptions },
+    { label: 'Loose Base', options: drinkingFountainSeverityOptions },
+    { label: 'Other Distress', options: drinkingFountainSeverityOptions },
+  ],
+  fireFixture: [
+    { label: 'Base / Pole: Cracking', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Other'] },
+    { label: 'Base / Pole: Rusting / Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Pole: Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
+    { label: 'Base / Pole: Leaning / Loose Base', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
+    { label: 'Top: Deformation (Bent) / Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+  ],
+  flagPole: [
+    { label: 'Rusting', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Loose Base / Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+  ],
+  light: [
+    { label: 'Post: Cracking', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Other'] },
+    { label: 'Post: Loose Base / Leaning', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
+    { label: 'Post: Paint Peeling / Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Post: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
+    { label: 'Luminaire: Loose Connections / Missing Parts', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
+  ],
+  litterContainer: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Other'] },
+    { label: 'Paint Peeling / Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Aggregate Finish/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
+  ],
+  phone: [
+    { label: 'Phone Functionality / Dial Tone', materialField: 'Material', materials: ['Metal', 'Plastic', 'Concrete', 'Wood', 'Other'] },
+    { label: 'Structure: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Plastic', 'Concrete', 'Wood', 'Other'] },
+  ],
+  plaque: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Stone', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Other'] },
+    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
+    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Plastic', 'Other'] },
+    { label: 'Legibility Affected', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
+  ],
+  prefabCurbing: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
+  ],
+  sign: [
+    { label: 'Auxiliary: Cracking / Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling / Rotting', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Loose Connection / Missing Part / Distortion', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Brick', 'Other'] },
+    { label: 'Support: Paint Peeling / Rusting / Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Wood', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts / Loose Base / Leaning', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Splitting / Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn / Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+  ],
+  sportsFixture: [
+    { label: 'Support: Cracking', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Support: Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Material', materials: ['Other'] },
+  ],
+  statueArt: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Multi', 'Other'] },
+    { label: 'Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Splitting / Rotting / Worn / Distortion', materialField: 'Material', materials: ['Other'] },
+  ],
+  table: [
+    { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Structure Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Support: Splitting / Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn / Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
+    { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Surface Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Splitting / Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Worn / Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+  ],
+  utilityPoint: [
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Leaning / Damaged Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Metal', 'Copper', 'Wood', 'Other'] },
+    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+  ],
+  fenceLine: [{ label: 'Fence Structure' }, { label: 'Fence Alignment / Continuity' }],
+  sportsFixtureLine: [
+    { label: 'Support: Cracking', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Support: Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Cracking / Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+  ],
+  utilityLine: [{ label: 'Utility Line Condition' }],
+  bedsPolygon: [
+    { label: 'Mulch Coverage', options: bedCoverageOptions, materialField: 'Surface Type', materials: ['Mulch'] },
+    { label: 'Surface Plant Coverage', options: bedCoverageOptions, materialField: 'Content', materials: ['Shrubs', 'Trees', 'Flowers'] },
+    { label: 'Other Distress (describe)', kind: 'text', materialField: 'Surface Type', materials: ['Other'] },
+    { label: 'Minor (Weeds)', options: ['No', 'Yes'], materialField: 'Surface Type', materials: ['Mulch', 'Soil', 'Gravel', 'Shale', 'Field Stones', 'Other'] },
+  ],
+  bleachersPolygon: [{ label: 'Support Bleachers' }, { label: 'Auxiliary Bleacher' }],
+  hydroFeaturesPolygon: [],
+  playgroundsPolygon: [{ label: 'Playground Structure' }, { label: 'Playground Surface' }, { label: 'Playground Components' }],
+  sportsFixturesPolygon: [{ label: 'Sports Fixture Structure' }, { label: 'Sports Fixture Surface' }],
+}
+
+const safetyHazardOptions = [
+  'Trip Hazard (50mm+ Sudden Elev Change)',
+  'Protruding Parts',
+  'Structure Unstable',
+  'Other',
+]
+const graffitiOptions = ['No Graffiti', 'General', 'Offensive Report 311']
 
 function MapAssetGeometries({
   visibleAssets,
@@ -208,12 +564,7 @@ function MapAssetGeometries({
               const pointString = points.map(({ x, y }) => `${x},${y}`).join(' ')
               const Shape = geometry.kind === 'polygon' ? 'polygon' : 'polyline'
               return (
-                <g key={shapeIndex}>
-                  <Shape
-                    className="map-geometry-shape"
-                    points={pointString}
-                  />
-                </g>
+                <Shape className="map-geometry-shape" key={shapeIndex} points={pointString} />
               )
             })}
           </g>
@@ -222,10 +573,6 @@ function MapAssetGeometries({
     </svg>
   )
 }
-
-const generalDistress = ['Damage or deterioration', 'Loose connections / missing parts', 'Surface condition', 'Not functioning']
-
-const severityOptions = ['No value', 'Low', 'Moderate', 'High', 'Not observed']
 
 function MapBackdrop() {
   return (
@@ -354,110 +701,9 @@ function AssetIllustration({ type }: { type: AssetType }) {
   return <img className="asset-illustration" src={assetType.icon} alt={`${assetType.label} icon`} />
 }
 
-function isStoredGeometry(value: unknown): value is MapGeometries {
-  if (!value || typeof value !== 'object') return false
-  const geometries = value as Record<string, unknown>
-  return geometryTypes.every((type) => {
-    const geometry = geometries[type]
-    if (geometry === undefined) return true
-    if (!geometry || typeof geometry !== 'object') return false
-    const candidate = geometry as { kind?: unknown; shapes?: unknown }
-    if (!Array.isArray(candidate.shapes) || (candidate.kind !== 'line' && candidate.kind !== 'polygon')) return false
-    return candidate.shapes.every((shape: unknown) =>
-      Array.isArray(shape)
-      && shape.length >= (candidate.kind === 'polygon' ? 3 : 2)
-      && shape.every((point: unknown) =>
-        point !== null
-        && typeof point === 'object'
-        && Number.isFinite((point as GeometryPoint).x)
-        && Number.isFinite((point as GeometryPoint).y),
-      ),
-    )
-  })
-}
-
-function loadMapGeometries(): MapGeometries {
-  let savedGeometries: MapGeometries = {}
-  let fenceLine = defaultGeometries.fenceLine
-  let sportsFixtureLine = defaultGeometries.sportsFixtureLine
-
-  try {
-    const stored = localStorage.getItem(geometryStorageKey)
-    if (stored) {
-      const parsed: unknown = JSON.parse(stored)
-      if (isStoredGeometry(parsed)) savedGeometries = parsed
-      else console.error('Saved map geometry data is invalid; using the default geometries.')
-    }
-  } catch (error) {
-    console.error('Could not read saved map geometries.', error)
-  }
-
-  sportsFixtureLine = savedGeometries.sportsFixtureLine ?? defaultGeometries.sportsFixtureLine
-
-  try {
-    const storedFence = localStorage.getItem(fenceGeometryStorageKey)
-    if (storedFence) {
-      const parsed: unknown = JSON.parse(storedFence)
-      const candidate = { fenceLine: parsed }
-      if (isStoredGeometry(candidate) && candidate.fenceLine) {
-        fenceLine = candidate.fenceLine
-      } else {
-        console.error('Saved fence geometry data is invalid; using the default fence line.')
-      }
-    }
-  } catch (error) {
-    console.error('Could not read saved fence geometry.', error)
-  }
-
-  try {
-    const storedSportsFixtureLine = localStorage.getItem(sportsFixtureLineStorageKey)
-    if (storedSportsFixtureLine) {
-      const parsed: unknown = JSON.parse(storedSportsFixtureLine)
-      const candidate = { sportsFixtureLine: parsed }
-      if (isStoredGeometry(candidate) && candidate.sportsFixtureLine) {
-        sportsFixtureLine = candidate.sportsFixtureLine
-      } else {
-        console.error('Saved sports fixture line geometry is invalid; using the default sports fixture line.')
-      }
-    }
-  } catch (error) {
-    console.error('Could not read saved sports fixture line geometry.', error)
-  }
-
-  let utilityLine = savedGeometries.utilityLine ?? defaultGeometries.utilityLine
-  try {
-    const storedUtilityLine = localStorage.getItem(utilityLineStorageKey)
-    if (storedUtilityLine) {
-      const parsed: unknown = JSON.parse(storedUtilityLine)
-      const candidate = { utilityLine: parsed }
-      if (isStoredGeometry(candidate) && candidate.utilityLine) {
-        utilityLine = candidate.utilityLine
-      } else {
-        console.error('Saved utility line geometry is invalid; using the default utility line.')
-      }
-    }
-  } catch (error) {
-    console.error('Could not read saved utility line geometry.', error)
-  }
-
-  const savedBeds = savedGeometries.bedsPolygon
-  return {
-    ...defaultGeometries,
-    ...savedGeometries,
-    fenceLine,
-    sportsFixtureLine,
-    utilityLine,
-    bedsPolygon: savedBeds
-      ? { ...savedBeds, shapes: savedBeds.shapes.slice(-1) }
-      : defaultGeometries.bedsPolygon,
-  }
-}
-
 function App() {
   const [selectedId, setSelectedId] = useState(demoAssets[0].id)
-  const [filterType, setFilterType] = useState<AssetType | 'all'>('all')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
-  const [geometries] = useState<MapGeometries>(loadMapGeometries)
   const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>({})
   const [savedIds, setSavedIds] = useState<string[]>([])
   const [photo, setPhoto] = useState<File | null>(null)
@@ -465,11 +711,21 @@ function App() {
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
-  const visibleAssets = useMemo(
-    () => demoAssets.filter((asset) => filterType === 'all' || asset.type === filterType),
-    [filterType],
-  )
+  const visibleAssets = demoAssets
+  const geometries = defaultGeometries
   const assetAssessment = assessments[selectedAsset.id] ?? {}
+  const primaryDistressFields = assessmentFieldsByType[selectedAsset.type].filter(({ materialField, materials }) => {
+    if (!materialField || !materials) return true
+
+    const selectedMaterial = assetAssessment[materialField]
+    if (!selectedMaterial) return false
+    if (selectedMaterial === 'Unknown') return true
+
+    const selectedMaterials = selectedMaterial
+      .split(/\s*\/\s*|,\s*/)
+      .map((material) => material.trim().toLowerCase())
+    return materials.some((material) => selectedMaterials.includes(material.toLowerCase()))
+  })
 
   useEffect(() => {
     if (!photo) {
@@ -486,14 +742,6 @@ function App() {
     setSelectedId(asset.id)
     setPhoto(null)
     setIsPanelOpen(true)
-  }
-
-  function changeFilter(type: AssetType | 'all') {
-    setFilterType(type)
-    if (type !== 'all' && selectedAsset.type !== type) {
-      const firstMatchingAsset = demoAssets.find((asset) => asset.type === type)
-      if (firstMatchingAsset) chooseAsset(firstMatchingAsset)
-    }
   }
 
   function updateDistress(name: string, value: string) {
@@ -527,7 +775,7 @@ function App() {
               const isSaved = savedIds.includes(asset.id)
               return (
                 <button
-                  className={`map-pin${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}`}
+                  className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}`}
                   key={asset.id}
                   type="button"
                   style={{
@@ -546,21 +794,6 @@ function App() {
                 </button>
               )
             })}
-          </div>
-
-          <div className="map-toolbar">
-            <div className="map-title">
-              <span className="map-title-icon" aria-hidden="true">⌖</span>
-              <span><strong>Asset inventory</strong><small>{visibleAssets.length} of {demoAssets.length} assets in view</small></span>
-            </div>
-            <label className="filter-control">
-              <span className="sr-only">Filter assets by type</span>
-              <select value={filterType} onChange={(event) => changeFilter(event.target.value as AssetType | 'all')}>
-                <option value="all">All asset types</option>
-                {assetTypes.map((type) => <option value={type.id} key={type.id}>{type.label}</option>)}
-              </select>
-              <span aria-hidden="true">⌄</span>
-            </label>
           </div>
 
           <div className="map-attribution">Illustrative training map · Sample asset locations</div>
@@ -610,26 +843,179 @@ function App() {
 
             <form className="assessment-form" onSubmit={saveAssessment}>
               <div className="section-heading">
-                <div><p className="section-eyebrow">CONDITION REVIEW</p><h1>Primary distress</h1></div>
+                <div><p className="section-eyebrow">CONDITION REVIEW</p><h1>Asset assessment</h1></div>
                 <span className="demo-badge">DEMO</span>
               </div>
-              <p className="form-helper">Record what you observe. Confirm severity levels and photo requirements in your assessment manual.</p>
+              <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
 
-              <div className="distress-fields">
-                {(distressByType[selectedAsset.type] ?? generalDistress).map((distress) => (
-                  <label className="distress-field" key={distress}>
-                    <span>{distress}</span>
+              <div className="assessment-section">
+                <h2>Asset presence</h2>
+                <div className="distress-fields">
+                  <label className="distress-field">
+                    <span>Asset Present</span>
                     <span className="select-wrap">
                       <select
-                        value={assetAssessment[distress] ?? 'No value'}
-                        onChange={(event) => updateDistress(distress, event.target.value)}
+                        value={assetAssessment['Asset Present'] ?? ''}
+                        onChange={(event) => updateDistress('Asset Present', event.target.value)}
                       >
-                        {severityOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                        <option value="">Select status</option>
+                        {assetPresenceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
                       <span aria-hidden="true">⌄</span>
                     </span>
                   </label>
-                ))}
+                </div>
+              </div>
+
+              <div className="assessment-section">
+                <h2>Primary Characteristics</h2>
+                <div className="distress-fields">
+                  {assetAttributesByType[selectedAsset.type].map(({ label, options, kind, unit, min, max, step, helperText }) => (
+                    <label className="distress-field" key={label}>
+                      <span>{label}</span>
+                      {options ? (
+                        <span className="select-wrap">
+                          <select
+                            value={assetAssessment[label] ?? ''}
+                            onChange={(event) => updateDistress(label, event.target.value)}
+                          >
+                            <option value="">Select {options ? 'value' : 'level'}</option>
+                            {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
+                          </select>
+                          <span aria-hidden="true">⌄</span>
+                        </span>
+                      ) : kind === 'textarea' ? (
+                        <textarea
+                          className="assessment-text-input assessment-text-input--textarea"
+                          value={assetAssessment[label] ?? ''}
+                          onChange={(event) => updateDistress(label, event.target.value)}
+                        />
+                      ) : (
+                        <span className={unit ? 'measurement-wrap' : undefined}>
+                          <input
+                            className="assessment-text-input"
+                            type={kind ?? 'text'}
+                            value={assetAssessment[label] ?? ''}
+                            min={min}
+                            max={max}
+                            step={step}
+                            onChange={(event) => updateDistress(label, event.target.value)}
+                          />
+                          {unit && <span>{unit}</span>}
+                        </span>
+                      )}
+                      {helperText && <small className="field-helper">{helperText}</small>}
+                    </label>
+                  ))}
+                  <label className="distress-field">
+                    <span>Any Distress?</span>
+                    <span className="select-wrap">
+                      <select
+                        value={assetAssessment['Any Distress?'] ?? ''}
+                        onChange={(event) => updateDistress('Any Distress?', event.target.value)}
+                      >
+                        <option value="">Select</option>
+                        {anyDistressOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                      </select>
+                      <span aria-hidden="true">⌄</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {primaryDistressFields.length > 0
+                && (!materialBasedDistressTypes.includes(selectedAsset.type) || assetAssessment['Any Distress?'] === 'Yes') && (
+                <div className="assessment-section">
+                  <h2>{materialBasedDistressTypes.includes(selectedAsset.type) ? 'Primary Distress' : 'Component distress'}</h2>
+                  {materialBasedDistressTypes.includes(selectedAsset.type) && (
+                    <p className="field-helper distress-reminder">
+                      {selectedAsset.type === 'drinkingFountain'
+                        ? 'Major Affect Stability or Function - Take a photo.'
+                        : 'Major Affect Stability or Function.'}
+                    </p>
+                  )}
+                  <div className="distress-fields">
+                    {primaryDistressFields.map(({ label, options, kind }) => (
+                      <label className="distress-field" key={label}>
+                        <span>{label}</span>
+                        {kind === 'text' ? (
+                          <input
+                            className="assessment-text-input"
+                            type="text"
+                            value={assetAssessment[label] ?? ''}
+                            onChange={(event) => updateDistress(label, event.target.value)}
+                            placeholder="Describe observed distress"
+                          />
+                        ) : (
+                          <span className="select-wrap">
+                            <select
+                              value={assetAssessment[label] ?? ''}
+                              onChange={(event) => updateDistress(label, event.target.value)}
+                            >
+                              <option value="">Select {options ? 'value' : 'level'}</option>
+                              {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
+                            </select>
+                            <span aria-hidden="true">⌄</span>
+                          </span>
+                        )}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {materialBasedDistressTypes.includes(selectedAsset.type)
+                && assetAssessment['Any Distress?'] === 'Yes'
+                && primaryDistressFields.length === 0 && (
+                  <div className="assessment-section">
+                    <h2>Primary Distress</h2>
+                    <p className="field-helper distress-reminder">Select the relevant material above to show applicable distress types.</p>
+                  </div>
+                )}
+
+              <div className="assessment-section">
+                <h2>Graffiti and Hazards Reporting</h2>
+                <div className="distress-fields">
+                  <label className="distress-field">
+                    <span>Any Safety Hazards</span>
+                    <span className="select-wrap">
+                      <select
+                        value={assetAssessment['Any Safety Hazards'] ?? ''}
+                        onChange={(event) => updateDistress('Any Safety Hazards', event.target.value)}
+                      >
+                        <option value="">Select hazard</option>
+                        {safetyHazardOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                      </select>
+                      <span aria-hidden="true">⌄</span>
+                    </span>
+                  </label>
+                  <label className="distress-field">
+                    <span>Graffiti Present</span>
+                    <span className="select-wrap">
+                      <select
+                        value={assetAssessment['Graffiti Present'] ?? ''}
+                        onChange={(event) => updateDistress('Graffiti Present', event.target.value)}
+                      >
+                        <option value="">Select status</option>
+                        {graffitiOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                      </select>
+                      <span aria-hidden="true">⌄</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="assessment-section">
+                <label className="distress-field" htmlFor="field-notes">
+                  <span>Field Notes</span>
+                  <textarea
+                    id="field-notes"
+                    className="assessment-text-input assessment-text-input--textarea"
+                    value={assetAssessment['Field Notes'] ?? ''}
+                    maxLength={100}
+                    onChange={(event) => updateDistress('Field Notes', event.target.value)}
+                  />
+                  <small className="field-helper">{(assetAssessment['Field Notes'] ?? '').length}/100 characters</small>
+                </label>
               </div>
 
               <label className="photo-upload">
