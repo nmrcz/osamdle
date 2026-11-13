@@ -445,11 +445,27 @@
   margin-top: 19px;
 }
 
+.component-section {
+  padding: 12px;
+  border: 1px solid #d5d9df;
+  border-radius: 10px;
+  background: #f7f8fb;
+}
+
+.component-distress-fields {
+  margin-top: 12px;
+}
+
 .assessment-section h2 {
   margin: 0 0 11px;
   color: #52625a;
   font-size: 13px;
   font-weight: 750;
+}
+
+.assessment-section.component-section h2 {
+  color: #293a34;
+  line-height: 1.4;
 }
 
 .distress-fields {

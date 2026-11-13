@@ -176,7 +176,10 @@ const defaultGeometries: MapGeometries = {
 type AssessmentField = {
   label: string
   options?: string[]
-  kind?: 'severity' | 'text'
+  kind?: 'severity' | 'text' | 'number'
+  min?: number
+  max?: number
+  step?: number
   materialField?: string
   materials?: string[]
 }
@@ -192,13 +195,67 @@ type AssetAttributeField = {
   helperText?: string
 }
 
-const severityOptions = ['Minor', 'Major - Not Affecting', 'Major - Affecting', 'Not observed']
+type SmartFormComponent = {
+  id: string
+  label: string
+  distressPrefix: string
+  attributeLabels: string[]
+}
+
+const smartFormComponents: Partial<Record<AssetType, SmartFormComponent[]>> = {
+  bench: [
+    { id: 'support', label: 'Support', distressPrefix: 'Base / Support:', attributeLabels: [] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Plank / Slab:', attributeLabels: ['Surface Material'] },
+  ],
+  fireFixture: [
+    { id: 'top', label: 'Fire Fixture', distressPrefix: 'Top:', attributeLabels: [] },
+    { id: 'basePole', label: 'Base / Pole', distressPrefix: 'Base / Pole:', attributeLabels: [] },
+  ],
+  light: [
+    { id: 'post', label: 'Post', distressPrefix: 'Post:', attributeLabels: [] },
+    { id: 'luminaire', label: 'Luminaire', distressPrefix: 'Luminaire:', attributeLabels: ['LUMINAIRE_TYPE'] },
+  ],
+  sign: [
+    { id: 'auxiliary', label: 'Sign Plate', distressPrefix: 'Auxiliary:', attributeLabels: ['Type', 'Material', 'Sign Number'] },
+    { id: 'support', label: 'Base/Pole', distressPrefix: 'Support:', attributeLabels: ['Structure', 'Structure Material'] },
+  ],
+  sportsFixture: [
+    { id: 'support', label: 'Support', distressPrefix: 'Support:', attributeLabels: [] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Auxiliary:', attributeLabels: [] },
+  ],
+  table: [
+    { id: 'support', label: 'Support', distressPrefix: 'Support:', attributeLabels: ['Structure Material'] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Auxiliary:', attributeLabels: ['Surface Material'] },
+  ],
+  fenceLine: [
+    { id: 'support', label: 'Support', distressPrefix: 'Post:', attributeLabels: ['Post Material'] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Auxiliary:', attributeLabels: ['Fence Material'] },
+  ],
+  sportsFixtureLine: [
+    { id: 'support', label: 'Support', distressPrefix: 'Support:', attributeLabels: [] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Auxiliary:', attributeLabels: [] },
+  ],
+  bleachersPolygon: [
+    { id: 'support', label: 'Support', distressPrefix: 'Support:', attributeLabels: [] },
+    { id: 'auxiliary', label: 'Auxiliary', distressPrefix: 'Auxiliary:', attributeLabels: [] },
+  ],
+  sportsFixturesPolygon: [
+    { id: 'structure', label: 'Sports Fixture Structure', distressPrefix: 'Sports Fixture Structure', attributeLabels: [] },
+    { id: 'surface', label: 'Sports Fixture Surface', distressPrefix: 'Sports Fixture Surface', attributeLabels: [] },
+  ],
+}
+
+const severityOptions = ['Minor', 'Major - Not Affecting', 'Major - Affecting']
 const drinkingFountainSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affect Stability']
+const phoneSeverityOptions = ['Minor', 'Major - Non Affect Stability', 'Major - Affect Stability']
 const assetPresenceOptions = ['Yes', 'No / Missing', 'Removed', 'Abandoned in Place', 'Yes - Not Assessed']
 const anyDistressOptions = ['Yes', 'No']
+const assetsWithoutAnyDistress: AssetType[] = ['hydroFeaturesPolygon', 'playgroundsPolygon', 'sportsFixturesPolygon']
 const bedCoverageOptions = ['Less than 2/3', '2/3 to full']
+const normalizeMaterial = (material: string) => material.trim().toLowerCase().replace(/\s*\/\s*/g, '/')
 const materialBasedDistressTypes: AssetType[] = [
   'bollard',
+  'drinkingFountain',
   'statueArt',
   'flagPole',
   'litterContainer',
@@ -215,42 +272,44 @@ const materialBasedDistressTypes: AssetType[] = [
   'phone',
   'bench',
   'light',
+  'fenceLine',
+  'utilityLine',
+  'bleachersPolygon',
 ]
 
 const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   bench: [
-    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Unknown'] },
-    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Other', 'Unknown'] },
+    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Other', 'Unknown'] },
     { label: 'Type', options: ['Park Bench', 'Players Bench', 'Other Bench'] },
-    { label: 'BENCHMARK_PLAQUABLE', options: ['Yes - Can add a plaque', 'No - Cannot add a plaque', 'Already Has a Plaque'] },
   ],
   bikeRack: [
     { label: 'Type', options: ['Single', 'Multi Bike', 'Decorative Multi Bike', 'Multi Mobility Rack', 'Unknown'] },
-    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Unknown'], helperText: 'Used to show applicable distress types.' },
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other', 'Unknown'], helperText: 'Used to show applicable distress types.' },
   ],
   bollard: [
     { label: 'Type', options: ['Standard', 'T-Gate', 'Knock Down', 'Ornamental'] },
-    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal / Concrete', 'Brick / Stone', 'Unknown'] },
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal / Concrete', 'Brick / Stone', 'Other', 'Unknown'] },
     { label: 'SUBSTANDARD_FLAG', options: ['Standard (60cm Height)', 'Substandard (Below 60cm Height)', 'Unknown'] },
   ],
   drinkingFountain: [
-    { label: 'Material', options: ['Brick/Stone', 'Concrete', 'Metal', 'Unknown'] },
+    { label: 'Material', options: ['Brick/Stone', 'Concrete', 'Metal', 'Other', 'Unknown'] },
   ],
   fireFixture: [
-    { label: 'Fire Fixture Material', options: ['Metal', 'Block', 'Stone'] },
     { label: 'Type', options: ['Picnic Stove', 'Fire Pit', 'Fire Ring', 'Fireplace', 'Gas BBQ', 'Other'] },
+    { label: 'Fire Fixture Material', options: ['Metal', 'Block', 'Stone', 'Other'] },
   ],
   flagPole: [
-    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal/Concrete', 'Brick/Stone', 'Unknown'] },
+    { label: 'Material', options: ['Wood', 'Metal', 'Concrete', 'Composite', 'Plastic', 'Metal/Concrete', 'Brick/Stone', 'Other', 'Unknown'] },
   ],
   light: [
-    { label: 'Material', options: ['Metal', 'Wood', 'Concrete', 'Fiberglass'] },
+    { label: 'Material', options: ['Metal', 'Wood', 'Concrete', 'Fiberglass', 'Other'] },
     { label: 'Type', options: ['Pedestal', 'Light Standard', 'Decorative', 'Sign Light', 'Multi Flood', 'Single Flood', 'Bollard', 'Inground', 'Other', 'Unknown'] },
     { label: 'LUMINAIRE_TYPE', options: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
   ],
   litterContainer: [
     { label: 'Waste Type', options: ['Garbage', 'Recycling', 'Garbage and Recycling', 'Smoking Material', 'Dog Waste'], helperText: 'Dog Waste is listed in the manual as pending a domain addition.' },
-    { label: 'Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Plastic', 'Wood/Metal', 'Plastic/Metal', 'Wood', 'Unknown', 'Composite', 'Composite/Metal', 'Aggregate Finish/Metal'] },
+    { label: 'Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Plastic', 'Wood/Metal', 'Plastic/Metal', 'Wood', 'Unknown', 'Composite', 'Composite/Metal', 'Aggregate Finish/Metal', 'Other'] },
     { label: 'Mobility', options: ['No', 'Yes'] },
     { label: 'Type', options: ['45 Gallon Drum', 'Ashtray', 'Bear Proof', 'In Ground', 'Frame – Round', 'Frame – Rectangular'] },
   ],
@@ -261,7 +320,7 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   ],
   plaque: [
     { label: 'Text', kind: 'textarea', helperText: 'Transcribe the central theme; verbatim text is not required.' },
-    { label: 'Material', options: ['Brass', 'Bronze', 'Copper', 'Plastic', 'Steel', 'Concrete', 'Stone', 'Unknown', 'Aluminum'] },
+    { label: 'Material', options: ['Brass', 'Bronze', 'Copper', 'Plastic', 'Steel', 'Concrete', 'Stone', 'Other', 'Unknown', 'Aluminum'] },
     { label: 'Base Structure', options: ['Boulder', 'Building', 'Ground', 'Post', 'Unknown', 'Bench', 'Fence', 'Retaining Structure', 'Statue/Art', 'Table', 'Cairn', 'Bridge'] },
     { label: 'Base Material', options: ['Concrete', 'Aggregate Finish', 'Metal', 'Other', 'Stone', 'Wood', 'Unknown', 'Granite/Marble'] },
     { label: 'PARENT_ASSET_ID', kind: 'text', helperText: 'GlobalID of the parent asset, if applicable.' },
@@ -269,41 +328,36 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   ],
   prefabCurbing: [
     { label: 'Height', kind: 'number', unit: 'm', min: 0.2, max: 1.5, step: 0.1, helperText: 'Round to one decimal place.' },
-    { label: 'Material', options: ['Concrete', 'Wood', 'Composite', 'Rubber', 'Plastic', 'Unknown'] },
+    { label: 'Material', options: ['Concrete', 'Wood', 'Composite', 'Rubber', 'Plastic', 'Other', 'Unknown'] },
     { label: 'Type', options: ['Jersey Barrier', 'Parking Stopper', 'Mini Barrier', 'Unknown'] },
   ],
   sign: [
+    { label: 'Type', options: ['Bylaw', 'Descriptive', 'Park', 'Regulatory', 'Third Party', 'Unknown', 'Wayfinding'] },
+    { label: 'Material', options: ['Metal', 'Other', 'Plastic', 'Unknown', 'Wood'] },
+    { label: 'Sign Number', kind: 'number', min: 1, step: 1, helperText: 'Enter a positive integer.' },
+    { label: 'Structure', options: ['Bollard', 'Building', 'Cairn', 'Fence', 'Light Fixture', 'Other', 'Playground Equipment', 'Post', 'Power Pole', 'Railing', 'U Channel', 'Unknown', 'Utility'] },
+    { label: 'Structure Material', options: ['Metal', 'Composite', 'Plastic', 'Wood', 'Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other', 'Unknown'] },
     { label: 'Text', kind: 'textarea', helperText: 'Transcribe the central theme; verbatim text is not required.' },
-    { label: 'Braille', options: ['Yes', 'No'] },
-    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
-    { label: 'Illuminated', options: ['Yes', 'No', 'N/A'] },
-    { label: 'Structure Material', options: ['Metal', 'Composite', 'Plastic', 'Wood', 'Concrete', 'Brick', 'Unknown'] },
-    { label: 'Structure', options: ['U Channel', 'Post', 'Building', 'Fence', 'Bollard', 'Light Fixture', 'Other', 'Power Pole', 'Utility', 'Cairn', 'Playground Equipment'] },
-    { label: 'Type', options: ['Regulatory', 'Park', 'Descriptive', 'Third Party', 'Wayfinding', 'Bylaw'] },
+    { label: 'Width', kind: 'number', unit: 'mm', min: 0, step: 1 },
     { label: 'Height', kind: 'number', unit: 'mm', min: 0, step: 1 },
-    { label: 'Length', kind: 'number', unit: 'mm', min: 0, step: 1 },
-    { label: 'Style', options: ['Static', 'Changeable Copy', 'Digital', 'Neon'] },
     { label: 'Orientation', options: ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'] },
-    { label: 'Shape', options: ['Rectangle', 'Triangle', 'Circle', 'Square', 'Octagon', 'Other'] },
-    { label: 'Reflectivity', options: ['Yes', 'No'] },
-    { label: 'Background Colour', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
-    { label: 'Foreground Colour', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
-    { label: 'Description', kind: 'textarea' },
-    { label: 'Power Source', options: ['N/A', 'Grid Connected', 'Solar', 'Battery'] },
+    { label: 'Foreground Color', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
+    { label: 'Background Color', options: ['White', 'Black', 'Grey', 'Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Purple', 'Brown'] },
+    { label: 'Style', options: ['Static', 'Changeable Copy', 'Digital', 'Neon'] },
   ],
   sportsFixture: [
-    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
+    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Composite', 'Shale', 'Other'] },
     { label: 'Type', options: ['Basketball Net', 'Chess Table', 'Chin-up Bar', 'Other', 'Skateboard Fixture', 'Tetherball Pole', 'Net Post', 'Pitching Board', 'Outdoor Exercise Equipment', 'Frisbee Golf', 'Ball Washer', 'Funnel Ball', 'Home Plate', 'Foul Pole'] },
   ],
   statueArt: [
     { label: 'Artist', kind: 'text', helperText: 'Enter the artist name if possible.' },
-    { label: 'Material', options: ['Brass', 'Concrete', 'Multi', 'Steel', 'Stone', 'Bronze', 'Unknown'] },
+    { label: 'Material', options: ['Brass', 'Concrete', 'Aggregate Finish', 'Multi', 'Steel', 'Stone', 'Bronze', 'Other', 'Unknown'] },
     { label: 'HISTORICAL_RESOURCE', options: ['Yes', 'No', 'Unknown'] },
     { label: 'TYPE', options: ['Sculpture', 'Public Art', 'Monument', 'Memorial - War', 'Memorial - Other', 'Unknown', 'Plinth', 'Pillar'] },
   ],
   table: [
-    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Unknown'] },
-    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Unknown'] },
+    { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Other', 'Unknown'] },
+    { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Other', 'Unknown'] },
     { label: 'Type', options: ['Round Picnic Table', 'Square Picnic Table', 'Other Table', 'Unknown'] },
   ],
   utilityPoint: [
@@ -314,26 +368,26 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   ],
   fenceLine: [
     { label: 'Feature', kind: 'text' },
-    { label: 'Post Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Unknown'] },
-    { label: 'Fence Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Unknown'] },
+    { label: 'Post Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Glass', 'Other', 'Unknown'] },
+    { label: 'Fence Material', options: ['Metal', 'Wood', 'Composite', 'Concrete', 'Brick / Stone', 'Glass', 'Other', 'Unknown'] },
     { label: 'Type', options: ['Chain Link', 'Board Fence', 'Bollard Fence', 'Rail Fence', 'Decorative', 'Guard Rail', 'Wire Fence', 'Chain Link with Barbwire', 'Sound Wall', 'Wall', 'Unknown'] },
     { label: 'Height', kind: 'number', unit: 'm', min: 0, step: 0.1, helperText: 'Record to one decimal place.' },
     { label: 'Number_Of_Posts', kind: 'number', min: 0, step: 1 },
     { label: 'Colour', kind: 'text' },
   ],
   sportsFixtureLine: [
-    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Other'] },
+    { label: 'Material', options: ['Metal', 'Plastic', 'Wood', 'Composite', 'Shale', 'Other'] },
     { label: 'Type', options: ['Backstop', 'Backstop with Canopy', 'Bike Bump Fixture', 'Cricket Stop', 'Goal Posts with Uprights', 'Goal Posts', 'Other', 'Teaching Station'] },
     { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'] },
   ],
   utilityLine: [
-    { label: 'Material', options: ['Concrete', 'Copper', 'Metal', 'Other', 'Plastic', 'PVC', 'Steel', 'Tile', 'Wire', 'Unknown'] },
+    { label: 'Material', options: ['Concrete', 'Copper', 'Metal', 'Composite', 'Wood', 'Other', 'Plastic', 'PVC', 'Steel', 'Tile', 'Wire', 'Unknown'] },
     { label: 'Position', options: ['Underground', 'Surface', 'Overhead', 'Unknown'] },
     { label: 'Utility Type', options: ['Water', 'Storm', 'Irrigation', 'Power', 'Gas', 'Phone', 'Cable', 'Sanitary', 'Structural Anchor', 'Communications', 'Unknown'] },
     { label: 'Object Type', options: ['Swale', 'Line', 'Other'] },
   ],
   bedsPolygon: [
-    { label: 'Surface Type', options: ['Mulch', 'Gravel', 'Soil', 'Shale', 'Other', 'Converting to Naturalized', 'Field Stones', 'Unknown'] },
+    { label: 'Surface Type', options: ['Mulch', 'Gravel', 'Soil', 'Shale', 'Other', 'Other Material', 'Rubber Mulch', 'Converting to Naturalized', 'Field Stones', 'Unknown'] },
     { label: 'Content', options: ['Shrubs', 'Trees', 'Flowers', 'Other', 'Unknown', 'Converting to Naturalized'] },
     { label: 'Raised Bed', options: ['Yes', 'No'] },
     { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'], helperText: 'Condition is based only on surface material; vegetation condition is irrelevant to this rating.' },
@@ -342,7 +396,7 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   ],
   bleachersPolygon: [
     { label: 'Type', options: ['Permanent', 'Portable'] },
-    { label: 'Material', options: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Unknown'] },
+    { label: 'Material', options: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood /Concrete', 'Composite', 'Other', 'Unknown'] },
     { label: 'Number of Rows', kind: 'number', min: 0, step: 1, helperText: 'Count seats, not floors.' },
     { label: 'Condition Description', options: ['Very Good', 'Good', 'Fair', 'Poor', 'Very Poor', 'Removed'] },
   ],
@@ -350,8 +404,8 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
     { label: 'Type', options: ['Activity Pond', 'Creek', 'Dry Pond', 'Fountain', 'Natural Spring', 'Ornamental Pond', 'Pond', 'Unknown'] },
   ],
   playgroundsPolygon: [
-    { label: 'Surface Type', options: ['Sand', 'Bike bump', 'Rubber', 'Mulch', 'Sand and Mulch', 'Mulch and Rubber', 'Sand and Rubber', 'Gravel', 'Asphalt', 'Concrete', 'Ground.'] },
     { label: 'Type', options: ['Playground', 'Outdoor Exercise Area', 'Spray Deck', 'Spray Park', 'Wading Pool', 'Skateboard Park', 'Play Sandbox', 'Bike Bumps'] },
+    { label: 'Surface Type', options: ['Sand', 'Bike bump', 'Rubber', 'Mulch', 'Sand and Mulch', 'Mulch and Rubber', 'Sand and Rubber', 'Gravel', 'Asphalt', 'Concrete', 'Ground.'] },
   ],
   sportsFixturesPolygon: [
     { label: 'Material', options: ['Shale', 'Engineered Fill'] },
@@ -361,154 +415,413 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
 
 const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
   bench: [
+    { label: 'Base / Support: Chipping', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
     { label: 'Base / Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
+    { label: 'Base / Support: Loose Connections / Missing Parts', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Leaning', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Loose Base', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Base / Support: Paint Peeling over 30%', materialField: 'Structure Material', materials: ['Metal', 'Wood', 'Other'] },
     { label: 'Base / Support: Rusting', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
     { label: 'Base / Support: Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
-    { label: 'Base / Support: Loose Connections / Missing Parts', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Base / Support: Splitting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
-    { label: 'Base / Support: Distortion / Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Plank / Slab: Cracking', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Composite', 'Concrete', 'Other'] },
+    { label: 'Base / Support: Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Base / Support: Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Other Distress', kind: 'text', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Chipping', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Concrete', 'Stone', 'Other'] },
+    { label: 'Plank / Slab: Cracking', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Concrete', 'Stone', 'Other'] },
     { label: 'Plank / Slab: Paint Peeling over 30%', materialField: 'Surface Material', materials: ['Wood', 'Metal', 'Other'] },
-    { label: 'Plank / Slab: Rusting / Deformation (Bent)', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
-    { label: 'Plank / Slab: Loose Connections / Missing Parts', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Plank / Slab: Splitting / Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
-    { label: 'Plank / Slab: Worn / Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Rusting', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
+    { label: 'Plank / Slab: Deformation (Bent)', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
+    { label: 'Plank / Slab: Loose Connections / Missing Parts', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Splitting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Plank / Slab: Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Plank / Slab: Worn', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Leaning', materialField: 'Surface Material', materials: ['Other'] },
+    { label: 'Plank / Slab: Loose Base', materialField: 'Surface Material', materials: ['Other'] },
+    { label: 'Plank / Slab: Other Distress', kind: 'text', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   bikeRack: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
     { label: 'Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
     { label: 'Loose Base', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
-    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
     { label: 'Paint Peeling', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal/Concrete', 'Other'] },
-    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
   ],
   bollard: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick / Stone', 'Metal / Concrete', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Brick / Stone', 'Metal / Concrete', 'Other'] },
     { label: 'Paint Peeling over 30%', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal / Concrete', 'Other'] },
-    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal / Concrete', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Metal', 'Metal / Concrete', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal / Concrete', 'Other'] },
     { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
   ],
   drinkingFountain: [
-    { label: 'Loose Connections / Missing Parts', options: drinkingFountainSeverityOptions },
-    { label: 'Leaning', options: drinkingFountainSeverityOptions },
-    { label: 'Loose Base', options: drinkingFountainSeverityOptions },
-    { label: 'Other Distress', options: drinkingFountainSeverityOptions },
+    { label: 'Chipping', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Other'] },
+    { label: 'Cracking', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
+    { label: 'Leaning', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
+    { label: 'Loose Base', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
+    { label: 'Rusting', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Deformation (Bent)', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Paint Peeling', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Splitting', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
+    { label: 'Rotting', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
+    { label: 'Worn', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
+    { label: 'Distortion', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
   ],
   fireFixture: [
+    { label: 'Base / Pole: Chipping', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Other'] },
     { label: 'Base / Pole: Cracking', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Other'] },
-    { label: 'Base / Pole: Rusting / Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Pole: Paint Peeling', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Base / Pole: Splitting', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Base / Pole: Rotting', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Base / Pole: Worn', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Base / Pole: Distortion', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Base / Pole: Other Distress', kind: 'text', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
+    { label: 'Base / Pole: Rusting', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Pole: Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
     { label: 'Base / Pole: Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
-    { label: 'Base / Pole: Leaning / Loose Base', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
-    { label: 'Top: Deformation (Bent) / Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Base / Pole: Leaning', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
+    { label: 'Base / Pole: Loose Base', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Chipping', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Cracking', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Leaning', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Loose Base', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Paint Peeling', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Splitting', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Rotting', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Worn', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Distortion', materialField: 'Fire Fixture Material', materials: ['Other'] },
+    { label: 'Top: Rusting', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Top: Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Top: Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Top: Other Distress', kind: 'text', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
   ],
   flagPole: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
     { label: 'Rusting', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
-    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
     { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
-    { label: 'Loose Base / Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Wood', 'Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
   ],
   light: [
-    { label: 'Post: Cracking', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Other'] },
-    { label: 'Post: Loose Base / Leaning', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
-    { label: 'Post: Paint Peeling / Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Post: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Post: Chipping', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Other'] },
+    { label: 'Post: Cracking', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Fiberglass', 'Other'] },
+    { label: 'Post: Loose Base', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
+    { label: 'Post: Leaning', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
+    { label: 'Post: Paint Peeling', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Rusting', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Post: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
     { label: 'Post: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
+    { label: 'Post: Worn', materialField: 'Material', materials: ['Fiberglass', 'Other'] },
+    { label: 'Post: Distortion', materialField: 'Material', materials: ['Fiberglass', 'Other'] },
+    { label: 'Post: Other Distress', kind: 'text', materialField: 'Material', materials: ['Aggregate Finish', 'Concrete', 'Metal', 'Fiberglass', 'Wood', 'Other'] },
     { label: 'Luminaire: Loose Connections / Missing Parts', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
   ],
   litterContainer: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Other'] },
-    { label: 'Paint Peeling / Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Aggregate Finish/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Aggregate Finish/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Aggregate Finish/Metal', 'Metal', 'Plastic/Metal', 'Wood/Metal', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Aggregate Finish/Metal', 'Metal', 'Plastic/Metal', 'Wood/Metal', 'Other'] },
     { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
     { label: 'Loose Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
-    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Wood/Metal', 'Other'] },
-    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
   ],
   phone: [
-    { label: 'Phone Functionality / Dial Tone', materialField: 'Material', materials: ['Metal', 'Plastic', 'Concrete', 'Wood', 'Other'] },
-    { label: 'Structure: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Plastic', 'Concrete', 'Wood', 'Other'] },
+    { label: 'Dial Tone is Heard', options: ['Yes', 'No', 'NoValue'] },
+    { label: 'Vital Component Missing or Broken', options: phoneSeverityOptions },
+    { label: 'Structure is Failing', options: phoneSeverityOptions },
   ],
   plaque: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Stone', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Stone', 'Other'] },
     { label: 'Paint Peeling', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Other'] },
-    { label: 'Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Other'] },
     { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
-    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Plastic', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Plastic', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Plastic', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Other'] },
+    { label: 'Base Material: Splitting', materialField: 'Base Material', materials: ['Wood'] },
+    { label: 'Base Material: Rotting', materialField: 'Base Material', materials: ['Wood'] },
     { label: 'Legibility Affected', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
   ],
   prefabCurbing: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
-    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
-    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
   ],
   sign: [
-    { label: 'Auxiliary: Cracking / Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Paint Peeling / Rotting', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
-    { label: 'Auxiliary: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
-    { label: 'Auxiliary: Loose Connection / Missing Part / Distortion', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Brick', 'Other'] },
-    { label: 'Support: Paint Peeling / Rusting / Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Wood', 'Other'] },
-    { label: 'Support: Loose Connections / Missing Parts / Loose Base / Leaning', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Support: Splitting / Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
-    { label: 'Support: Worn / Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Chipping', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Legibility Affected', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Leaning', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Loose Base', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Rusting', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Chipping', materialField: 'Structure Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
+    { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Wood', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Loose Base', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Other'] },
+    { label: 'Support: Splitting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   sportsFixture: [
+    { label: 'Support: Chipping', materialField: 'Material', materials: ['Other'] },
     { label: 'Support: Cracking', materialField: 'Material', materials: ['Other'] },
-    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Support: Rusting / Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
     { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
-    { label: 'Support: Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Support: Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Auxiliary: Cracking', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
   ],
   statueArt: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Multi', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Multi', 'Other'] },
-    { label: 'Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
-    { label: 'Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
-    { label: 'Splitting / Rotting / Worn / Distortion', materialField: 'Material', materials: ['Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Loose Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
   ],
   table: [
+    { label: 'Support: Chipping', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
     { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
-    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Support: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Structure Material', materials: ['Metal', 'Wood', 'Other'] },
-    { label: 'Support: Splitting / Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
-    { label: 'Support: Worn / Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Loose Base', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Structure Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Structure Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Support: Splitting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Chipping', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
     { label: 'Auxiliary: Cracking', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
+    { label: 'Auxiliary: Leaning', materialField: 'Surface Material', materials: ['Other'] },
+    { label: 'Auxiliary: Loose Base', materialField: 'Surface Material', materials: ['Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Surface Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Splitting / Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
-    { label: 'Auxiliary: Worn / Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Rusting', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Deformation (Bent)', materialField: 'Surface Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling', materialField: 'Surface Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Splitting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Worn', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   utilityPoint: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
     { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
-    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Leaning / Damaged Base', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Metal', 'Copper', 'Wood', 'Other'] },
-    { label: 'Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Worn / Distortion', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
-    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Damaged Base', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Metal', 'Copper', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Copper', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
   ],
-  fenceLine: [{ label: 'Fence Structure' }, { label: 'Fence Alignment / Continuity' }],
+  fenceLine: [
+    { label: 'Post: Chipping', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
+    { label: 'Post: Cracking', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
+    { label: 'Post: Loose Connections / Missing Parts', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Post: Leaning', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Post: Loose Base', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Post: Rusting', materialField: 'Post Material', materials: ['Metal', 'Other'] },
+    { label: 'Post: Deformation (Bent)', materialField: 'Post Material', materials: ['Metal', 'Other'] },
+    { label: 'Post: Paint Peeling', materialField: 'Post Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Post: Splitting', materialField: 'Post Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Rotting', materialField: 'Post Material', materials: ['Wood', 'Other'] },
+    { label: 'Post: Worn', materialField: 'Post Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Post: Distortion', materialField: 'Post Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Post: Other Distress', kind: 'text', materialField: 'Post Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Chipping', materialField: 'Fence Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Fence Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
+    { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Fence Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Leaning', materialField: 'Fence Material', materials: ['Other'] },
+    { label: 'Auxiliary: Loose Base', materialField: 'Fence Material', materials: ['Other'] },
+    { label: 'Auxiliary: Rusting', materialField: 'Fence Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Deformation (Bent)', materialField: 'Fence Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling', materialField: 'Fence Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Splitting', materialField: 'Fence Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Rotting', materialField: 'Fence Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Worn', materialField: 'Fence Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Distortion', materialField: 'Fence Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Fence Material', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+  ],
   sportsFixtureLine: [
+    { label: 'Auxiliary: Chipping', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Chipping', materialField: 'Material', materials: ['Other'] },
     { label: 'Support: Cracking', materialField: 'Material', materials: ['Other'] },
-    { label: 'Support: Loose Connections / Missing Parts / Leaning / Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Support: Rusting / Deformation (Bent) / Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
-    { label: 'Support: Splitting / Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
-    { label: 'Support: Worn / Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Auxiliary: Cracking / Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Support: Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Leaning', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Loose Base', materialField: 'Material', materials: ['Other'] },
+    { label: 'Auxiliary: Rusting', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Auxiliary: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
   ],
-  utilityLine: [{ label: 'Utility Line Condition' }],
+  utilityLine: [
+    { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
+    { label: 'Cracking', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Leaning', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Damaged Base', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Rusting', materialField: 'Material', materials: ['Copper', 'Metal', 'Other'] },
+    { label: 'Deformation (Bent)', materialField: 'Material', materials: ['Copper', 'Metal', 'Other'] },
+    { label: 'Paint Peeling', materialField: 'Material', materials: ['Metal', 'Wood', 'Other'] },
+    { label: 'Splitting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
+    { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
+    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+  ],
   bedsPolygon: [
-    { label: 'Mulch Coverage', options: bedCoverageOptions, materialField: 'Surface Type', materials: ['Mulch'] },
-    { label: 'Surface Plant Coverage', options: bedCoverageOptions, materialField: 'Content', materials: ['Shrubs', 'Trees', 'Flowers'] },
-    { label: 'Other Distress (describe)', kind: 'text', materialField: 'Surface Type', materials: ['Other'] },
+    { label: 'Surface Material Coverage', options: bedCoverageOptions, materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Other Material', 'Rubber Mulch', 'Shale', 'Soil'] },
+    { label: 'Living Plant Percentage', kind: 'number', min: 0, max: 100, step: 1, materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Other Material', 'Rubber Mulch', 'Shale', 'Soil'] },
+    { label: 'Other Distress (describe)', kind: 'text', materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Other Material', 'Rubber Mulch', 'Shale', 'Soil'] },
+    { label: 'Loose Connections / Missing Parts', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Leaning', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Loose Base', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Rusting', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Deformation (Bent)', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Paint Peeling', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Splitting', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Rotting', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Worn', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Distortion', materialField: 'Surface Type', materials: ['Other Material'] },
+    { label: 'Other Distress (describe and attach photo)', kind: 'text', materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Other Material', 'Rubber Mulch'] },
     { label: 'Minor (Weeds)', options: ['No', 'Yes'], materialField: 'Surface Type', materials: ['Mulch', 'Soil', 'Gravel', 'Shale', 'Field Stones', 'Other'] },
+    { label: 'Raised Bed Structure Material: Splitting', materialField: 'Raised Bed Structure Material', materials: ['Wood'] },
+    { label: 'Raised Bed Structure Material: Rotting', materialField: 'Raised Bed Structure Material', materials: ['Wood'] },
   ],
-  bleachersPolygon: [{ label: 'Support Bleachers' }, { label: 'Auxiliary Bleacher' }],
+  bleachersPolygon: [
+    { label: 'Support: Chipping', materialField: 'Material', materials: ['Concrete', 'Other'] },
+    { label: 'Support: Cracking', materialField: 'Material', materials: ['Concrete', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Metal', 'Other'] },
+    { label: 'Support: Splitting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Distortion', materialField: 'Material', materials: ['Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
+    { label: 'Auxiliary: Chipping', materialField: 'Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Cracking', materialField: 'Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Rusting', materialField: 'Material', materials: ['Concrete/Material', 'Metal', 'Other'] },
+    { label: 'Auxiliary: Deformation (Bent)', materialField: 'Material', materials: ['Concrete/Material', 'Metal', 'Other'] },
+    { label: 'Auxiliary: Paint Peeling', materialField: 'Material', materials: ['Concrete/Material', 'Metal', 'Other'] },
+    { label: 'Auxiliary: Splitting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Wood/Concrete', 'Other'] },
+    { label: 'Auxiliary: Rotting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Wood/Concrete', 'Other'] },
+    { label: 'Auxiliary: Worn', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Distortion', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Flooring Gaps of 25mm or more', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+  ],
   hydroFeaturesPolygon: [],
-  playgroundsPolygon: [{ label: 'Playground Structure' }, { label: 'Playground Surface' }, { label: 'Playground Components' }],
+  playgroundsPolygon: [
+    { label: 'Playground Structure' },
+    { label: 'Playground Surface: Chipping', materialField: 'Surface Type', materials: ['Concrete'] },
+    { label: 'Playground Surface' },
+    { label: 'Playground Components' },
+  ],
   sportsFixturesPolygon: [{ label: 'Sports Fixture Structure' }, { label: 'Sports Fixture Surface' }],
 }
 
@@ -701,6 +1014,74 @@ function AssetIllustration({ type }: { type: AssetType }) {
   return <img className="asset-illustration" src={assetType.icon} alt={`${assetType.label} icon`} />
 }
 
+function AssessmentAttribute({
+  field,
+  value,
+  onChange,
+}: {
+  field: AssetAttributeField
+  value: string
+  onChange: (label: string, value: string) => void
+}) {
+  const { label, options, kind, unit, min, max, step, helperText } = field
+
+  return (
+    <label className="distress-field" key={label}>
+      <span>{label}</span>
+      {options ? (
+        <span className="select-wrap">
+          <select value={value} onChange={(event) => onChange(label, event.target.value)}>
+            <option value="">Select value</option>
+            {options.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+          <span aria-hidden="true">⌄</span>
+        </span>
+      ) : kind === 'textarea' ? (
+        <textarea
+          className="assessment-text-input assessment-text-input--textarea"
+          value={value}
+          onChange={(event) => onChange(label, event.target.value)}
+        />
+      ) : (
+        <span className={unit ? 'measurement-wrap' : undefined}>
+          <input
+            className="assessment-text-input"
+            type={kind ?? 'text'}
+            value={value}
+            min={min}
+            max={max}
+            step={step}
+            onChange={(event) => onChange(label, event.target.value)}
+          />
+          {unit && <span>{unit}</span>}
+        </span>
+      )}
+      {helperText && <small className="field-helper">{helperText}</small>}
+    </label>
+  )
+}
+
+function AnyDistressField({
+  value,
+  onChange,
+}: {
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <label className="distress-field">
+      <span>Any Distress?</span>
+      <span className="select-wrap">
+        <select value={value} onChange={(event) => onChange(event.target.value)}>
+          <option value="">Select</option>
+          {anyDistressOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+        <span aria-hidden="true">⌄</span>
+      </span>
+    </label>
+  )
+}
+
 function App() {
   const [selectedId, setSelectedId] = useState(demoAssets[0].id)
   const [isPanelOpen, setIsPanelOpen] = useState(true)
@@ -714,18 +1095,62 @@ function App() {
   const visibleAssets = demoAssets
   const geometries = defaultGeometries
   const assetAssessment = assessments[selectedAsset.id] ?? {}
-  const primaryDistressFields = assessmentFieldsByType[selectedAsset.type].filter(({ materialField, materials }) => {
-    if (!materialField || !materials) return true
+  const componentDefinitions = smartFormComponents[selectedAsset.type]
+  function getApplicableDistressFields(fields: AssessmentField[]) {
+    return fields.filter(({ materialField, materials }) => {
+      if (!materialField || !materials) return true
 
-    const selectedMaterial = assetAssessment[materialField]
-    if (!selectedMaterial) return false
-    if (selectedMaterial === 'Unknown') return true
+      const selectedMaterial = assetAssessment[materialField]
+      if (!selectedMaterial) return false
+      const normalizedMaterial = normalizeMaterial(selectedMaterial)
+      return materials.some((material) => normalizeMaterial(material) === normalizedMaterial)
+    })
+  }
+  const primaryDistressFields = getApplicableDistressFields(assessmentFieldsByType[selectedAsset.type])
+  const componentDistressSections = componentDefinitions?.map((component) => ({
+    ...component,
+    distressFields: getApplicableDistressFields(
+      assessmentFieldsByType[selectedAsset.type].filter(({ label }) => label.startsWith(component.distressPrefix)),
+    ),
+  }))
 
-    const selectedMaterials = selectedMaterial
-      .split(/\s*\/\s*|,\s*/)
-      .map((material) => material.trim().toLowerCase())
-    return materials.some((material) => selectedMaterials.includes(material.toLowerCase()))
-  })
+  function renderDistressFields(fields: AssessmentField[]) {
+    return fields.map(({ label, options, kind, min, max, step }) => (
+      <label className="distress-field" key={label}>
+        <span>{label}</span>
+        {kind === 'text' ? (
+          <input
+            className="assessment-text-input"
+            type="text"
+            value={assetAssessment[label] ?? ''}
+            onChange={(event) => updateDistress(label, event.target.value)}
+            placeholder="Describe observed distress"
+          />
+        ) : kind === 'number' ? (
+          <input
+            className="assessment-text-input"
+            type="number"
+            min={min}
+            max={max}
+            step={step}
+            value={assetAssessment[label] ?? ''}
+            onChange={(event) => updateDistress(label, event.target.value)}
+          />
+        ) : (
+          <span className="select-wrap">
+            <select
+              value={assetAssessment[label] ?? ''}
+              onChange={(event) => updateDistress(label, event.target.value)}
+            >
+              <option value="">Select {options ? 'value' : 'level'}</option>
+              {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
+            </select>
+            <span aria-hidden="true">⌄</span>
+          </span>
+        )}
+      </label>
+    ))
+  }
 
   useEffect(() => {
     if (!photo) {
@@ -849,7 +1274,6 @@ function App() {
               <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
 
               <div className="assessment-section">
-                <h2>Asset presence</h2>
                 <div className="distress-fields">
                   <label className="distress-field">
                     <span>Asset Present</span>
@@ -867,110 +1291,147 @@ function App() {
                 </div>
               </div>
 
-              <div className="assessment-section">
-                <h2>Primary Characteristics</h2>
-                <div className="distress-fields">
-                  {assetAttributesByType[selectedAsset.type].map(({ label, options, kind, unit, min, max, step, helperText }) => (
-                    <label className="distress-field" key={label}>
-                      <span>{label}</span>
-                      {options ? (
-                        <span className="select-wrap">
-                          <select
-                            value={assetAssessment[label] ?? ''}
-                            onChange={(event) => updateDistress(label, event.target.value)}
-                          >
-                            <option value="">Select {options ? 'value' : 'level'}</option>
-                            {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
-                          </select>
-                          <span aria-hidden="true">⌄</span>
-                        </span>
-                      ) : kind === 'textarea' ? (
-                        <textarea
-                          className="assessment-text-input assessment-text-input--textarea"
-                          value={assetAssessment[label] ?? ''}
-                          onChange={(event) => updateDistress(label, event.target.value)}
-                        />
-                      ) : (
-                        <span className={unit ? 'measurement-wrap' : undefined}>
-                          <input
-                            className="assessment-text-input"
-                            type={kind ?? 'text'}
-                            value={assetAssessment[label] ?? ''}
-                            min={min}
-                            max={max}
-                            step={step}
-                            onChange={(event) => updateDistress(label, event.target.value)}
-                          />
-                          {unit && <span>{unit}</span>}
-                        </span>
-                      )}
-                      {helperText && <small className="field-helper">{helperText}</small>}
-                    </label>
-                  ))}
-                  <label className="distress-field">
-                    <span>Any Distress?</span>
-                    <span className="select-wrap">
-                      <select
-                        value={assetAssessment['Any Distress?'] ?? ''}
-                        onChange={(event) => updateDistress('Any Distress?', event.target.value)}
-                      >
-                        <option value="">Select</option>
-                        {anyDistressOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </select>
-                      <span aria-hidden="true">⌄</span>
-                    </span>
-                  </label>
-                </div>
-              </div>
+              {assetAssessment['Asset Present'] === 'Yes' && (
+                <>
+                  {componentDistressSections ? (
+                    <>
+                      {componentDistressSections.map((component, index) => {
+                        const secondaryAttributeLabels = new Set(componentDistressSections.slice(1).flatMap(({ attributeLabels }) => attributeLabels))
+                        const signStructureOptions = ['U Channel', 'Post', 'Other', 'Unknown']
+                        const componentAttributes = assetAttributesByType[selectedAsset.type].filter(({ label }) => {
+                          if (selectedAsset.type === 'sign') {
+                            return component.attributeLabels.includes(label)
+                              && (label !== 'Structure Material' || signStructureOptions.includes(assetAssessment.Structure ?? ''))
+                          }
+                          return index === 0
+                            ? !secondaryAttributeLabels.has(label)
+                            : component.attributeLabels.includes(label)
+                        })
+                        const anyDistressKey = `Any Distress? (${component.id})`
+                        const allComponentFields = assessmentFieldsByType[selectedAsset.type]
+                          .filter(({ label }) => label.startsWith(component.distressPrefix))
+                        const componentDistressFields = selectedAsset.type === 'sign'
+                          && component.id === 'support'
+                          && !signStructureOptions.includes(assetAssessment.Structure ?? '')
+                          ? []
+                          : component.distressFields
+                        const componentHeading = selectedAsset.type === 'sign'
+                          ? `${index === 0 ? 'Secondary' : 'Primary'} Characteristics (${component.label})`
+                          : `${index === 0 ? 'Primary' : 'Secondary'} Characteristics (${component.label})`
 
-              {primaryDistressFields.length > 0
-                && (!materialBasedDistressTypes.includes(selectedAsset.type) || assetAssessment['Any Distress?'] === 'Yes') && (
-                <div className="assessment-section">
-                  <h2>{materialBasedDistressTypes.includes(selectedAsset.type) ? 'Primary Distress' : 'Component distress'}</h2>
-                  {materialBasedDistressTypes.includes(selectedAsset.type) && (
-                    <p className="field-helper distress-reminder">
-                      {selectedAsset.type === 'drinkingFountain'
-                        ? 'Major Affect Stability or Function - Take a photo.'
-                        : 'Major Affect Stability or Function.'}
-                    </p>
-                  )}
-                  <div className="distress-fields">
-                    {primaryDistressFields.map(({ label, options, kind }) => (
-                      <label className="distress-field" key={label}>
-                        <span>{label}</span>
-                        {kind === 'text' ? (
-                          <input
-                            className="assessment-text-input"
-                            type="text"
-                            value={assetAssessment[label] ?? ''}
-                            onChange={(event) => updateDistress(label, event.target.value)}
-                            placeholder="Describe observed distress"
-                          />
-                        ) : (
-                          <span className="select-wrap">
-                            <select
-                              value={assetAssessment[label] ?? ''}
-                              onChange={(event) => updateDistress(label, event.target.value)}
-                            >
-                              <option value="">Select {options ? 'value' : 'level'}</option>
-                              {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
-                            </select>
-                            <span aria-hidden="true">⌄</span>
-                          </span>
+                        return (
+                          <section className="assessment-section component-section" key={component.id}>
+                            <h2>{componentHeading}</h2>
+                            <div className="distress-fields">
+                              {componentAttributes.map((field) => (
+                                <AssessmentAttribute
+                                  field={field}
+                                  key={field.label}
+                                  value={assetAssessment[field.label] ?? ''}
+                                  onChange={updateDistress}
+                                />
+                              ))}
+                              <AnyDistressField
+                                value={assetAssessment[anyDistressKey] ?? ''}
+                                onChange={(value) => updateDistress(anyDistressKey, value)}
+                              />
+                            </div>
+                            {assetAssessment[anyDistressKey] === 'Yes' && componentDistressFields.length > 0 && (
+                              <>
+                                {materialBasedDistressTypes.includes(selectedAsset.type) && (
+                                  <p className="field-helper distress-reminder">
+                                    {selectedAsset.type === 'drinkingFountain'
+                                      ? 'Major Affect Stability or Function - Take a photo.'
+                                      : 'Major Affect Stability or Function.'}
+                                  </p>
+                                )}
+                                <div className="distress-fields component-distress-fields">
+                                  {renderDistressFields(componentDistressFields)}
+                                </div>
+                              </>
+                            )}
+                            {assetAssessment[anyDistressKey] === 'Yes'
+                              && componentDistressFields.length === 0
+                              && (selectedAsset.type !== 'sign' || component.id !== 'support' || signStructureOptions.includes(assetAssessment.Structure ?? ''))
+                              && allComponentFields.length > 0
+                              && (
+                                <p className="field-helper distress-reminder">Select a material with defined distress types above.</p>
+                              )}
+                          </section>
+                        )
+                      })}
+                      {selectedAsset.type === 'sign' && (
+                        <section className="assessment-section component-section">
+                          <h2>Additional Characteristics</h2>
+                          <div className="distress-fields">
+                            {assetAttributesByType.sign
+                              .filter(({ label }) => ['Text', 'Width', 'Height', 'Orientation', 'Foreground Color', 'Background Color', 'Style'].includes(label))
+                              .map((field) => (
+                                <AssessmentAttribute
+                                  field={field}
+                                  key={field.label}
+                                  value={assetAssessment[field.label] ?? ''}
+                                  onChange={updateDistress}
+                                />
+                              ))}
+                          </div>
+                        </section>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div className="assessment-section">
+                        <h2>Primary Characteristics</h2>
+                        <div className="distress-fields">
+                          {assetAttributesByType[selectedAsset.type].map((field) => (
+                            <AssessmentAttribute
+                              field={field}
+                              key={field.label}
+                              value={assetAssessment[field.label] ?? ''}
+                              onChange={updateDistress}
+                            />
+                          ))}
+                        </div>
+                      </div>
+
+                      {!assetsWithoutAnyDistress.includes(selectedAsset.type) && (
+                        <div className="assessment-section">
+                          <h2>Distress</h2>
+                          <div className="distress-fields">
+                            <AnyDistressField
+                              value={assetAssessment['Any Distress?'] ?? ''}
+                              onChange={(value) => updateDistress('Any Distress?', value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {primaryDistressFields.length > 0
+                        && (assetsWithoutAnyDistress.includes(selectedAsset.type) || assetAssessment['Any Distress?'] === 'Yes') && (
+                        <div className="assessment-section">
+                          <h2>Primary Distress</h2>
+                          {materialBasedDistressTypes.includes(selectedAsset.type) && (
+                            <p className="field-helper distress-reminder">
+                              {selectedAsset.type === 'drinkingFountain'
+                                ? 'Major Affect Stability or Function - Take a photo.'
+                                : 'Major Affect Stability or Function.'}
+                            </p>
+                          )}
+                          <div className="distress-fields">
+                            {renderDistressFields(primaryDistressFields)}
+                          </div>
+                        </div>
+                      )}
+                      {materialBasedDistressTypes.includes(selectedAsset.type)
+                        && assetAssessment['Any Distress?'] === 'Yes'
+                        && primaryDistressFields.length === 0 && (
+                          <div className="assessment-section">
+                            <h2>Primary Distress</h2>
+                            <p className="field-helper distress-reminder">Select a material with defined distress types above.</p>
+                          </div>
                         )}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {materialBasedDistressTypes.includes(selectedAsset.type)
-                && assetAssessment['Any Distress?'] === 'Yes'
-                && primaryDistressFields.length === 0 && (
-                  <div className="assessment-section">
-                    <h2>Primary Distress</h2>
-                    <p className="field-helper distress-reminder">Select the relevant material above to show applicable distress types.</p>
-                  </div>
-                )}
+                    </>
+                  )}
 
               <div className="assessment-section">
                 <h2>Graffiti and Hazards Reporting</h2>
@@ -1029,6 +1490,8 @@ function App() {
                 <span><strong>{photo ? 'Replace field photo' : 'Add field photo'}</strong><small>Choose an image from your device</small></span>
                 <span className="upload-arrow" aria-hidden="true">↑</span>
               </label>
+                </>
+              )}
 
               <button className={`save-button${savedIds.includes(selectedAsset.id) ? ' save-button--saved' : ''}`} type="submit">
                 {savedIds.includes(selectedAsset.id) ? '✓  Draft saved for this session' : 'Save assessment draft'}
