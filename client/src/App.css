@@ -180,7 +180,7 @@
 }
 
 .map-pin--bikeRack .pin-icon {
-  filter: hue-rotate(-44deg) saturate(.85) drop-shadow(0 1px 2px #1d302d80);
+  filter: hue-rotate(-44deg) saturate(1.275) drop-shadow(0 1px 2px #1d302d80);
 }
 
 .pin-check {
