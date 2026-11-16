@@ -34,6 +34,8 @@ type Asset = {
   x: number
   y: number
   coordinates: string
+  examplePhoto?: string
+  description?: string
 }
 
 const assetTypes: { id: AssetType; label: string; short: string; color: string; icon: string }[] = [
@@ -95,7 +97,17 @@ const demoAssets: Asset[] = [
   { id: 'PH-001', type: 'phone', name: 'Emergency phone', x: 86.036035, y: 34.415585, coordinates: '53.630962°N 113.556686°W' },
   { id: 'PL-001', type: 'plaque', name: 'Park information plaque', x: 54.3, y: 80.6, coordinates: '53.631059°N 113.556832°W' },
   { id: 'PC-001', type: 'prefabCurbing', name: 'Garden prefab curbing', x: 58.783783, y: 16.774891, coordinates: '53.630831°N 113.557037°W' },
-  { id: 'SI-001', type: 'sign', name: 'Pathway direction sign', x: 78.69, y: 22.14, coordinates: '53.630623°N 113.555541°W' },
+  {
+    id: 'SI-001',
+    type: 'sign',
+    name: 'Parking regulation sign',
+    x: 78.69,
+    y: 22.14,
+    coordinates: '53.630623°N 113.555541°W',
+    examplePhoto: '/assets/examples/sign-example.jpg',
+    description:
+      'When shaking the support pole of the sign, the base is stiff and secured to the surface of the ground but the sign plate dangles barely from one screw causing the entire sign plate to be wobbly and upside down. The field technician measured the side of the sign plate and observed it to be ~60cm.',
+  },
   { id: 'SF-001', type: 'sportsFixture', name: 'Court sports fixture', x: 70.38, y: 47, coordinates: '53.630840°N 113.555196°W' },
   { id: 'SA-001', type: 'statueArt', name: 'Garden statue art', x: 46.62, y: 41.67, coordinates: '53.631232°N 113.555843°W' },
   { id: 'TA-001', type: 'table', name: 'Picnic table', x: 66.15, y: 90.23, coordinates: '53.631151°N 113.557118°W' },
@@ -870,16 +882,19 @@ const safetyHazardOptions = [
 ]
 const graffitiOptions = ['No Graffiti', 'General', 'Offensive Report 311']
 
+const geometryAssets = demoAssets.filter((asset) => geometryTypes.includes(asset.type))
+const pinAssets = demoAssets.filter((asset) => !geometryTypes.includes(asset.type))
+const lightDistressOrder = ['Outer Casing Damage', 'Bulb Area Damage', 'Loose Connections / Missing Parts', 'Other Distress']
+const poleSportsDistressOrder = ['Netting Damage', 'Structure Damage', 'Loose Connections / Missing Parts', 'Other Distress']
+const signStructureOptions = ['U Channel', 'Post', 'Other', 'Unknown']
+const secondarySportsFixtureTypes = ['Backstop', 'Backstop with Canopy', 'Teaching Station']
+
 function MapAssetGeometries({
-  visibleAssets,
   selectedAsset,
   onSelect,
-  geometries,
 }: {
-  visibleAssets: Asset[]
   selectedAsset: Asset
   onSelect: (asset: Asset) => void
-  geometries: MapGeometries
 }) {
   return (
     <svg
@@ -888,8 +903,8 @@ function MapAssetGeometries({
       preserveAspectRatio="none"
       aria-label="Map asset geometries"
     >
-      {visibleAssets.filter((asset) => geometryTypes.includes(asset.type)).map((asset) => {
-        const geometry = geometries[asset.type]
+      {geometryAssets.map((asset) => {
+        const geometry = defaultGeometries[asset.type]
         if (!geometry) return null
         const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
         const isSelected = asset.id === selectedAsset.id
@@ -920,126 +935,6 @@ function MapAssetGeometries({
           </g>
         )
       })}
-    </svg>
-  )
-}
-
-function MapBackdrop() {
-  return (
-    <svg className="map-backdrop" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="map-grass" width="38" height="34" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="8" r="1.4" fill="#71977d" opacity=".32" />
-          <circle cx="22" cy="23" r="1.8" fill="#7fa287" opacity=".3" />
-          <circle cx="34" cy="7" r="1" fill="#557d68" opacity=".36" />
-          <path d="M12 28l3-3m13-10 2-3" stroke="#8bac91" strokeWidth="1.4" opacity=".5" />
-        </pattern>
-        <pattern id="water-lines" width="28" height="20" patternUnits="userSpaceOnUse">
-          <path d="M2 7q6-4 12 0t12 0M-8 17q6-4 12 0t12 0" fill="none" stroke="#a9cbd2" strokeWidth="1.4" opacity=".7" />
-        </pattern>
-        <pattern id="tree-canopy" width="30" height="26" patternUnits="userSpaceOnUse">
-          <circle cx="8" cy="9" r="6" fill="#72977e" />
-          <circle cx="16" cy="7" r="5" fill="#8caf91" />
-          <circle cx="14" cy="15" r="6" fill="#648a73" />
-          <circle cx="23" cy="17" r="4" fill="#91ae91" />
-        </pattern>
-      </defs>
-      <rect width="1400" height="900" fill="#b9d1c3" />
-      <rect width="1400" height="900" fill="url(#map-grass)" />
-
-      <path d="M0 575C129 576 164 667 225 757c42 62 96 112 160 143H0z" fill="#bad8df" />
-      <path d="M0 575C129 576 164 667 225 757c42 62 96 112 160 143" fill="none" stroke="#a5c9d2" strokeWidth="4" />
-      <path d="M0 575C129 576 164 667 225 757c42 62 96 112 160 143H0z" fill="url(#water-lines)" />
-      <text x="114" y="778" fill="#668996" fontSize="18" fontFamily="Georgia, serif" fontStyle="italic" transform="rotate(54 114 778)">Willow Creek</text>
-
-      <path d="M0 105C161 50 287 38 448 53s254 14 380 20c166 8 220-34 346 5 88 27 134 8 226-78v900H379c-111-69-153-151-211-233C109 337 56 220 0 195z" fill="#c8ddce" />
-      <path d="M0 105C161 50 287 38 448 53s254 14 380 20c166 8 220-34 346 5 88 27 134 8 226-78v900H379c-111-69-153-151-211-233C109 337 56 220 0 195z" fill="url(#map-grass)" opacity=".72" />
-
-      <path d="M155 140C258 91 376 105 481 129c104 24 171-12 267-9 99 3 147 46 250 42 95-4 147-16 244 21l-55 553c-153 85-319 130-477 112-139-15-253 10-367-41-103-47-137-113-202-209C87 454 73 350 88 260c8-55 26-95 67-120z" fill="#a9cbb6" stroke="#71957d" strokeWidth="4" />
-
-      <path d="M157 197c-33 49-43 110-24 158 24 62 71 96 117 154 42 54 104 119 188 132 84 14 135-34 158-88 20-49-9-99-47-135-40-39-56-83-41-145 15-61 0-102-58-128-81-36-248-14-293 52z" fill="#b9d8df" stroke="#f4f3e9" strokeWidth="13" />
-      <path d="M157 197c-33 49-43 110-24 158 24 62 71 96 117 154 42 54 104 119 188 132 84 14 135-34 158-88 20-49-9-99-47-135-40-39-56-83-41-145 15-61 0-102-58-128-81-36-248-14-293 52z" fill="url(#water-lines)" opacity=".82" />
-      <path d="M260 306c20-38 52-44 71-27 16 15-4 37-18 54-13 15-20 43-42 45-31 3-29-37-11-72z" fill="#b4d2bd" />
-      <path d="M371 535c21-21 53-19 65 0 11 17-8 29-31 31-23 2-49-12-34-31z" fill="#b4d2bd" />
-
-      <path d="M126 189C205 96 346 81 464 116c80 24 137 27 216 4 87-25 150-3 222 29 62 28 106 31 171 3 72-31 132-30 220 0" fill="none" stroke="#f8f6ec" strokeWidth="23" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M126 189C205 96 346 81 464 116c80 24 137 27 216 4 87-25 150-3 222 29 62 28 106 31 171 3 72-31 132-30 220 0" fill="none" stroke="#c56c70" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-
-      <path d="M119 216c-50 90-20 166 32 236 62 84 122 163 174 221 76 83 178 98 298 69 110-27 173 53 285 43 118-10 189-87 255-184 47-68 82-158 82-264" fill="none" stroke="#f8f6ec" strokeWidth="23" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M119 216c-50 90-20 166 32 236 62 84 122 163 174 221 76 83 178 98 298 69 110-27 173 53 285 43 118-10 189-87 255-184 47-68 82-158 82-264" fill="none" stroke="#c56c70" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-
-      <path d="M344 124c-18 87-3 148 79 207 65 47 80 82 56 141-30 75 13 140 87 183 49 29 75 59 84 113" fill="none" stroke="#f8f6ec" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M344 124c-18 87-3 148 79 207 65 47 80 82 56 141-30 75 13 140 87 183 49 29 75 59 84 113" fill="none" stroke="#c56c70" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-
-      <path d="M699 121c-6 71 26 111 82 152 51 38 60 79 18 122-45 47-40 98 8 138 47 40 73 88 41 153" fill="none" stroke="#f8f6ec" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M699 121c-6 71 26 111 82 152 51 38 60 79 18 122-45 47-40 98 8 138 47 40 73 88 41 153" fill="none" stroke="#c56c70" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-
-      <path d="M962 152c-34 79-31 132 15 180 38 39 30 88-10 124-48 43-53 90-14 140 42 54 39 93-15 145" fill="none" stroke="#f8f6ec" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M962 152c-34 79-31 132 15 180 38 39 30 88-10 124-48 43-53 90-14 140 42 54 39 93-15 145" fill="none" stroke="#c56c70" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-
-      <path d="M0 119C132 81 205 68 309 63m-274 24c58 119 37 217 23 299m-20-10c83 112 121 196 156 284m-91-4c115 126 186 203 261 238" fill="none" stroke="#4d9374" strokeWidth="5" strokeDasharray="4 10" strokeLinecap="round" />
-      <path d="M94 167c49 1 86-5 119-36 37-34 61-30 94-24m14 16c-9 51-7 83 29 116m-261 34c44 47 62 84 66 137m59 90c47 28 82 36 129 27m106 49c25 41 58 65 105 80m220-143c47-21 79-20 111 2m64-153c43-4 73-28 91-63" fill="none" stroke="#f7f5eb" strokeWidth="12" strokeLinecap="round" />
-      <path d="M94 167c49 1 86-5 119-36 37-34 61-30 94-24m14 16c-9 51-7 83 29 116m-261 34c44 47 62 84 66 137m59 90c47 28 82 36 129 27m106 49c25 41 58 65 105 80m220-143c47-21 79-20 111 2m64-153c43-4 73-28 91-63" fill="none" stroke="#c56c70" strokeWidth="3" strokeLinecap="round" />
-
-      <path d="M876 375c53-47 113-42 133 4 17 40-12 81-48 91-44 12-84-1-104 27" fill="none" stroke="#f7f5eb" strokeWidth="21" strokeLinecap="round" />
-      <path d="M876 375c53-47 113-42 133 4 17 40-12 81-48 91-44 12-84-1-104 27" fill="none" stroke="#c56c70" strokeWidth="3.5" strokeLinecap="round" />
-
-      <path d="M124 239c-15-56 7-109 59-142 40-25 99-26 143-11 38 13 48 35 53 68-45 24-77 14-106 1-52-23-94 8-111 58-16 48-15 96-38 126-20-30-8-70 0-100z" fill="url(#tree-canopy)" />
-      <path d="M1045 197c44-54 106-74 166-60 51 12 77 46 99 91-18 47-34 95-65 128-34-20-48-63-72-90-29-33-70-35-103-17-27 15-50 31-75 22-13-26 23-56 50-74z" fill="url(#tree-canopy)" />
-      <path d="M1085 452c53-20 94 0 108 38 15 41-2 80-31 113-30 35-41 74-54 112-23 14-51 9-64-12 19-44 41-77 37-122-5-54-29-89 4-129z" fill="url(#tree-canopy)" />
-      <path d="M105 540c-23-48-13-90 23-105 42-17 72 22 93 57 24 39 59 55 95 58 17 24 5 51-22 61-41-21-76-39-112-31-40 8-60-8-77-40z" fill="url(#tree-canopy)" />
-      <path d="M415 680c47-16 87 6 107 40 18 32 54 49 90 47 20 24 14 53-11 67-52-8-87-32-127-34-43-3-77-13-86-52-5-25 8-52 27-68z" fill="url(#tree-canopy)" />
-
-      <g fill="#e5e9d8" stroke="#c9d2c3" strokeWidth="2">
-        <path d="M1112 246h151v94h-151z" />
-        <path d="M1236 685h117v68h-117z" />
-        <path d="M585 81h126v37H585z" />
-      </g>
-      <g fill="#77947e" opacity=".62">
-        <path d="M1120 258h61v14h-61zM1192 258h60v14h-60zM1120 281h61v14h-61zM1192 281h60v14h-60zM1120 304h61v14h-61zM1192 304h60v14h-60z" />
-        <path d="M1245 694h96v11h-96zM1245 714h96v11h-96zM1245 734h96v11h-96z" />
-      </g>
-      <path d="M658 68v48m32-48v48m32-48v48m-81-35h91m-91 20h91" fill="none" stroke="#91b39b" strokeWidth="8" strokeLinecap="round" />
-
-      <g fill="#293d34" fontFamily="Arial, sans-serif" fontWeight="700">
-        <text x="674" y="478" textAnchor="middle" fontSize="21" fill="#387558">WILLOW CREEK PARK</text>
-        <text x="1187" y="232" textAnchor="middle" fontSize="11">MAINTENANCE</text>
-        <text x="1187" y="247" textAnchor="middle" fontSize="11">YARD</text>
-        <text x="643" y="155" textAnchor="middle" fontSize="11">PICNIC SHELTER 1</text>
-        <text x="936" y="544" textAnchor="middle" fontSize="11">PICNIC SHELTER 2</text>
-        <text x="664" y="362" textAnchor="middle" fontSize="11">MAIN PAVILION</text>
-        <text x="533" y="609" textAnchor="middle" fontSize="11">HERITAGE</text>
-        <text x="533" y="623" textAnchor="middle" fontSize="11">AMPHITHEATRE</text>
-        <text x="791" y="655" textAnchor="middle" fontSize="11">COMMUNITY</text>
-        <text x="791" y="669" textAnchor="middle" fontSize="11">GARDEN</text>
-        <text x="87" y="191" fontSize="10">PLAYGROUND</text>
-      </g>
-      <g fill="#fff" stroke="#293d34" strokeWidth="2">
-        <rect x="617" y="167" width="29" height="25" rx="4" fill="#293d34" />
-        <rect x="923" y="554" width="29" height="25" rx="4" fill="#293d34" />
-        <rect x="657" y="375" width="29" height="25" rx="4" fill="#293d34" />
-        <rect x="519" y="577" width="28" height="25" rx="4" fill="#293d34" />
-        <rect x="778" y="620" width="28" height="25" rx="4" fill="#293d34" />
-        <rect x="110" y="197" width="27" height="25" rx="4" fill="#293d34" />
-      </g>
-      <g fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M625 185v-10l6-5 6 5v10m-9 0v-6h6v6" />
-        <path d="M931 572v-10l6-5 6 5v10m-9 0v-6h6v6" />
-        <path d="M664 393v-10l6-5 6 5v10m-9 0v-6h6v6" />
-        <path d="M526 595v-10l6-5 6 5v10m-9 0v-6h6v6" />
-        <path d="M785 638v-10l6-5 6 5v10m-9 0v-6h6v6" />
-        <path d="M116 214v-9l7-6 7 6v9m-11 0v-6h8v6" />
-      </g>
-
-      <g fill="#c56c70" stroke="#f7f5eb" strokeWidth="4">
-        <circle cx="190" cy="153" r="8" /><circle cx="487" cy="126" r="8" />
-        <circle cx="699" cy="119" r="8" /><circle cx="946" cy="159" r="8" />
-        <circle cx="1112" cy="135" r="8" /><circle cx="254" cy="646" r="8" />
-        <circle cx="551" cy="713" r="8" /><circle cx="825" cy="723" r="8" />
-        <circle cx="1095" cy="621" r="8" />
-      </g>
-      <path d="M0 0h1400v19H0z" fill="#84a991" />
-      <text x="698" y="15" textAnchor="middle" fill="#29483a" fontSize="13" fontFamily="Arial, sans-serif" fontWeight="700" letterSpacing="1.1">WILLOW CREEK PARK</text>
     </svg>
   )
 }
@@ -1129,19 +1024,24 @@ function AnyDistressField({
 }
 
 function App() {
-  const [selectedId, setSelectedId] = useState(demoAssets[0].id)
+  const [selectedId, setSelectedId] = useState('SI-001')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
   const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>({})
   const [savedIds, setSavedIds] = useState<string[]>([])
   const [photo, setPhoto] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState('')
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false)
+  const [zoomLevel, setZoomLevel] = useState(1)
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
-  const visibleAssets = demoAssets
-  const geometries = defaultGeometries
   const assetAssessment = assessments[selectedAsset.id] ?? {}
+  const activePhotoUrl = photoPreview || selectedAsset.examplePhoto || ''
+  const hasPhoto = Boolean(activePhotoUrl)
   const componentDefinitions = smartFormComponents[selectedAsset.type]
+  const isAttachedUtility = selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes'
+  const showAnyDistress = !assetsWithoutAnyDistress.includes(selectedAsset.type) && !isAttachedUtility
+
   function getApplicableDistressFields(fields: AssessmentField[]) {
     return fields.filter(({ materialField, materials }) => {
       if (!materialField || !materials) return true
@@ -1162,10 +1062,11 @@ function App() {
       assessmentFieldsByType[selectedAsset.type].filter(({ label }) => label.startsWith(component.distressPrefix)),
     ),
   }))
+  const secondaryAttributeLabels = componentDistressSections
+    ? new Set(componentDistressSections.slice(1).flatMap(({ attributeLabels }) => attributeLabels))
+    : null
 
   function renderDistressFields(fields: AssessmentField[]) {
-    const lightDistressOrder = ['Outer Casing Damage', 'Bulb Area Damage', 'Loose Connections / Missing Parts', 'Other Distress']
-    const poleSportsDistressOrder = ['Netting Damage', 'Structure Damage', 'Loose Connections / Missing Parts', 'Other Distress']
     const orderForField = (field: AssessmentField) => {
       const distressLabel = field.label.split(':').pop()?.trim() ?? field.label
       if (selectedAsset.type === 'light') return lightDistressOrder.indexOf(distressLabel)
@@ -1224,11 +1125,28 @@ function App() {
     return () => URL.revokeObjectURL(previewUrl)
   }, [photo])
 
+  function closeImageModal() {
+    setIsImageModalOpen(false)
+    setZoomLevel(1)
+  }
+
   function chooseAsset(asset: Asset) {
     setSelectedId(asset.id)
     setPhoto(null)
     setIsPanelOpen(true)
+    closeImageModal()
   }
+
+  useEffect(() => {
+    if (!isImageModalOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeImageModal()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isImageModalOpen])
 
   function updateDistress(name: string, value: string) {
     setAssessments((current) => ({
@@ -1248,14 +1166,11 @@ function App() {
       <section className="map-workspace" aria-label="Asset assessment map">
         <div className="map-stage">
           <div className="map-zoom">
-            <MapBackdrop />
             <MapAssetGeometries
-              visibleAssets={visibleAssets}
               selectedAsset={selectedAsset}
               onSelect={chooseAsset}
-              geometries={geometries}
             />
-            {visibleAssets.filter((asset) => !geometryTypes.includes(asset.type)).map((asset) => {
+            {pinAssets.map((asset) => {
               const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
               const isSelected = asset.id === selectedAsset.id
               const isSaved = savedIds.includes(asset.id)
@@ -1317,15 +1232,52 @@ function App() {
               <span className="location-label">SAMPLE LOCATION</span>
             </div>
 
-            <div className="asset-image-wrap">
-              {photoPreview
-                ? <img className="uploaded-photo" src={photoPreview} alt={`Uploaded field photo for ${selectedAsset.name}`} />
-                : <AssetIllustration type={selectedAsset.type} />}
-              <span className="image-tag">{photoPreview ? 'FIELD PHOTO' : 'SAMPLE IMAGE'}</span>
+            <div
+              className={`asset-image-wrap${hasPhoto ? ' asset-image-wrap--clickable' : ''}`}
+              onClick={() => hasPhoto && setIsImageModalOpen(true)}
+              role={hasPhoto ? 'button' : undefined}
+              tabIndex={hasPhoto ? 0 : undefined}
+              aria-label={hasPhoto ? `Enlarge inspection photo for ${selectedAsset.name}` : undefined}
+              onKeyDown={(event) => {
+                if (hasPhoto && (event.key === 'Enter' || event.key === ' ')) {
+                  event.preventDefault()
+                  setIsImageModalOpen(true)
+                }
+              }}
+            >
+              {photoPreview ? (
+                <img className="uploaded-photo" src={photoPreview} alt={`Uploaded field photo for ${selectedAsset.name}`} />
+              ) : selectedAsset.examplePhoto ? (
+                <img className="uploaded-photo" src={selectedAsset.examplePhoto} alt={`Training scenario photo for ${selectedAsset.name}`} />
+              ) : (
+                <AssetIllustration type={selectedAsset.type} />
+              )}
+              <span className="image-tag">
+                {photoPreview ? 'FIELD PHOTO' : selectedAsset.examplePhoto ? 'EXAMPLE PHOTO' : 'SAMPLE IMAGE'}
+              </span>
+              {hasPhoto && (
+                <span className="zoom-hint-badge" aria-hidden="true">
+                  🔍 Click to expand
+                </span>
+              )}
             </div>
             <p className="image-caption">
-              {photoPreview ? photo?.name : `${selectedAsset.name} · illustrative preview`}
+              {photoPreview
+                ? photo?.name
+                : selectedAsset.examplePhoto
+                  ? `${selectedAsset.name} · Click photo to enlarge & inspect`
+                  : `${selectedAsset.name} · illustrative preview`}
             </p>
+
+            {selectedAsset.description && (
+              <div className="asset-inspection-note">
+                <div className="inspection-note-header">
+                  <span className="inspection-note-icon" aria-hidden="true">📋</span>
+                  <strong>Field Observation / Physical Inspection</strong>
+                </div>
+                <p className="inspection-note-body">{selectedAsset.description}</p>
+              </div>
+            )}
 
             <form className="assessment-form" onSubmit={saveAssessment}>
               <div className="section-heading">
@@ -1374,9 +1326,6 @@ function App() {
                   {componentDistressSections ? (
                     <>
                       {componentDistressSections.map((component, index) => {
-                        const secondaryAttributeLabels = new Set(componentDistressSections.slice(1).flatMap(({ attributeLabels }) => attributeLabels))
-                        const signStructureOptions = ['U Channel', 'Post', 'Other', 'Unknown']
-                        const secondarySportsFixtureTypes = ['Backstop', 'Backstop with Canopy', 'Teaching Station']
                         const isHiddenComponent = (selectedAsset.type === 'plaque'
                             && component.id === 'basePole'
                             && assetAssessment['Parent Asset Type'] !== 'N/A')
@@ -1394,7 +1343,7 @@ function App() {
                               && (label !== 'Structure Material' || signStructureOptions.includes(assetAssessment.Structure ?? ''))
                           }
                           return index === 0
-                            ? !secondaryAttributeLabels.has(label)
+                            ? !secondaryAttributeLabels?.has(label)
                             : component.attributeLabels.includes(label)
                         })
                         const anyDistressKey = `Any Distress? (${component.id})`
@@ -1405,9 +1354,7 @@ function App() {
                           && !signStructureOptions.includes(assetAssessment.Structure ?? '')
                           ? []
                           : component.distressFields
-                        const componentHeading = selectedAsset.type === 'sign'
-                          ? `${index === 0 ? 'Primary' : 'Secondary'} Characteristics (${component.label})`
-                          : `${index === 0 ? 'Primary' : 'Secondary'} Characteristics (${component.label})`
+                        const componentHeading = `${index === 0 ? 'Primary' : 'Secondary'} Characteristics (${component.label})`
 
                         return (
                           <section className="assessment-section component-section" key={component.id}>
@@ -1495,20 +1442,17 @@ function App() {
                               onChange={updateDistress}
                             />
                           ))}
-                          {!assetsWithoutAnyDistress.includes(selectedAsset.type)
-                            && !(selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes')
-                            && (
-                              <AnyDistressField
-                                value={assetAssessment['Any Distress?'] ?? ''}
-                                onChange={(value) => updateDistress('Any Distress?', value)}
-                              />
-                            )}
+                          {showAnyDistress && (
+                            <AnyDistressField
+                              value={assetAssessment['Any Distress?'] ?? ''}
+                              onChange={(value) => updateDistress('Any Distress?', value)}
+                            />
+                          )}
                         </div>
                       </div>
 
                       {primaryDistressFields.length > 0
-                        && !assetsWithoutAnyDistress.includes(selectedAsset.type)
-                        && !(selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes')
+                        && showAnyDistress
                         && assetAssessment['Any Distress?'] === 'Yes' && (
                         <div className="assessment-section">
                           <h2>Primary Distress</h2>
@@ -1544,9 +1488,7 @@ function App() {
                           </div>
                         </div>
                       )}
-                      {materialBasedDistressTypes.includes(selectedAsset.type)
-                        && !assetsWithoutAnyDistress.includes(selectedAsset.type)
-                        && !(selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes')
+                      {showAnyDistress
                         && assetAssessment['Any Distress?'] === 'Yes'
                         && primaryDistressFields.length === 0 && (
                           <div className="assessment-section">
@@ -1629,6 +1571,102 @@ function App() {
           </div>
         </aside>
       </section>
+
+      {isImageModalOpen && activePhotoUrl && (
+        <div
+          className="image-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Enlarged inspection view for ${selectedAsset.name}`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeImageModal()
+          }}
+        >
+          <div className="image-modal-dialog">
+            <header className="image-modal-header">
+              <div className="image-modal-title">
+                <strong>{selectedAsset.id} · {selectedAsset.name}</strong>
+                <span className="image-modal-type-tag">TRAINING INSPECTION</span>
+              </div>
+              <div className="image-modal-controls">
+                <button
+                  type="button"
+                  className="image-modal-btn"
+                  onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
+                  disabled={zoomLevel <= 1}
+                  aria-label="Zoom out"
+                  title="Zoom out"
+                >
+                  －
+                </button>
+                <span className="image-modal-zoom-label">{Math.round(zoomLevel * 100)}%</span>
+                <button
+                  type="button"
+                  className="image-modal-btn"
+                  onClick={() => setZoomLevel((z) => Math.min(3.5, Number((z + 0.5).toFixed(1))))}
+                  disabled={zoomLevel >= 3.5}
+                  aria-label="Zoom in"
+                  title="Zoom in"
+                >
+                  ＋
+                </button>
+                <button
+                  type="button"
+                  className="image-modal-btn"
+                  onClick={() => setZoomLevel(1)}
+                  disabled={zoomLevel === 1}
+                  title="Reset zoom"
+                >
+                  100%
+                </button>
+                <button
+                  type="button"
+                  className="image-modal-btn image-modal-close-btn"
+                  onClick={closeImageModal}
+                  aria-label="Close enlarged view"
+                  title="Close (Esc)"
+                >
+                  ✕ Close
+                </button>
+              </div>
+            </header>
+
+            <div
+              className="image-modal-viewport"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) closeImageModal()
+              }}
+            >
+              <div
+                className="image-modal-stage"
+                style={{
+                  transform: `scale(${zoomLevel})`,
+                  transformOrigin: 'center center',
+                  transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+              >
+                <img
+                  className={`image-modal-img ${zoomLevel > 1 ? 'image-modal-img--zoomed' : ''}`}
+                  src={activePhotoUrl}
+                  alt={`Enlarged view of ${selectedAsset.name}`}
+                  onClick={() => setZoomLevel((z) => (z > 1 ? 1 : 2))}
+                  title={zoomLevel > 1 ? 'Click to reset zoom (100%)' : 'Click to zoom in (200%)'}
+                />
+              </div>
+            </div>
+
+            {selectedAsset.description && (
+              <footer className="image-modal-footer">
+                <div className="image-modal-footer-header">
+                  <span aria-hidden="true">📋</span>
+                  <strong>Field Observation / Physical Inspection</strong>
+                </div>
+                <p>{selectedAsset.description}</p>
+              </footer>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   )
 }
