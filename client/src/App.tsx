@@ -27,6 +27,12 @@ type AssetType =
   | 'playgroundsPolygon'
   | 'sportsFixturesPolygon'
 
+type AssetExample = {
+  photo: string
+  description?: string
+  title?: string
+}
+
 type Asset = {
   id: string
   type: AssetType
@@ -36,11 +42,12 @@ type Asset = {
   coordinates: string
   examplePhoto?: string
   description?: string
+  examples?: AssetExample[]
 }
 
 const assetTypes: { id: AssetType; label: string; short: string; color: string; icon: string }[] = [
   { id: 'bench', label: 'Benches', short: 'BE', color: '#00a884', icon: '/assets/bench.png' },
-  { id: 'bikeRack', label: 'Bike Racks', short: 'BR', color: '#8a2be2', icon: '/assets/bike-racks.png' },
+  { id: 'bikeRack', label: 'Bike Racks', short: 'BR', color: '#ff00c5', icon: '/assets/bike-racks.png' },
   { id: 'bollard', label: 'Bollards', short: 'BO', color: '#ffac00', icon: '/assets/bollard.png' },
   { id: 'drinkingFountain', label: 'Drinking Fountains', short: 'DF', color: '#087bea', icon: '/assets/drinking-fountain.png' },
   { id: 'fireFixture', label: 'Fire Fixtures', short: 'FF', color: '#ff0000', icon: '/assets/fire-fixture.png' },
@@ -86,17 +93,245 @@ const pinIconScales: Partial<Record<AssetType, number>> = {
 }
 
 const demoAssets: Asset[] = [
-  { id: 'BE-001', type: 'bench', name: 'Park bench', x: 53.77, y: 42.97, coordinates: '53.631024°N 113.556041°W' },
-  { id: 'BR-001', type: 'bikeRack', name: 'Trail bike rack', x: 68.693692, y: 13.095238, coordinates: '53.630941°N 113.555822°W' },
-  { id: 'BO-001', type: 'bollard', name: 'Pathway bollard', x: 42.905407, y: 60.60606, coordinates: '53.631127°N 113.555603°W' },
-  { id: 'DF-001', type: 'drinkingFountain', name: 'Park drinking fountain', x: 36.62, y: 46.35, coordinates: '53.630785°N 113.555957°W' },
-  { id: 'FF-001', type: 'fireFixture', name: 'Fire fixture', x: 76.745495, y: 86.363638, coordinates: '53.631103°N 113.555279°W' },
-  { id: 'FP-001', type: 'flagPole', name: 'Park flag pole', x: 49.38, y: 63.28, coordinates: '53.630895°N 113.556171°W' },
-  { id: 'LI-001', type: 'light', name: 'Path light fixture', x: 49.92, y: 31.38, coordinates: '53.631066°N 113.556317°W' },
-  { id: 'LC-001', type: 'litterContainer', name: 'Park litter container', x: 52.77, y: 61.07, coordinates: '53.630707°N 113.556520°W' },
-  { id: 'PH-001', type: 'phone', name: 'Emergency phone', x: 86.036035, y: 34.415585, coordinates: '53.630962°N 113.556686°W' },
-  { id: 'PL-001', type: 'plaque', name: 'Park information plaque', x: 54.3, y: 80.6, coordinates: '53.631059°N 113.556832°W' },
-  { id: 'PC-001', type: 'prefabCurbing', name: 'Garden prefab curbing', x: 58.783783, y: 16.774891, coordinates: '53.630831°N 113.557037°W' },
+  {
+    id: 'BE-001',
+    type: 'bench',
+    name: 'Park bench',
+    x: 53.77,
+    y: 42.97,
+    coordinates: '53.631024°N 113.556041°W',
+    examplePhoto: '/assets/examples/bench-example-1.jpg',
+    description:
+      "A full curved bench that is wrapped around a bed with a single tree. The metal supports are fixed into the pavement securely, with a small but obvious amount of rust. The seated part or auxiliary have a clean paint finish with no visible damage.",
+    examples: [
+      {
+        title: "Bench 1",
+        photo: "/assets/examples/bench-example-1.jpg",
+        description:
+          "A full curved bench that is wrapped around a bed with a single tree. The metal supports are fixed into the pavement securely, with a small but obvious amount of rust. The seated part or auxiliary have a clean paint finish with no visible damage.",
+      },
+      {
+        title: "Bench 2",
+        photo: "/assets/examples/bench-example-2.jpg",
+        description:
+          "A standard wired bench that shows an overwhelming amount of rust. The black color of the bench has been peeling and removed by the rusting. The support bottoms are almost completely covered in rust and some parts of the bench are completely eaten by the rust and deteriorated. When giving the bed a nudge to check if the base is loose, it seemed secured and supported in the ground. The wire parts meant to sit on are indented and curved. One of the holes measures to about 5 inches in length by 1.5 inches in width. This does not look like a safe bench to sit on.",
+      },
+      {
+        title: "Bench 3",
+        photo: "/assets/examples/bench-example-3.png",
+        description:
+          "With context clues like this being in a field and beside a baseball catching fence and home plate, it's assumed that this was once a bench. Its seating plank is completely removed and only the slightly rusted metal support beams still stand stiff. This bench is completely unusable, not functioning, yet the metal support beams cause a safety tripping hazard.",
+      },
+    ],
+  },
+  {
+    id: 'BR-001',
+    type: 'bikeRack',
+    name: 'Trail bike rack',
+    x: 68.693692,
+    y: 13.095238,
+    coordinates: '53.630941°N 113.555822°W',
+    examplePhoto: '/assets/examples/bikeRack-example-1.jpg',
+    description:
+      "There is visible rusting but not too much on the galvanized steel. The majority of the bars are bent outwards limiting the space between each other. This would limit the amount of bikes being able to be stored here because of the bent bars. When checking if the base is loose, the bike rack doesn&rsquo;t move.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/bikeRack-example-1.jpg",
+        description:
+          "There is visible rusting but not too much on the galvanized steel. The majority of the bars are bent outwards limiting the space between each other. This would limit the amount of bikes being able to be stored here because of the bent bars. When checking if the base is loose, the bike rack doesn&rsquo;t move.",
+      },
+    ],
+  },
+  {
+    id: 'BO-001',
+    type: 'bollard',
+    name: 'Pathway bollard',
+    x: 42.905407,
+    y: 60.60606,
+    coordinates: '53.631127°N 113.555603°W',
+    examplePhoto: '/assets/examples/bollard-example-1.jpg',
+    description:
+      "The technician shaked the wooden bollard and the bottom of the bollard broke off and the remaining base stayed in the ground. There is a streak of splitting along bollards from top to bottom. The broken off ends are very damp and decayed, as they are completely disconnected. This would need maintenance and fails its purpose as a bollard.",
+    examples: [
+      {
+        title: "Wooden Bollard",
+        photo: "/assets/examples/bollard-example-1.jpg",
+        description:
+          "The technician shaked the wooden bollard and the bottom of the bollard broke off and the remaining base stayed in the ground. There is a streak of splitting along bollards from top to bottom. The broken off ends are very damp and decayed, as they are completely disconnected. This would need maintenance and fails its purpose as a bollard.",
+      },
+      {
+        title: "T-Gate Bollard",
+        photo: "/assets/examples/bollard-example-2.jpg",
+        description:
+          "The edges of the T-bollard taken over by rust, some paint remains. Shaking the base, it does not move. However, the top part of the T-gate is not secure and can be pivoting when moved, there should be a lock and chain that is able to lock the position in place.",
+      },
+    ],
+  },
+  {
+    id: 'DF-001',
+    type: 'drinkingFountain',
+    name: 'Park drinking fountain',
+    x: 36.62,
+    y: 46.35,
+    coordinates: '53.630785°N 113.555957°W',
+    examplePhoto: '/assets/examples/drinkingFountain-example-1.jpg',
+    description:
+      "The aggregate support has a large crack that travels from the top of the drinking bowl to the bottom near its base. The large crack is not big enough to affect its stability. Around the edges of the fountain there are small bits broken off. When pushing the button, the faucet sends a steady stream of water that projects upwards and lands in the metal bowl.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/drinkingFountain-example-1.jpg",
+        description:
+          "The aggregate support has a large crack that travels from the top of the drinking bowl to the bottom near its base. The large crack is not big enough to affect its stability. Around the edges of the fountain there are small bits broken off. When pushing the button, the faucet sends a steady stream of water that projects upwards and lands in the metal bowl.",
+      },
+    ],
+  },
+  {
+    id: 'FF-001',
+    type: 'fireFixture',
+    name: 'Fire fixture',
+    x: 76.745495,
+    y: 86.363638,
+    coordinates: '53.631103°N 113.555279°W',
+    examplePhoto: '/assets/examples/fireFixture-example-1.jpg',
+    description:
+      "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seemed like it&rsquo;s in good condition.",
+    examples: [
+      {
+        title: "Fire Pit Bowl",
+        photo: "/assets/examples/fireFixture-example-1.jpg",
+        description:
+          "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seemed like it&rsquo;s in good condition.",
+      },
+      {
+        title: "Picnic Stove",
+        photo: "/assets/examples/fireFixture-example-2.jpg",
+        description:
+          "A standard stove in a picnic that has very visible rusting which is very severe. The rusting deterioration causes a rip in the bottom of the stove which holds the coal/fire. If actively used, this would cause material to leak out of the stove and fail to contain the debris. The grill bars on the top that are used for cooking are slightly bent but it's minimal. Shaking the base, the structure does not move.",
+      },
+    ],
+  },
+  {
+    id: 'FP-001',
+    type: 'flagPole',
+    name: 'Park flag pole',
+    x: 49.38,
+    y: 63.28,
+    coordinates: '53.630895°N 113.556171°W',
+    examplePhoto: '/assets/examples/flagPole-example-1.jpg',
+    description:
+      "Metal pole is straight with some subtle rusting.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/flagPole-example-1.jpg",
+        description:
+          "Metal pole is straight with some subtle rusting.",
+      },
+    ],
+  },
+  {
+    id: 'LI-001',
+    type: 'light',
+    name: 'Path light fixture',
+    x: 49.92,
+    y: 31.38,
+    coordinates: '53.631066°N 113.556317°W',
+    examplePhoto: '/assets/examples/light-example-1.jpg',
+    description:
+      "This light post seems to be in good condition, however it is observed to be in the STL Layer. So it exists already in the inventory",
+    examples: [
+      {
+        title: "STL Light Post",
+        photo: "/assets/examples/light-example-1.jpg",
+        description:
+          "This light post seems to be in good condition, however it is observed to be in the STL Layer. So it exists already in the inventory",
+      },
+      {
+        title: "Trail Light",
+        photo: "/assets/examples/light-example-2.jpg",
+        description:
+          "Trail light seems to be in good condition, no notable weathering or damage.",
+      },
+    ],
+  },
+  {
+    id: 'LC-001',
+    type: 'litterContainer',
+    name: 'Park litter container',
+    x: 52.77,
+    y: 61.07,
+    coordinates: '53.630707°N 113.556520°W',
+    examplePhoto: '/assets/examples/litterContainer-example-1.jpg',
+    description:
+      "Data shows that there should be a Litter Container asset here. Possibly moved to a new location or completely removed.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/litterContainer-example-1.jpg",
+        description:
+          "Data shows that there should be a Litter Container asset here. Possibly moved to a new location or completely removed.",
+      },
+    ],
+  },
+  {
+    id: 'PH-001',
+    type: 'phone',
+    name: 'Emergency phone',
+    x: 86.036035,
+    y: 34.415585,
+    coordinates: '53.630962°N 113.556686°W',
+    examplePhoto: '/assets/examples/phone-example-1.jpg',
+    description:
+      "This is a &ldquo;Code Blue&rdquo; emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/phone-example-1.jpg",
+        description:
+          "This is a &ldquo;Code Blue&rdquo; emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
+      },
+    ],
+  },
+  {
+    id: 'PL-001',
+    type: 'plaque',
+    name: 'Park information plaque',
+    x: 54.3,
+    y: 80.6,
+    coordinates: '53.631059°N 113.556832°W',
+    examplePhoto: '/assets/examples/plaque-example-1.jpg',
+    description:
+      "A small silver plate with no visible fastener or screw to secure it to the bench reads to be an acknowledgement to a family. There are some scratches on the plate but only noticeable in some angles.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/plaque-example-1.jpg",
+        description:
+          "A small silver plate with no visible fastener or screw to secure it to the bench reads to be an acknowledgement to a family. There are some scratches on the plate but only noticeable in some angles.",
+      },
+    ],
+  },
+  {
+    id: 'PC-001',
+    type: 'prefabCurbing',
+    name: 'Garden prefab curbing',
+    x: 58.783783,
+    y: 16.774891,
+    coordinates: '53.630831°N 113.557037°W',
+    examplePhoto: '/assets/examples/prefabCurbing-example-1.jpg',
+    description:
+      "A parking stopper found in a parking lot that is measured to be about ~0.2m. The metal rods that connect it to the pavement leads to some small cracking and chipping.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/prefabCurbing-example-1.jpg",
+        description:
+          "A parking stopper found in a parking lot that is measured to be about ~0.2m. The metal rods that connect it to the pavement leads to some small cracking and chipping.",
+      },
+    ],
+  },
   {
     id: 'SI-001',
     type: 'sign',
@@ -104,22 +339,276 @@ const demoAssets: Asset[] = [
     x: 78.69,
     y: 22.14,
     coordinates: '53.630623°N 113.555541°W',
-    examplePhoto: '/assets/examples/sign-example.jpg',
+    examplePhoto: '/assets/examples/sign-example-1.jpg',
     description:
-      'When shaking the support pole of the sign, the base is stiff and secured to the surface of the ground but the sign plate dangles barely from one screw causing the entire sign plate to be wobbly and upside down. The field technician measured the side of the sign plate and observed it to be ~60cm.',
+      "There is one sign on this metal post that has some rusting where the post makes contact with the dirt. When shaking the support pole of the sign, the base is stiff and secured to the surface of the ground but the sign plate dangles barely from one screw causing the entire sign plate to be wobbly and upside down. Some text on the sign that suggests its City of Edmonton and has a bylaw code attached. The field technician measured the side of the sign plate and observed it to be ~60cm and facing northwest.",
+    examples: [
+      {
+        title: "Parking Sign",
+        photo: "/assets/examples/sign-example-1.jpg",
+        description:
+          "There is one sign on this metal post that has some rusting where the post makes contact with the dirt. When shaking the support pole of the sign, the base is stiff and secured to the surface of the ground but the sign plate dangles barely from one screw causing the entire sign plate to be wobbly and upside down. Some text on the sign that suggests its City of Edmonton and has a bylaw code attached. The field technician measured the side of the sign plate and observed it to be ~60cm and facing northwest.",
+      },
+      {
+        title: "Community Sign",
+        photo: "/assets/examples/sign-example-2.jpg",
+        description:
+          "This community sign that reads 'Hodgson Park at Whitemud Ridge' exists near a school and park, it is to be managed by a third party. However, the technician made sure to get the characteristics and measured the top sign to be 2.2m in length and 0.8m in width. It is facing east.",
+      },
+    ],
   },
-  { id: 'SF-001', type: 'sportsFixture', name: 'Court sports fixture', x: 70.38, y: 47, coordinates: '53.630840°N 113.555196°W' },
-  { id: 'SA-001', type: 'statueArt', name: 'Garden statue art', x: 46.62, y: 41.67, coordinates: '53.631232°N 113.555843°W' },
-  { id: 'TA-001', type: 'table', name: 'Picnic table', x: 66.15, y: 90.23, coordinates: '53.631151°N 113.557118°W' },
-  { id: 'UP-001', type: 'utilityPoint', name: 'Utility access point', x: 58.952703, y: 45.887447, coordinates: '53.631025°N 113.555081°W' },
-  { id: 'FE-001', type: 'fenceLine', name: 'Garden fence line', x: 5.62, y: 14.06, coordinates: '53.630613°N 113.556411°W' },
-  { id: 'SL-001', type: 'sportsFixtureLine', name: 'Court fixture line', x: 72.3, y: 47.9, coordinates: '53.630526°N 113.556755°W' },
-  { id: 'UL-001', type: 'utilityLine', name: 'Underground utility line', x: 55.38, y: 89.2, coordinates: '53.631258°N 113.556172°W' },
-  { id: 'BD-001', type: 'bedsPolygon', name: 'Flower bed', x: 57.77, y: 63.8, coordinates: '53.630858°N 113.555645°W' },
-  { id: 'BL-001', type: 'bleachersPolygon', name: 'Sports field bleachers', x: 68.130628, y: 55.73593, coordinates: '53.630685°N 113.556926°W' },
-  { id: 'HY-001', type: 'hydroFeaturesPolygon', name: 'Pond feature', x: 34.2, y: 48.5, coordinates: '53.630576°N 113.555245°W' },
-  { id: 'PG-001', type: 'playgroundsPolygon', name: 'Playground area', x: 70.6, y: 67.5, coordinates: '53.631251°N 113.556568°W' },
-  { id: 'SP-001', type: 'sportsFixturesPolygon', name: 'Sports fixture area', x: 57.9, y: 65, coordinates: '53.631012°N 113.557002°W' },
+  {
+    id: 'SF-001',
+    type: 'sportsFixture',
+    name: 'Court sports fixture',
+    x: 70.38,
+    y: 47,
+    coordinates: '53.630840°N 113.555196°W',
+    examplePhoto: '/assets/examples/sportsFixture-example-1.jpg',
+    description:
+      "A basketball hoop stands upright, where the post has some spots that have paint removed and some plays where it's rusting. The top back board also has some weathering concerns like paint that is removed and rust. Most of the hooks on the hoop right are broken off and the wired net is bundled and broken.",
+    examples: [
+      {
+        title: "Basketball Hoop",
+        photo: "/assets/examples/sportsFixture-example-1.jpg",
+        description:
+          "A basketball hoop stands upright, where the post has some spots that have paint removed and some plays where it's rusting. The top back board also has some weathering concerns like paint that is removed and rust. Most of the hooks on the hoop right are broken off and the wired net is bundled and broken.",
+      },
+      {
+        title: "Chess Board Table",
+        photo: "/assets/examples/sportsFixture-example-2.jpg",
+        description:
+          "A 8 by 8 play board meant for external play pieces shows some broken off tiles. The most notable thing is the tiles have external art and vandalism on them.",
+      },
+    ],
+  },
+  {
+    id: 'SA-001',
+    type: 'statueArt',
+    name: 'Garden statue art',
+    x: 46.62,
+    y: 41.67,
+    coordinates: '53.631232°N 113.555843°W',
+    examplePhoto: '/assets/examples/statueArt-example-1.jpg',
+    description:
+      "A statue of a bison animal, where a neighbouring sign says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips but only a little.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/statueArt-example-1.jpg",
+        description:
+          "A statue of a bison animal, where a neighbouring sign says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips but only a little.",
+      },
+    ],
+  },
+  {
+    id: 'TA-001',
+    type: 'table',
+    name: 'Picnic table',
+    x: 66.15,
+    y: 90.23,
+    coordinates: '53.631151°N 113.557118°W',
+    examplePhoto: '/assets/examples/table-example-1.jpg',
+    description:
+      "A normal square picnic table that is attached to the pad below it, should have some of the edges of the support breaking off. The top plank and seating planks have very large decaying wood material and very places that paint has been peeled off. The state of the wood planks is very unappealing yet still holds structure.",
+    examples: [
+      {
+        title: "Picnic Table",
+        photo: "/assets/examples/table-example-1.jpg",
+        description:
+          "A normal square picnic table that is attached to the pad below it, should have some of the edges of the support breaking off. The top plank and seating planks have very large decaying wood material and very places that paint has been peeled off. The state of the wood planks is very unappealing yet still holds structure.",
+      },
+      {
+        title: "Movable Table",
+        photo: "/assets/examples/table-example-2.jpg",
+        description:
+          "A movable table is supported by metal beams that are painted black. The plank is wood texture but actually is a very hard plastic mimicking wood. It seems like someone that has previously used this table left a very hot material and rested that on the table top cause a melted hard plastic residue that solidified after sometime.",
+      },
+    ],
+  },
+  {
+    id: 'UP-001',
+    type: 'utilityPoint',
+    name: 'Utility access point',
+    x: 58.952703,
+    y: 45.887447,
+    coordinates: '53.631025°N 113.555081°W',
+    examplePhoto: '/assets/examples/utilityPoint-example-1.jpg',
+    description:
+      "A green utility box, that has a few stickers that are very important, the top of the box is severely rusting and closely eating at the material integrity and also removing the paint. The concrete base that it rests on seems to be in good condition, the rusting has dripped over top of it.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/utilityPoint-example-1.jpg",
+        description:
+          "A green utility box, that has a few stickers that are very important, the top of the box is severely rusting and closely eating at the material integrity and also removing the paint. The concrete base that it rests on seems to be in good condition, the rusting has dripped over top of it.",
+      },
+    ],
+  },
+  {
+    id: 'FE-001',
+    type: 'fenceLine',
+    name: 'Garden fence line',
+    x: 5.62,
+    y: 14.06,
+    coordinates: '53.630613°N 113.556411°W',
+    examplePhoto: '/assets/examples/fenceLine-example-1.jpg',
+    description:
+      "The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
+    examples: [
+      {
+        title: "Chain Link Fence",
+        photo: "/assets/examples/fenceLine-example-1.jpg",
+        description:
+          "The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
+      },
+      {
+        title: "Bollard Chain Fence",
+        photo: "/assets/examples/fenceLine-example-2.jpg",
+        description:
+          "Caution tape is wrapped around the bollard posts and the chains that link them together. One of the bollards are out of the ground and tilted downwards only balancing, causing a lean, and supported by the chains connected to the bollards nearby. The bottom of the bollard has observed small splits and decay. The picket material seems galvanized metal that doesn't show any weathering issue.",
+      },
+    ],
+  },
+  {
+    id: 'SL-001',
+    type: 'sportsFixtureLine',
+    name: 'Court fixture line',
+    x: 72.3,
+    y: 47.9,
+    coordinates: '53.630526°N 113.556755°W',
+    examplePhoto: '/assets/examples/sportsFixtureLine-example-1.jpg',
+    description:
+      "A fence used for teaching soccer, the posts are metal with paint that has been weathered decently and some average rusting. The wire net is bent in some places and has some rust.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/sportsFixtureLine-example-1.jpg",
+        description:
+          "A fence used for teaching soccer, the posts are metal with paint that has been weathered decently and some average rusting. The wire net is bent in some places and has some rust.",
+      },
+    ],
+  },
+  {
+    id: 'UL-001',
+    type: 'utilityLine',
+    name: 'Underground utility line',
+    x: 55.38,
+    y: 89.2,
+    coordinates: '53.631258°N 113.556172°W',
+    examplePhoto: '/assets/examples/utilityLine-example-1.jpg',
+    description:
+      "An electrical plug-in that helps vehicles parked get charged. Slightly rusting near the contact points of the materials.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/utilityLine-example-1.jpg",
+        description:
+          "An electrical plug-in that helps vehicles parked get charged. Slightly rusting near the contact points of the materials.",
+      },
+    ],
+  },
+  {
+    id: 'BD-001',
+    type: 'bedsPolygon',
+    name: 'Flower bed',
+    x: 57.77,
+    y: 63.8,
+    coordinates: '53.630858°N 113.555645°W',
+    examplePhoto: '/assets/examples/bedsPolygon-example-1.png',
+    description:
+      "Observed one corner of the raised bed that has lifted causing the stone slab to be out of position. Because of this, it causes the edges of the slab to be cracked and chipped",
+    examples: [
+      {
+        title: "Raised Bed",
+        photo: "/assets/examples/bedsPolygon-example-1.png",
+        description:
+          "Observed one corner of the raised bed that has lifted causing the stone slab to be out of position. Because of this, it causes the edges of the slab to be cracked and chipped",
+      },
+      {
+        title: "In-Ground Bed",
+        photo: "/assets/examples/bedsPolygon-example-2.jpg",
+        description:
+          "The plants in the bed seem disturbed, some indication of 3/4 of the shrubs being removed but their roots/base remain. A lot of the inside of the bad mulch is gone, only a few of the edges of the bed have mulch content, exposing the black tarp underneath that separates the mulch and the soil.",
+      },
+    ],
+  },
+  {
+    id: 'BL-001',
+    type: 'bleachersPolygon',
+    name: 'Sports field bleachers',
+    x: 68.130628,
+    y: 55.73593,
+    coordinates: '53.630685°N 113.556926°W',
+    examplePhoto: '/assets/examples/bleachersPolygon-example-1.jpg',
+    description:
+      "This five tier seating area is painted in a blue color that has gone through some decent weathering damage. The metal supports show small amounts of rust and the wooden planks used for seating have various small splits and holes along the planks and its edges. Most of the paint is removed on the planks where people would make contact.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/bleachersPolygon-example-1.jpg",
+        description:
+          "This five tier seating area is painted in a blue color that has gone through some decent weathering damage. The metal supports show small amounts of rust and the wooden planks used for seating have various small splits and holes along the planks and its edges. Most of the paint is removed on the planks where people would make contact.",
+      },
+    ],
+  },
+  {
+    id: 'HY-001',
+    type: 'hydroFeaturesPolygon',
+    name: 'Pond feature',
+    x: 34.2,
+    y: 48.5,
+    coordinates: '53.630576°N 113.555245°W',
+    examplePhoto: '/assets/examples/hydroFeaturesPolygon-example-1.jpg',
+    description:
+      "A nice pond with three fountain sprays, all looking in good condition and wildlife seems to enjoy the water!",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/hydroFeaturesPolygon-example-1.jpg",
+        description:
+          "A nice pond with three fountain sprays, all looking in good condition and wildlife seems to enjoy the water!",
+      },
+    ],
+  },
+  {
+    id: 'PG-001',
+    type: 'playgroundsPolygon',
+    name: 'Playground area',
+    x: 70.6,
+    y: 67.5,
+    coordinates: '53.631251°N 113.556568°W',
+    examplePhoto: '/assets/examples/playgroundsPolygon-example-1.jpg',
+    description:
+      "A spray deck with no observed hazards.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/playgroundsPolygon-example-1.jpg",
+        description:
+          "A spray deck with no observed hazards.",
+      },
+    ],
+  },
+  {
+    id: 'SP-001',
+    type: 'sportsFixturesPolygon',
+    name: 'Sports fixture area',
+    x: 57.9,
+    y: 65,
+    coordinates: '53.631012°N 113.557002°W',
+    examplePhoto: '/assets/examples/sportsFixturesPolygon-example-1.jpg',
+    description:
+      "A full basketball court that has asphalt as its pavement, no observed hazards.",
+    examples: [
+      {
+        title: "Example 1",
+        photo: "/assets/examples/sportsFixturesPolygon-example-1.jpg",
+        description:
+          "A full basketball court that has asphalt as its pavement, no observed hazards.",
+      },
+    ],
+  },
 ]
 
 const geometryTypes: AssetType[] = [
@@ -1009,22 +1498,78 @@ function AnyDistressField({
   )
 }
 
+const STORAGE_KEY_ASSESSMENTS = 'osamdle_assessments_v1'
+const STORAGE_KEY_SAVED_IDS = 'osamdle_saved_ids_v1'
+
 function App() {
   const [selectedId, setSelectedId] = useState('SI-001')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
-  const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>({})
-  const [savedIds, setSavedIds] = useState<string[]>([])
-  const [photo, setPhoto] = useState<File | null>(null)
-  const [photoPreview, setPhotoPreview] = useState('')
+  const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_ASSESSMENTS)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_SAVED_IDS)
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      return []
+    }
+  })
+  const [isInventoryOpen, setIsInventoryOpen] = useState(false)
+  const [inventorySearch, setInventorySearch] = useState('')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_ASSESSMENTS, JSON.stringify(assessments))
+    } catch (err) {
+      console.error('Failed to save assessments to localStorage', err)
+    }
+  }, [assessments])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_SAVED_IDS, JSON.stringify(savedIds))
+    } catch (err) {
+      console.error('Failed to save savedIds to localStorage', err)
+    }
+  }, [savedIds])
+
+  const [selectedExampleIndex, setSelectedExampleIndex] = useState(0)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
   const assetAssessment = assessments[selectedAsset.id] ?? {}
-  const activePhotoUrl = photoPreview || selectedAsset.examplePhoto || ''
+
+  const currentExamples = selectedAsset.examples && selectedAsset.examples.length > 0
+    ? selectedAsset.examples
+    : selectedAsset.examplePhoto
+      ? [{ photo: selectedAsset.examplePhoto, description: selectedAsset.description, title: 'Example 1' }]
+      : []
+
+  const activeExample = currentExamples[selectedExampleIndex] ?? currentExamples[0]
+  const activePhotoUrl = activeExample?.photo || ''
+  const activeDescription = activeExample?.description ?? selectedAsset.description ?? ''
   const hasPhoto = Boolean(activePhotoUrl)
   const componentDefinitions = smartFormComponents[selectedAsset.type]
+  const savedAssets = demoAssets.filter((asset) => savedIds.includes(asset.id))
+  const filteredSavedAssets = savedAssets.filter((asset) => {
+    if (!inventorySearch.trim()) return true
+    const q = inventorySearch.toLowerCase().trim()
+    const typeInfo = assetTypes.find((t) => t.id === asset.type)
+    return (
+      asset.id.toLowerCase().includes(q) ||
+      asset.name.toLowerCase().includes(q) ||
+      (typeInfo && typeInfo.label.toLowerCase().includes(q))
+    )
+  })
+
   const isAttachedUtility = selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes'
   const showAnyDistress = !assetsWithoutAnyDistress.includes(selectedAsset.type) && !isAttachedUtility
 
@@ -1100,17 +1645,6 @@ function App() {
       ))
   }
 
-  useEffect(() => {
-    if (!photo) {
-      setPhotoPreview('')
-      return
-    }
-
-    const previewUrl = URL.createObjectURL(photo)
-    setPhotoPreview(previewUrl)
-    return () => URL.revokeObjectURL(previewUrl)
-  }, [photo])
-
   function closeImageModal() {
     setIsImageModalOpen(false)
     setZoomLevel(1)
@@ -1118,21 +1652,21 @@ function App() {
 
   function chooseAsset(asset: Asset) {
     setSelectedId(asset.id)
-    setPhoto(null)
+    setSelectedExampleIndex(0)
     setIsPanelOpen(true)
     closeImageModal()
   }
 
   useEffect(() => {
-    if (!isImageModalOpen) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        closeImageModal()
+        if (isImageModalOpen) closeImageModal()
+        if (isInventoryOpen) setIsInventoryOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isImageModalOpen])
+  }, [isImageModalOpen, isInventoryOpen])
 
   function updateDistress(name: string, value: string) {
     setAssessments((current) => ({
@@ -1183,15 +1717,25 @@ function App() {
             })}
           </div>
 
-          <div className="map-attribution">Illustrative training map · Sample asset locations</div>
+          <div className="map-attribution">OSAMdle 2027</div>
         </div>
 
-        {!isPanelOpen && (
-          <button className="show-panel" type="button" onClick={() => setIsPanelOpen(true)}>
-            + <span>Assessment</span>
-          </button>
-        )}
+        {/* Top-Right Inventory List Button */}
+        <button
+          className="inventory-toggle-btn"
+          type="button"
+          onClick={() => setIsInventoryOpen(true)}
+          aria-label="Open Inventory List"
+          title="Open saved asset inventory list"
+        >
+          <span className="inventory-toggle-icon" aria-hidden="true">📋</span>
+          <span>Inventory List</span>
+          {savedIds.length > 0 && (
+            <span className="inventory-toggle-badge">{savedIds.length}</span>
+          )}
+        </button>
 
+        
         <aside
           className={`assessment-panel${isPanelOpen ? '' : ' assessment-panel--collapsed'}`}
           aria-label={`Assessment for ${selectedAsset.name}`}
@@ -1204,6 +1748,7 @@ function App() {
                 <span className="asset-type-icon" style={{ '--pin-color': selectedType.color } as CSSProperties}>{selectedType.short}</span>
                 <div><p>{selectedType.label.toUpperCase()}</p><strong>{selectedAsset.id}</strong></div>
               </div>
+              
               <button
                 type="button"
                 className="close-panel"
@@ -1218,6 +1763,25 @@ function App() {
               <span className="location-label">SAMPLE LOCATION</span>
             </div>
 
+            {currentExamples.length > 1 && (
+              <div className="example-tabs" role="tablist" aria-label="Asset training examples">
+                {currentExamples.map((example, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedExampleIndex === idx}
+                    className={`example-tab${selectedExampleIndex === idx ? ' example-tab--active' : ''}`}
+                    onClick={() => {
+                      setSelectedExampleIndex(idx)
+                    }}
+                  >
+                    {example.title || `Example ${idx + 1}`}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div
               className={`asset-image-wrap${hasPhoto ? ' asset-image-wrap--clickable' : ''}`}
               onClick={() => hasPhoto && setIsImageModalOpen(true)}
@@ -1231,15 +1795,23 @@ function App() {
                 }
               }}
             >
-              {photoPreview ? (
-                <img className="uploaded-photo" src={photoPreview} alt={`Uploaded field photo for ${selectedAsset.name}`} />
-              ) : selectedAsset.examplePhoto ? (
-                <img className="uploaded-photo" src={selectedAsset.examplePhoto} alt={`Training scenario photo for ${selectedAsset.name}`} />
+              {activePhotoUrl ? (
+                <img
+                  className="uploaded-photo"
+                  src={activePhotoUrl}
+                  alt={
+                    activeExample?.title
+                      ? `${selectedAsset.name} inspection scenario (${activeExample.title})`
+                      : `${selectedAsset.name} inspection scenario`
+                  }
+                />
               ) : (
                 <AssetIllustration type={selectedAsset.type} />
               )}
               <span className="image-tag">
-                {photoPreview ? 'FIELD PHOTO' : selectedAsset.examplePhoto ? 'EXAMPLE PHOTO' : 'SAMPLE IMAGE'}
+                {activePhotoUrl
+                  ? (activeExample?.title ? activeExample.title.toUpperCase() : 'EXAMPLE PHOTO')
+                  : 'SAMPLE IMAGE'}
               </span>
               {hasPhoto && (
                 <span className="zoom-hint-badge" aria-hidden="true">
@@ -1248,20 +1820,18 @@ function App() {
               )}
             </div>
             <p className="image-caption">
-              {photoPreview
-                ? photo?.name
-                : selectedAsset.examplePhoto
-                  ? `${selectedAsset.name} · Click photo to enlarge & inspect`
-                  : `${selectedAsset.name} · illustrative preview`}
+              {activePhotoUrl
+                ? `${selectedAsset.name}${activeExample?.title ? ` (${activeExample.title})` : ''} · Click photo to enlarge & inspect`
+                : `${selectedAsset.name} · illustrative preview`}
             </p>
 
-            {selectedAsset.description && (
+            {activeDescription && (
               <div className="asset-inspection-note">
                 <div className="inspection-note-header">
                   <span className="inspection-note-icon" aria-hidden="true">📋</span>
                   <strong>Field Observation / Physical Inspection</strong>
                 </div>
-                <p className="inspection-note-body">{selectedAsset.description}</p>
+                <p className="inspection-note-body">{activeDescription}</p>
               </div>
             )}
 
@@ -1564,7 +2134,7 @@ function App() {
                     </>
                   )}
 
-              <div className="assessment-section">
+              <section className="assessment-section component-section">
                 <h2>Graffiti and Hazards Reporting</h2>
                 <div className="distress-fields">
                   <label className="distress-field">
@@ -1594,7 +2164,7 @@ function App() {
                     </span>
                   </label>
                 </div>
-              </div>
+              </section>
 
               {selectedAsset.type !== 'playgroundsPolygon' && (
                 <>
@@ -1611,18 +2181,6 @@ function App() {
                       <small className="field-helper">{(assetAssessment['Field Notes'] ?? '').length}/100 characters</small>
                     </label>
                   </div>
-
-                  <label className="photo-upload">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      capture="environment"
-                      onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
-                    />
-                    <span className="upload-icon" aria-hidden="true">＋</span>
-                    <span><strong>{photo ? 'Replace field photo' : 'Add field photo'}</strong><small>Choose an image from your device</small></span>
-                    <span className="upload-arrow" aria-hidden="true">↑</span>
-                  </label>
                 </>
               )}
                 </>
@@ -1631,7 +2189,6 @@ function App() {
               <button className={`save-button${savedIds.includes(selectedAsset.id) ? ' save-button--saved' : ''}`} type="submit">
                 {savedIds.includes(selectedAsset.id) ? '✓  Draft saved for this session' : 'Save assessment draft'}
               </button>
-              <p className="local-note">Training demo · Drafts are stored in this browser session only.</p>
             </form>
           </div>
         </aside>
@@ -1720,18 +2277,188 @@ function App() {
               </div>
             </div>
 
-            {selectedAsset.description && (
+            {activeDescription && (
               <footer className="image-modal-footer">
                 <div className="image-modal-footer-header">
                   <span aria-hidden="true">📋</span>
                   <strong>Field Observation / Physical Inspection</strong>
                 </div>
-                <p>{selectedAsset.description}</p>
+                <p>{activeDescription}</p>
               </footer>
             )}
           </div>
         </div>
       )}
+    
+      {isInventoryOpen && (
+        <div
+          className="inventory-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Saved Asset Inventory"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsInventoryOpen(false)
+          }}
+        >
+          <div className="inventory-modal-dialog">
+            <header className="inventory-modal-header">
+              <div className="inventory-modal-title">
+                <div className="inventory-title-row">
+                  <span className="inventory-modal-icon" aria-hidden="true">📋</span>
+                  <h2>Saved Asset Inventory</h2>
+                  <span className="inventory-modal-count-badge">
+                    {savedIds.length} {savedIds.length === 1 ? 'Asset' : 'Assets'} Saved
+                  </span>
+                </div>
+                <p className="inventory-modal-subtitle">
+                  Review all condition assessments, characteristics, and field notes saved in draft for this session.
+                </p>
+              </div>
+              <div className="inventory-modal-header-actions">
+                {savedIds.length > 0 && (
+                  <input
+                    type="search"
+                    className="inventory-search-input"
+                    placeholder="Filter by ID, name, or type..."
+                    value={inventorySearch}
+                    onChange={(e) => setInventorySearch(e.target.value)}
+                  />
+                )}
+                <button
+                  type="button"
+                  className="inventory-modal-close-btn"
+                  onClick={() => setIsInventoryOpen(false)}
+                  aria-label="Close inventory list"
+                  title="Close (Esc)"
+                >
+                  ✕ Close
+                </button>
+              </div>
+            </header>
+
+            <div className="inventory-modal-body">
+              {savedIds.length === 0 ? (
+                <div className="inventory-empty-state">
+                  <div className="inventory-empty-icon" aria-hidden="true">📝</div>
+                  <h3>No Saved Drafts Yet</h3>
+                  <p>
+                    Select any asset on the map, complete its condition assessment smart form, and click <strong>Save assessment draft</strong> to record it here.
+                  </p>
+                </div>
+              ) : filteredSavedAssets.length === 0 ? (
+                <div className="inventory-empty-state">
+                  <p>No saved assets matched "{inventorySearch}".</p>
+                </div>
+              ) : (
+                <div className="inventory-cards-list">
+                  {filteredSavedAssets.map((asset) => {
+                    const typeInfo = assetTypes.find((t) => t.id === asset.type) ?? assetTypes[0]
+                    const assessmentData = assessments[asset.id] ?? {}
+                    const entries = Object.entries(assessmentData).filter(
+                      ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
+                    )
+
+                    return (
+                      <article className="inventory-card" key={asset.id}>
+                        <div className="inventory-card-header">
+                          <div className="inventory-card-identity">
+                            <span
+                              className="inventory-card-type-icon"
+                              style={{ '--pin-color': typeInfo.color } as CSSProperties}
+                            >
+                              {typeInfo.short}
+                            </span>
+                            <div>
+                              <div className="inventory-card-title-row">
+                                <strong>{asset.id}</strong>
+                                <span className="inventory-card-name">· {asset.name}</span>
+                                <span className="inventory-card-type-label">{typeInfo.label}</span>
+                              </div>
+                              <span className="inventory-card-coords">{asset.coordinates}</span>
+                            </div>
+                          </div>
+
+                          <div className="inventory-card-actions">
+                            <button
+                              type="button"
+                              className="inventory-card-btn inventory-card-btn--primary"
+                              onClick={() => {
+                                chooseAsset(asset)
+                                setIsInventoryOpen(false)
+                              }}
+                              title={`Open assessment form for ${asset.id}`}
+                            >
+                              ✎ View &amp; Edit Form
+                            </button>
+                            <button
+                              type="button"
+                              className="inventory-card-btn inventory-card-btn--danger"
+                              onClick={() => {
+                                setSavedIds((current) => current.filter((id) => id !== asset.id)); setAssessments((current) => { const next = { ...current }; delete next[asset.id]; return next; })
+                              }}
+                              title={`Remove ${asset.id} from drafts`}
+                            >
+                              Discard
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="inventory-card-content">
+                          {entries.length === 0 ? (
+                            <p className="inventory-card-empty-note">
+                              Draft saved without custom form field values.
+                            </p>
+                          ) : (
+                            <div className="inventory-fields-grid">
+                              {entries.map(([label, val]) => (
+                                <div
+                                  key={label}
+                                  className={`inventory-field-chip${label === 'Field Notes' ? ' inventory-field-chip--full' : ''}`}
+                                >
+                                  <span className="inventory-field-label">{label}:</span>
+                                  <strong className="inventory-field-value">{val}</strong>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            <footer className="inventory-modal-footer">
+              <div className="inventory-footer-stats">
+                <span>{savedIds.length} of {demoAssets.length} total map assets assessed</span>
+              </div>
+              {savedIds.length > 0 && (
+                <button
+                  type="button"
+                  className="inventory-clear-all-btn"
+                  onClick={() => {
+                    if (window.confirm('Are you sure you want to clear all saved drafts?')) {
+                      setSavedIds([]);
+                      setAssessments({});
+                    }
+                  }}
+                >
+                  Clear All Drafts
+                </button>
+              )}
+              <button
+                type="button"
+                className="inventory-modal-done-btn"
+                onClick={() => setIsInventoryOpen(false)}
+              >
+                Done
+              </button>
+            </footer>
+          </div>
+        </div>
+      )}
+
     </main>
   )
 }
