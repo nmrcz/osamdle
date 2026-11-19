@@ -255,13 +255,14 @@ const smartFormComponents: Partial<Record<AssetType, SmartFormComponent[]>> = {
   ],
 }
 
-const severityOptions = ['Minor', 'Major - Not Affecting', 'Major - Affecting']
-const drinkingFountainSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affect Stability']
-const phoneSeverityOptions = ['Minor', 'Major - Non Affect Stability', 'Major - Affect Stability']
+const severityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
+const drinkingFountainSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
+const phoneSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
 const assetPresenceOptions = ['Yes', 'No / Missing', 'Removed', 'Abandoned in Place', 'Yes - Not Assessed']
 const anyDistressOptions = ['Yes', 'No']
 const assetsWithoutAnyDistress: AssetType[] = ['hydroFeaturesPolygon', 'playgroundsPolygon', 'sportsFixturesPolygon']
-const bedCoverageOptions = ['Less than 2/3', '2/3 to full']
+const bedCoverageOptions = ['3/4 or more', '3/4 to 2/3', '2/3 to 1/3', '1/3 or less']
+const bedOtherDistressOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
 const normalizeMaterial = (material: string) => material.trim().toLowerCase().replace(/\s*\/\s*/g, '/')
 const distressOrder = [
   'Pushed Outward or Bulged',
@@ -810,21 +811,9 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
   ],
   bedsPolygon: [
-    { label: 'Surface Material Coverage', options: bedCoverageOptions, materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Rubber Mulch', 'Shale', 'Soil'] },
-    { label: 'Living Plant Percentage', kind: 'number', min: 0, max: 100, step: 1, materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Rubber Mulch', 'Shale', 'Soil'] },
-    { label: 'Other Distress (describe)', kind: 'text', materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Rubber Mulch', 'Shale', 'Soil'] },
-    { label: 'Loose Connections / Missing Parts', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Leaning', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Loose Base', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Rusting', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Deformation (Bent)', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Paint Peeling', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Splitting', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Rotting', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Worn', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Distortion', materialField: 'Surface Type', materials: ['Other Material'] },
-    { label: 'Other Distress (describe and attach photo)', kind: 'text', materialField: 'Surface Type', materials: ['Field Stones', 'Gravel', 'Mulch', 'Other', 'Rubber Mulch'] },
-    { label: 'Minor (Weeds)', options: ['No', 'Yes'], materialField: 'Surface Type', materials: ['Mulch', 'Soil', 'Gravel', 'Shale', 'Field Stones', 'Other'] },
+    { label: 'Surface Material Coverage', options: bedCoverageOptions },
+    { label: 'Living Plant Percentage', options: bedCoverageOptions },
+    { label: 'Other Distress', options: bedOtherDistressOptions },
   ],
   bleachersPolygon: [
     { label: 'Support: Chipping', materialField: 'Material', materials: ['Concrete', 'Other'] },
@@ -857,21 +846,18 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
   sportsFixturesPolygon: [{ label: 'Sports Fixture Structure' }, { label: 'Sports Fixture Surface' }],
 }
 
+const raisedBedDistressOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
+
 const raisedBedDistressFields: AssessmentField[] = [
-  { label: 'Raised Bed: Pushed Outward or Bulged', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A'] },
-  { label: 'Raised Bed: Chipping', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Stone', 'Other'] },
-  { label: 'Raised Bed: Cracking', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Stone', 'Other'] },
-  { label: 'Raised Bed: Splitting', materialField: 'Raised Bed Border Material', materials: ['Wood'] },
-  { label: 'Raised Bed: Rotting', materialField: 'Raised Bed Border Material', materials: ['Wood'] },
-  { label: 'Raised Bed: Rusting', materialField: 'Raised Bed Border Material', materials: ['Metal', 'Other'] },
-  { label: 'Raised Bed: Deformation (Bent)', materialField: 'Raised Bed Border Material', materials: ['Metal', 'Other'] },
-  { label: 'Raised Bed: Paint Peeling', materialField: 'Raised Bed Border Material', materials: ['Metal', 'Wood', 'Other'] },
-  { label: 'Raised Bed: Worn', materialField: 'Raised Bed Border Material', materials: ['Composite', 'Plastic', 'Other'] },
-  { label: 'Raised Bed: Distortion', materialField: 'Raised Bed Border Material', materials: ['Composite', 'Plastic', 'Other'] },
-  { label: 'Raised Bed: Loose Connections / Missing Parts', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Other'] },
-  { label: 'Raised Bed: Leaning', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Other'] },
-  { label: 'Raised Bed: Loose Base', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Other'] },
-  { label: 'Raised Bed: Other Distress', kind: 'text', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A'] },
+  { label: 'Raised Bed: Pushed Outward Or Bulged', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Leaning', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Rusting', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Deformation (Bent)', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Paint Peeling', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Worn', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Loose Connections / Missing Parts', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Other Distress', options: raisedBedDistressOptions },
+  { label: 'Raised Bed: Other Distress Description', kind: 'text' },
 ]
 
 const safetyHazardOptions = [
@@ -1423,14 +1409,13 @@ function App() {
                     </>
                   ) : (
                     <>
-                      <div className="assessment-section">
+                    <section className="assessment-section component-section">
                         <h2>{selectedAsset.type === 'fenceLine' ? 'Primary & Secondary Characteristics' : 'Primary Characteristics'}</h2>
                         <div className="distress-fields">
                           {assetAttributesByType[selectedAsset.type]
                             .filter(({ label }) => {
                               if (selectedAsset.type === 'bedsPolygon') {
-                                return (assetAssessment['Raised Bed'] === 'Yes'
-                                  || !['Raised Bed Border Material', 'Any Raised Bed Distress'].includes(label))
+                                return ['Surface Type', 'Content', 'Raised Bed'].includes(label)
                               }
                               return true
                             })
@@ -1442,17 +1427,72 @@ function App() {
                               onChange={updateDistress}
                             />
                           ))}
-                          {showAnyDistress && (
+                          {showAnyDistress && selectedAsset.type !== 'bedsPolygon' && (
                             <AnyDistressField
                               value={assetAssessment['Any Distress?'] ?? ''}
                               onChange={(value) => updateDistress('Any Distress?', value)}
                             />
                           )}
                         </div>
-                      </div>
+                    </section>
+                      
+
+                      {/* Beds: Raised Bed Details box (only when Raised Bed = Yes) */}
+                      {selectedAsset.type === 'bedsPolygon' && assetAssessment['Raised Bed'] === 'Yes' && (
+                        <section className="assessment-section component-section">
+                          <h2>Raised Bed Details</h2>
+                          <div className="distress-fields">
+                            {assetAttributesByType.bedsPolygon
+                              .filter(({ label }) => ['Raised Bed Border Material', 'Any Raised Bed Distress'].includes(label))
+                              .map((field) => (
+                                <AssessmentAttribute
+                                  field={field}
+                                  key={field.label}
+                                  value={assetAssessment[field.label] ?? ''}
+                                  onChange={updateDistress}
+                                />
+                              ))}
+                          </div>
+                        </section>
+                      )}
+
+                      {/* Beds: Primary Distress box (always shown for beds) */}
+                      {selectedAsset.type === 'bedsPolygon' && (
+                        <section className="assessment-section component-section">
+                          <h2>Primary Distress</h2>
+                          <div className="distress-fields">
+                            {assessmentFieldsByType.bedsPolygon.map(({ label, options, kind }) => (
+                              <label className="distress-field" key={label}>
+                                <span>{label}</span>
+                                {options ? (
+                                  <span className="select-wrap">
+                                    <select
+                                      value={assetAssessment[label] ?? ''}
+                                      onChange={(event) => updateDistress(label, event.target.value)}
+                                    >
+                                      <option value="">Select value</option>
+                                      {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                                    </select>
+                                    <span aria-hidden="true">⌄</span>
+                                  </span>
+                                ) : (
+                                  <input
+                                    className="assessment-text-input"
+                                    type={kind ?? 'text'}
+                                    value={assetAssessment[label] ?? ''}
+                                    onChange={(event) => updateDistress(label, event.target.value)}
+                                    placeholder="Describe observed distress"
+                                  />
+                                )}
+                              </label>
+                            ))}
+                          </div>
+                        </section>
+                      )}
 
                       {primaryDistressFields.length > 0
                         && showAnyDistress
+                        && selectedAsset.type !== 'bedsPolygon'
                         && assetAssessment['Any Distress?'] === 'Yes' && (
                         <div className="assessment-section">
                           <h2>Primary Distress</h2>
@@ -1481,14 +1521,39 @@ function App() {
                       {selectedAsset.type === 'bedsPolygon'
                         && assetAssessment['Raised Bed'] === 'Yes'
                         && assetAssessment['Any Raised Bed Distress'] === 'Yes' && (
-                        <div className="assessment-section">
+                        <section className="assessment-section component-section">
                           <h2>Raised Bed Distress</h2>
                           <div className="distress-fields">
-                            {renderDistressFields(getApplicableDistressFields(raisedBedDistressFields))}
+                            {raisedBedDistressFields.map(({ label, options, kind }) => (
+                              <label className="distress-field" key={label}>
+                                <span>{label.replace('Raised Bed: ', '')}</span>
+                                {options ? (
+                                  <span className="select-wrap">
+                                    <select
+                                      value={assetAssessment[label] ?? ''}
+                                      onChange={(event) => updateDistress(label, event.target.value)}
+                                    >
+                                      <option value="">Select level</option>
+                                      {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                                    </select>
+                                    <span aria-hidden="true">⌄</span>
+                                  </span>
+                                ) : (
+                                  <input
+                                    className="assessment-text-input"
+                                    type={kind ?? 'text'}
+                                    value={assetAssessment[label] ?? ''}
+                                    onChange={(event) => updateDistress(label, event.target.value)}
+                                    placeholder="Describe observed distress"
+                                  />
+                                )}
+                              </label>
+                            ))}
                           </div>
-                        </div>
+                        </section>
                       )}
                       {showAnyDistress
+                        && selectedAsset.type !== 'bedsPolygon'
                         && assetAssessment['Any Distress?'] === 'Yes'
                         && primaryDistressFields.length === 0 && (
                           <div className="assessment-section">
