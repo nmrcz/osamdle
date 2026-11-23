@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useState, useRef, type CSSProperties, type FormEvent } from 'react'
 import './App.css'
 
 type AssetType =
@@ -252,7 +252,7 @@ const demoAssets: Asset[] = [
         title: "Trail Light",
         photo: "/assets/examples/light-example-2.jpg",
         description:
-          "Trail light seems to be in good condition, no notable weathering or damage.",
+          "Trail light seems to be in good condition, no notable weathering or damage. There is a visible sticker on the light casting that reads LED.",
       },
     ],
   },
@@ -583,29 +583,35 @@ const demoAssets: Asset[] = [
       "A spray deck with no observed hazards.",
     examples: [
       {
-        title: "Example 1",
+        title: "Spray Deck",
         photo: "/assets/examples/playgroundsPolygon-example-1.jpg",
         description:
           "A spray deck with no observed hazards.",
+      },
+      {
+        title: "Basketball Court",
+        photo: "/assets/examples/playgroundsPolygon-example-2.jpg",
+        description:
+          "A full basketball court that has asphalt as its pavement, no observed hazards.",
       },
     ],
   },
   {
     id: 'SP-001',
     type: 'sportsFixturesPolygon',
-    name: 'Sports fixture area',
+    name: 'Baseball field',
     x: 57.9,
     y: 65,
     coordinates: '53.631012°N 113.557002°W',
     examplePhoto: '/assets/examples/sportsFixturesPolygon-example-1.jpg',
     description:
-      "A full basketball court that has asphalt as its pavement, no observed hazards.",
+      "A baseball field that has some shale patches for the homeplate and the player benches.",
     examples: [
       {
-        title: "Example 1",
+        title: "Baseball Field",
         photo: "/assets/examples/sportsFixturesPolygon-example-1.jpg",
         description:
-          "A full basketball court that has asphalt as its pavement, no observed hazards.",
+          "A baseball field that has some shale patches for the homeplate and the player benches.",
       },
     ],
   },
@@ -1587,6 +1593,17 @@ function App() {
   const [selectedExampleIndex, setSelectedExampleIndex] = useState(0)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
+  const [isMagnifierActive, setIsMagnifierActive] = useState(false)
+  const [lensState, setLensState] = useState({
+    x: 0,
+    y: 0,
+    bgWidth: 0,
+    bgHeight: 0,
+    bgX: 0,
+    bgY: 0,
+    visible: false,
+  })
+  const modalImgRef = useRef<HTMLImageElement>(null)
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
@@ -1726,6 +1743,43 @@ function App() {
   function closeImageModal() {
     setIsImageModalOpen(false)
     setZoomLevel(1)
+    setIsMagnifierActive(false)
+    setLensState({ x: 0, y: 0, bgWidth: 0, bgHeight: 0, bgX: 0, bgY: 0, visible: false })
+  }
+
+  function handleMagnifierMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (!isMagnifierActive) return
+    const img = modalImgRef.current
+    if (!img) return
+    const rect = img.getBoundingClientRect()
+    const mouseX = e.clientX - rect.left
+    const mouseY = e.clientY - rect.top
+
+    if (mouseX < 0 || mouseX > rect.width || mouseY < 0 || mouseY > rect.height) {
+      setLensState((prev) => ({ ...prev, visible: false }))
+      return
+    }
+
+    const R = 90
+    const M = 2.5
+    const bgWidth = rect.width * M
+    const bgHeight = rect.height * M
+    const bgX = -(mouseX * M - R)
+    const bgY = -(mouseY * M - R)
+
+    setLensState({
+      x: mouseX - R,
+      y: mouseY - R,
+      bgWidth,
+      bgHeight,
+      bgX,
+      bgY,
+      visible: true,
+    })
+  }
+
+  function handleMagnifierLeave() {
+    setLensState((prev) => ({ ...prev, visible: false }))
   }
 
   function chooseAsset(asset: Asset, exampleIndex = 0) {
@@ -2295,6 +2349,20 @@ function App() {
               <div className="image-modal-controls">
                 <button
                   type="button"
+                  className={`image-modal-btn image-modal-btn--magnifier${isMagnifierActive ? ' image-modal-btn--active' : ''}`}
+                  onClick={() => {
+                    setIsMagnifierActive((prev) => {
+                      if (!prev) setZoomLevel(1)
+                      return !prev
+                    })
+                  }}
+                  aria-pressed={isMagnifierActive}
+                  title={isMagnifierActive ? 'Disable hover magnifier lens' : 'Enable hover magnifier lens (hover cursor over image to amplify)'}
+                >
+                  🔍 Magnify {isMagnifierActive ? 'ON' : 'OFF'}
+                </button>
+                <button
+                  type="button"
                   className="image-modal-btn"
                   onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
                   disabled={zoomLevel <= 1}
@@ -2349,13 +2417,36 @@ function App() {
                   transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                <img
-                  className={`image-modal-img ${zoomLevel > 1 ? 'image-modal-img--zoomed' : ''}`}
-                  src={activePhotoUrl}
-                  alt={`Enlarged view of ${selectedAsset.name}`}
-                  onClick={() => setZoomLevel((z) => (z > 1 ? 1 : 2))}
-                  title={zoomLevel > 1 ? 'Click to reset zoom (100%)' : 'Click to zoom in (200%)'}
-                />
+                <div
+                  className={`image-modal-stage-wrapper${isMagnifierActive ? ' image-modal-stage-wrapper--magnifier' : ''}`}
+                  onMouseMove={handleMagnifierMove}
+                  onMouseLeave={handleMagnifierLeave}
+                >
+                  <img
+                    ref={modalImgRef}
+                    className={`image-modal-img ${zoomLevel > 1 ? 'image-modal-img--zoomed' : ''}`}
+                    src={activePhotoUrl}
+                    alt={`Enlarged view of ${selectedAsset.name}`}
+                    onClick={() => {
+                      if (!isMagnifierActive) {
+                        setZoomLevel((z) => (z > 1 ? 1 : 2))
+                      }
+                    }}
+                    title={isMagnifierActive ? 'Hover cursor to magnify location' : zoomLevel > 1 ? 'Click to reset zoom (100%)' : 'Click to zoom in (200%)'}
+                  />
+                  {isMagnifierActive && lensState.visible && (
+                    <div
+                      className="image-modal-loupe"
+                      style={{
+                        left: `${lensState.x}px`,
+                        top: `${lensState.y}px`,
+                        backgroundImage: `url(${activePhotoUrl})`,
+                        backgroundSize: `${lensState.bgWidth}px ${lensState.bgHeight}px`,
+                        backgroundPosition: `${lensState.bgX}px ${lensState.bgY}px`,
+                      }}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 

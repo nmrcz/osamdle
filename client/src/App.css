@@ -1555,3 +1555,58 @@
   fill: #808a84 !important;
   fill-opacity: 0.35 !important;
 }
+
+
+/* Hover Magnifier Loupe */
+.image-modal-stage-wrapper {
+  position: relative;
+  display: inline-block;
+  user-select: none;
+}
+
+.image-modal-stage-wrapper--magnifier {
+  cursor: crosshair !important;
+}
+
+.image-modal-stage-wrapper--magnifier .image-modal-img {
+  cursor: crosshair !important;
+}
+
+.image-modal-loupe {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7), inset 0 0 16px rgba(0, 0, 0, 0.35);
+  background-repeat: no-repeat;
+  background-color: #121815;
+  z-index: 100;
+}
+
+.image-modal-loupe::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.image-modal-btn--magnifier {
+  gap: 6px;
+  padding: 0 14px;
+}
+
+.image-modal-btn--magnifier.image-modal-btn--active {
+  background: #3b7e61 !important;
+  border-color: #55a07e !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(59, 126, 97, 0.55);
+}
