@@ -454,19 +454,19 @@ const demoAssets: Asset[] = [
     coordinates: '53.630613°N 113.556411°W',
     examplePhoto: '/assets/examples/fenceLine-example-1.jpg',
     description:
-      "The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
+      "The fence has a total of 45 posts counted. The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
     examples: [
       {
         title: "Chain Link Fence",
         photo: "/assets/examples/fenceLine-example-1.jpg",
         description:
-          "The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
+          "The fence has a total of 45 posts counted. The one of the ends of this chainlink fence line has the picket (chainlink) part of it completely disconnected from top to bottom and then bent rolled to the side. This creates a huge opening in the chainlink that allows things to pass through losing its functionality. This will need maintenance.",
       },
       {
         title: "Bollard Chain Fence",
         photo: "/assets/examples/fenceLine-example-2.jpg",
         description:
-          "Caution tape is wrapped around the bollard posts and the chains that link them together. One of the bollards are out of the ground and tilted downwards only balancing, causing a lean, and supported by the chains connected to the bollards nearby. The bottom of the bollard has observed small splits and decay. The picket material seems galvanized metal that doesn't show any weathering issue.",
+          "This fence has a total of 8 posts surrounding the bed. Caution tape is wrapped around the bollard posts and the chains that link them together. One of the bollards are out of the ground and tilted downwards only balancing, causing a lean, and supported by the chains connected to the bollards nearby. The bottom of the bollard has observed small splits and decay. The picket material seems galvanized metal that doesn't show any weathering issue.",
       },
     ],
   },
@@ -1436,6 +1436,16 @@ function AssetIllustration({ type }: { type: AssetType }) {
   return <img className="asset-illustration" src={assetType.icon} alt={`${assetType.label} icon`} />
 }
 
+function SelectChevron() {
+  return (
+    <span className="select-chevron" aria-hidden="true">
+      <svg width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1 1.5L6 5.5L11 1.5" />
+      </svg>
+    </span>
+  )
+}
+
 function AssessmentAttribute({
   field,
   value,
@@ -1465,7 +1475,7 @@ function AssessmentAttribute({
             <option value="">Select value</option>
             {options.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
-          <span aria-hidden="true">⌄</span>
+          <SelectChevron />
         </span>
       ) : kind === 'textarea' ? (
         <textarea
@@ -1507,7 +1517,7 @@ function AnyDistressField({
           <option value="">Select</option>
           {anyDistressOptions.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
-        <span aria-hidden="true">⌄</span>
+        <SelectChevron />
       </span>
     </label>
   )
@@ -1733,7 +1743,7 @@ function App() {
               <option value="">Select {options ? 'value' : 'level'}</option>
               {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
             </select>
-            <span aria-hidden="true">⌄</span>
+            <SelectChevron />
           </span>
         )}
       </label>
@@ -1890,8 +1900,13 @@ function App() {
                 type="button"
                 className="close-panel"
                 aria-label="Hide assessment panel"
+                title="Close assessment panel"
                 onClick={() => setIsPanelOpen(false)}
-              >×</button>
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M2 2L12 12M12 2L2 12" />
+                </svg>
+              </button>
             </div>
 
             <div className="coordinates">
@@ -1992,7 +2007,7 @@ function App() {
                         <option value="">Select status</option>
                         {assetPresenceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
-                      <span aria-hidden="true">⌄</span>
+                      <SelectChevron />
                     </span>
                   </label>
                 </div>
@@ -2181,7 +2196,7 @@ function App() {
                                       <option value="">Select value</option>
                                       {options.map((option) => <option key={option} value={option}>{option}</option>)}
                                     </select>
-                                    <span aria-hidden="true">⌄</span>
+                                    <SelectChevron />
                                   </span>
                                 ) : (
                                   <input
@@ -2244,7 +2259,7 @@ function App() {
                                       <option value="">Select level</option>
                                       {options.map((option) => <option key={option} value={option}>{option}</option>)}
                                     </select>
-                                    <span aria-hidden="true">⌄</span>
+                                    <SelectChevron />
                                   </span>
                                 ) : (
                                   <input
@@ -2285,7 +2300,7 @@ function App() {
                         <option value="">Select hazard</option>
                         {safetyHazardOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
-                      <span aria-hidden="true">⌄</span>
+                      <SelectChevron />
                     </span>
                   </label>
                   <label className="distress-field">
@@ -2298,7 +2313,7 @@ function App() {
                         <option value="">Select status</option>
                         {graffitiOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
-                      <span aria-hidden="true">⌄</span>
+                      <SelectChevron />
                     </span>
                   </label>
                 </div>
@@ -2398,7 +2413,10 @@ function App() {
                   aria-label="Close enlarged view"
                   title="Close (Esc)"
                 >
-                  ✕ Close
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                    <path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5" />
+                  </svg>
+                  <span>Close</span>
                 </button>
               </div>
             </header>
@@ -2504,7 +2522,10 @@ function App() {
                   aria-label="Close inventory list"
                   title="Close (Esc)"
                 >
-                  ✕ Close
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                    <path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5" />
+                  </svg>
+                  <span>Close</span>
                 </button>
               </div>
             </header>

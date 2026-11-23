@@ -289,20 +289,30 @@
 }
 
 .close-panel {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
-  place-items: center;
+  padding: 0;
   border: 0;
   border-radius: 8px;
   background: #f4f6f3;
   color: #718078;
   cursor: pointer;
-  font-size: 37.5px;
-  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.close-panel:hover { background: #eaf0eb; }
+.close-panel:hover {
+  background: #e6ece7;
+  color: #273a33;
+}
+
+.close-panel svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
 
 .coordinates {
   display: flex;
@@ -650,13 +660,26 @@
   font-size: 16.5px;
 }
 
-.select-wrap > span {
+.select-wrap > span,
+.select-chevron {
   position: absolute;
-  top: 12px;
-  right: 13px;
-  font-size: 21px;
-  color: #859189;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: #7d8b82;
   pointer-events: none;
+  line-height: 1;
+}
+
+.select-chevron svg {
+  display: block;
+  width: 12px;
+  height: 7px;
 }
 
 .photo-upload {
@@ -771,7 +794,7 @@
   .distress-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .select-wrap { height: 42px; }
   .select-wrap select { padding-left: 11px; font-size: 18px; }
-  .select-wrap > span { top: 11px; right: 11px; }
+  .select-wrap > span, .select-chevron { top: 50%; right: 12px; transform: translateY(-50%); }
   .assessment-text-input { height: 42px; }
   .photo-upload { margin-top: 13px; }
 }
@@ -878,11 +901,20 @@
 }
 
 .image-modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   background: #a93737;
   border-color: #be4747;
   color: white;
   padding: 0 14px;
   font-weight: 700;
+}
+
+.image-modal-close-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .image-modal-close-btn:hover:not(:disabled) {
@@ -1124,6 +1156,10 @@
 }
 
 .inventory-modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 8px 14px;
   border: 1px solid #dbe2dd;
   border-radius: 8px;
@@ -1133,6 +1169,11 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+.inventory-modal-close-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .inventory-modal-close-btn:hover {
