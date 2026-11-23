@@ -957,7 +957,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Base / Support: Rotting', materialField: 'Structure_Material', materials: ['Wood', 'Other'] },
     { label: 'Base / Support: Distortion', materialField: 'Structure_Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Base / Support: Worn', materialField: 'Structure_Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Base / Support: Other Distress', kind: 'text', materialField: 'Structure_Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Base / Support: Other Distress', materialField: 'Structure_Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Plank / Slab: Chipping', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Concrete', 'Stone', 'Other'] },
     { label: 'Plank / Slab: Cracking', materialField: 'Surface Material', materials: ['Aggregate Finish', 'Concrete', 'Stone', 'Other'] },
     { label: 'Plank / Slab: Paint Peeling over 30%', materialField: 'Surface Material', materials: ['Wood', 'Metal', 'Other'] },
@@ -970,7 +970,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Plank / Slab: Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Plank / Slab: Leaning', materialField: 'Surface Material', materials: ['Other'] },
     { label: 'Plank / Slab: Loose Base', materialField: 'Surface Material', materials: ['Other'] },
-    { label: 'Plank / Slab: Other Distress', kind: 'text', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Plank / Slab: Other Distress', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   bikeRack: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
@@ -985,7 +985,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
   ],
   bollard: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick / Stone', 'Metal / Concrete', 'Other'] },
@@ -1000,7 +1000,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick / Stone', 'Composite', 'Plastic', 'Metal / Concrete', 'Other'] },
   ],
   drinkingFountain: [
     { label: 'Chipping', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Other'] },
@@ -1015,7 +1015,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
     { label: 'Worn', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
     { label: 'Distortion', options: drinkingFountainSeverityOptions, materialField: 'Material', materials: ['Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal', 'Other'] },
   ],
   fireFixture: [
     { label: 'Base / Pole: Chipping', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Other'] },
@@ -1025,7 +1025,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Base / Pole: Rotting', materialField: 'Fire Fixture Material', materials: ['Other'] },
     { label: 'Base / Pole: Worn', materialField: 'Fire Fixture Material', materials: ['Other'] },
     { label: 'Base / Pole: Distortion', materialField: 'Fire Fixture Material', materials: ['Other'] },
-    { label: 'Base / Pole: Other Distress', kind: 'text', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
+    { label: 'Base / Pole: Other Distress', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
     { label: 'Base / Pole: Rusting', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
     { label: 'Base / Pole: Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
     { label: 'Base / Pole: Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Block', 'Stone', 'Metal', 'Other'] },
@@ -1043,7 +1043,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Top: Rusting', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
     { label: 'Top: Deformation (Bent)', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
     { label: 'Top: Loose Connections / Missing Parts', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
-    { label: 'Top: Other Distress', kind: 'text', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
+    { label: 'Top: Other Distress', materialField: 'Fire Fixture Material', materials: ['Metal', 'Other'] },
   ],
   flagPole: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
@@ -1058,13 +1058,13 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Wood', 'Metal', 'Concrete', 'Brick/Stone', 'Composite', 'Plastic', 'Metal/Concrete', 'Other'] },
   ],
   light: [
     { label: 'Luminaire: Outer Casing Damage', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
     { label: 'Luminaire: Bulb Area Damage', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
     { label: 'Luminaire: Loose Connections / Missing Parts', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
-    { label: 'Luminaire: Other Distress', kind: 'text', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
+    { label: 'Luminaire: Other Distress', materialField: 'LUMINAIRE_TYPE', materials: ['High Pressure', 'Incandescent', 'Light Emitting Diode (LED)', 'Mercury Vapor', 'Metal Halide', 'Unknown'] },
   ],
   litterContainer: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Other'] },
@@ -1079,7 +1079,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Wood/Metal', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Composite/Metal', 'Plastic/Metal', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Aggregate Finish/Metal', 'Composite', 'Composite/Metal', 'Metal', 'Plastic/Metal', 'Wood', 'Wood/Metal', 'Other'] },
   ],
   phone: [
     { label: 'Dial Tone is Heard', options: ['Yes', 'No', 'NoValue'] },
@@ -1097,7 +1097,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Plate: Worn', materialField: 'Material Type', materials: ['Plastic', 'Other'] },
     { label: 'Plate: Distortion', materialField: 'Material Type', materials: ['Plastic', 'Other'] },
     { label: 'Plate: Loose Connections / Missing Parts', materialField: 'Material Type', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
-    { label: 'Plate: Other Distress', kind: 'text', materialField: 'Material Type', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
+    { label: 'Plate: Other Distress', materialField: 'Material Type', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
     { label: 'Plate: Legibility Affected', materialField: 'Material Type', materials: ['Brass', 'Bronze', 'Steel', 'Copper', 'Plastic', 'Concrete', 'Stone', 'Other'] },
     { label: 'Base/Pole: Chipping', materialField: 'Base Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
     { label: 'Base/Pole: Cracking', materialField: 'Base Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
@@ -1111,7 +1111,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Base/Pole: Loose Connections / Missing Parts', materialField: 'Base Material', materials: ['Concrete', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Base/Pole: Leaning', materialField: 'Base Material', materials: ['Concrete', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Base/Pole: Loose Base', materialField: 'Base Material', materials: ['Concrete', 'Stone', 'Metal', 'Wood', 'Other'] },
-    { label: 'Base/Pole: Other Distress', kind: 'text', materialField: 'Base Material', materials: ['Concrete', 'Aggregate Finish', 'Granite/Marble', 'Metal', 'Stone', 'Wood', 'Composite', 'Plastic', 'Boulder', 'Other'] },
+    { label: 'Base/Pole: Other Distress', materialField: 'Base Material', materials: ['Concrete', 'Aggregate Finish', 'Granite/Marble', 'Metal', 'Stone', 'Wood', 'Composite', 'Plastic', 'Boulder', 'Other'] },
   ],
   prefabCurbing: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Other'] },
@@ -1126,7 +1126,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Rubber', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Wood', 'Composite', 'Plastic', 'Rubber', 'Other'] },
   ],
   sign: [
     { label: 'Auxiliary: Chipping', materialField: 'Material', materials: ['Other'] },
@@ -1142,7 +1142,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Auxiliary: Deformation (Bent)', materialField: 'Material', materials: ['Metal', 'Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Auxiliary: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
     { label: 'Support: Chipping', materialField: 'Structure Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
     { label: 'Support: Cracking', materialField: 'Structure Material', materials: ['Concrete', 'Brick/Stone', 'Metal/Concrete', 'Other'] },
     { label: 'Support: Paint Peeling', materialField: 'Structure Material', materials: ['Metal', 'Metal/Concrete', 'Wood', 'Other'] },
@@ -1155,7 +1155,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Support: Rotting', materialField: 'Structure Material', materials: ['Wood', 'Other'] },
     { label: 'Support: Worn', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Support: Distortion', materialField: 'Structure Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Other Distress', materialField: 'Structure Material', materials: ['Concrete', 'Metal', 'Brick/Stone', 'Metal/Concrete', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   sportsFixture: [
     { label: 'Support: Chipping', materialField: 'Material', materials: ['Other'] },
@@ -1170,11 +1170,11 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Support: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Support: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Other Distress', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Auxiliary: Netting Damage', options: severityOptions, materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Auxiliary: Structure Damage', options: severityOptions, materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', options: severityOptions, materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
   ],
   statueArt: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Multi', 'Other'] },
@@ -1189,7 +1189,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Brass', 'Bronze', 'Steel', 'Multi', 'Other'] },
   ],
   table: [
     { label: 'Support: Chipping', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Other'] },
@@ -1216,8 +1216,8 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Auxiliary: Rotting', materialField: 'Surface Material', materials: ['Wood', 'Other'] },
     { label: 'Auxiliary: Worn', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Auxiliary: Distortion', materialField: 'Surface Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Support: Other Distress', materialField: 'Structure Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'Surface Material', materials: ['Concrete', 'Aggregate Finish', 'Stone', 'Metal', 'Wood', 'Composite', 'Plastic', 'Other'] },
   ],
   utilityPoint: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
@@ -1232,7 +1232,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Plastic', 'Composite', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
   ],
   fenceLine: [
     { label: 'Post: Chipping', materialField: 'POST_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
@@ -1247,7 +1247,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Post: Rotting', materialField: 'POST_MATERIAL', materials: ['Wood', 'Other'] },
     { label: 'Post: Worn', materialField: 'POST_MATERIAL', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Post: Distortion', materialField: 'POST_MATERIAL', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Post: Other Distress', kind: 'text', materialField: 'POST_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Post: Other Distress', materialField: 'POST_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
     { label: 'Auxiliary: Chipping', materialField: 'FENCE_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
     { label: 'Auxiliary: Cracking', materialField: 'FENCE_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'FENCE_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
@@ -1260,13 +1260,13 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Auxiliary: Rotting', materialField: 'FENCE_MATERIAL', materials: ['Wood', 'Other'] },
     { label: 'Auxiliary: Worn', materialField: 'FENCE_MATERIAL', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Auxiliary: Distortion', materialField: 'FENCE_MATERIAL', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'FENCE_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'FENCE_MATERIAL', materials: ['Concrete', 'Brick / Stone', 'Glass', 'Composite', 'Plastic', 'Metal', 'Wood', 'Other'] },
   ],
   sportsFixtureLine: [
     { label: 'Auxiliary: Chipping', materialField: 'Material', materials: ['Other'] },
     { label: 'Support: Chipping', materialField: 'Material', materials: ['Other'] },
     { label: 'Support: Cracking', materialField: 'Material', materials: ['Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Support: Other Distress', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Support: Leaning', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Support: Loose Base', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
@@ -1288,7 +1288,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Auxiliary: Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Auxiliary: Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
     { label: 'Auxiliary: Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Shale', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'Material', materials: ['Metal', 'Wood', 'Composite', 'Plastic', 'Shale', 'Other'] },
   ],
   utilityLine: [
     { label: 'Chipping', materialField: 'Material', materials: ['Concrete', 'Tile', 'Other'] },
@@ -1303,7 +1303,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Rotting', materialField: 'Material', materials: ['Wood', 'Other'] },
     { label: 'Worn', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
     { label: 'Distortion', materialField: 'Material', materials: ['Composite', 'Plastic', 'Other'] },
-    { label: 'Other Distress', kind: 'text', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
+    { label: 'Other Distress', materialField: 'Material', materials: ['Concrete', 'Copper', 'Metal', 'Composite', 'Plastic', 'Tile', 'Wood', 'Other'] },
   ],
   bedsPolygon: [
     { label: 'Surface Material Coverage', options: bedCoverageOptions },
@@ -1322,7 +1322,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Wood/Concrete', 'Other'] },
     { label: 'Support: Worn', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Support: Distortion', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Support: Other Distress', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Chipping', materialField: 'Seat and/or Back Rest Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Cracking', materialField: 'Seat and/or Back Rest Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
@@ -1334,7 +1334,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Auxiliary: Worn', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Distortion', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Flooring Gaps of 25mm or more', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
-    { label: 'Auxiliary: Other Distress', kind: 'text', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Auxiliary: Other Distress', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
   ],
   hydroFeaturesPolygon: [],
   playgroundsPolygon: [],
@@ -1713,41 +1713,71 @@ function App() {
     }
 
     return [...fields].sort((first, second) => orderForField(first) - orderForField(second))
-      .map(({ label, options, kind, min, max, step }) => (
-      <label className="distress-field" key={label}>
-        <span>{label}</span>
-        {kind === 'text' ? (
-          <input
-            className="assessment-text-input"
-            type="text"
-            value={assetAssessment[label] ?? ''}
-            onChange={(event) => updateDistress(label, event.target.value)}
-            placeholder="Describe observed distress"
-          />
-        ) : kind === 'number' ? (
-          <input
-            className="assessment-text-input"
-            type="number"
-            min={min}
-            max={max}
-            step={step}
-            value={assetAssessment[label] ?? ''}
-            onChange={(event) => updateDistress(label, event.target.value)}
-          />
-        ) : (
-          <span className="select-wrap">
-            <select
-              value={assetAssessment[label] ?? ''}
-              onChange={(event) => updateDistress(label, event.target.value)}
-            >
-              <option value="">Select {options ? 'value' : 'level'}</option>
-              {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
-            </select>
-            <SelectChevron />
-          </span>
-        )}
-      </label>
-      ))
+      .flatMap(({ label, options, kind, min, max, step }) => {
+        const isOtherDistress = label.endsWith('Other Distress')
+        const selectedValue = assetAssessment[label] ?? ''
+        const descriptionKey = `${label} Description`
+
+        const primaryField = (
+          <label className="distress-field" key={label}>
+            <span>{label}</span>
+            {kind === 'text' ? (
+              <input
+                className="assessment-text-input"
+                type="text"
+                value={selectedValue}
+                onChange={(event) => updateDistress(label, event.target.value)}
+                placeholder="Describe observed distress"
+              />
+            ) : kind === 'number' ? (
+              <input
+                className="assessment-text-input"
+                type="number"
+                min={min}
+                max={max}
+                step={step}
+                value={selectedValue}
+                onChange={(event) => updateDistress(label, event.target.value)}
+              />
+            ) : (
+              <span className="select-wrap">
+                <select
+                  value={selectedValue}
+                  onChange={(event) => {
+                    const nextVal = event.target.value
+                    updateDistress(label, nextVal)
+                    if (isOtherDistress && nextVal === '') {
+                      updateDistress(descriptionKey, '')
+                    }
+                  }}
+                >
+                  <option value="">Select {options ? 'value' : 'level'}</option>
+                  {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+                <SelectChevron />
+              </span>
+            )}
+          </label>
+        )
+
+        if (isOtherDistress && selectedValue !== '') {
+          return [
+            primaryField,
+            <label className="distress-field" key={descriptionKey}>
+              <span>{descriptionKey}</span>
+              <input
+                className="assessment-text-input"
+                type="text"
+                value={assetAssessment[descriptionKey] ?? ''}
+                onChange={(event) => updateDistress(descriptionKey, event.target.value)}
+                placeholder="Describe observed distress"
+              />
+            </label>,
+          ]
+        }
+
+        return [primaryField]
+      })
   }
 
   function closeImageModal() {
@@ -2179,31 +2209,61 @@ function App() {
                         <section className="assessment-section component-section">
                           <h2>Primary Distress</h2>
                           <div className="distress-fields">
-                            {assessmentFieldsByType.bedsPolygon.map(({ label, options, kind }) => (
-                              <label className="distress-field" key={label}>
-                                <span>{label}</span>
-                                {options ? (
-                                  <span className="select-wrap">
-                                    <select
-                                      value={assetAssessment[label] ?? ''}
+                            {assessmentFieldsByType.bedsPolygon.flatMap(({ label, options, kind }) => {
+                              const isOtherDistress = label.endsWith('Other Distress')
+                              const selectedValue = assetAssessment[label] ?? ''
+                              const descriptionKey = `${label} Description`
+
+                              const primaryField = (
+                                <label className="distress-field" key={label}>
+                                  <span>{label}</span>
+                                  {options ? (
+                                    <span className="select-wrap">
+                                      <select
+                                        value={selectedValue}
+                                        onChange={(event) => {
+                                          const nextVal = event.target.value
+                                          updateDistress(label, nextVal)
+                                          if (isOtherDistress && nextVal === '') {
+                                            updateDistress(descriptionKey, '')
+                                          }
+                                        }}
+                                      >
+                                        <option value="">Select value</option>
+                                        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                                      </select>
+                                      <SelectChevron />
+                                    </span>
+                                  ) : (
+                                    <input
+                                      className="assessment-text-input"
+                                      type={kind ?? 'text'}
+                                      value={selectedValue}
                                       onChange={(event) => updateDistress(label, event.target.value)}
-                                    >
-                                      <option value="">Select value</option>
-                                      {options.map((option) => <option key={option} value={option}>{option}</option>)}
-                                    </select>
-                                    <SelectChevron />
-                                  </span>
-                                ) : (
-                                  <input
-                                    className="assessment-text-input"
-                                    type={kind ?? 'text'}
-                                    value={assetAssessment[label] ?? ''}
-                                    onChange={(event) => updateDistress(label, event.target.value)}
-                                    placeholder="Describe observed distress"
-                                  />
-                                )}
-                              </label>
-                            ))}
+                                      placeholder="Describe observed distress"
+                                    />
+                                  )}
+                                </label>
+                              )
+
+                              if (isOtherDistress && selectedValue !== '') {
+                                return [
+                                  primaryField,
+                                  <label className="distress-field" key={descriptionKey}>
+                                    <span>{descriptionKey}</span>
+                                    <input
+                                      className="assessment-text-input"
+                                      type="text"
+                                      value={assetAssessment[descriptionKey] ?? ''}
+                                      onChange={(event) => updateDistress(descriptionKey, event.target.value)}
+                                      placeholder="Describe observed distress"
+                                    />
+                                  </label>,
+                                ]
+                              }
+
+                              return [primaryField]
+                            })}
                           </div>
                         </section>
                       )}
@@ -2242,31 +2302,42 @@ function App() {
                         <section className="assessment-section component-section">
                           <h2>Raised Bed Distress</h2>
                           <div className="distress-fields">
-                            {raisedBedDistressFields.map(({ label, options, kind }) => (
-                              <label className="distress-field" key={label}>
-                                <span>{label.replace('Raised Bed: ', '')}</span>
-                                {options ? (
-                                  <span className="select-wrap">
-                                    <select
+                            {raisedBedDistressFields.map(({ label, options, kind }) => {
+                              if (label === 'Raised Bed: Other Distress Description' && !(assetAssessment['Raised Bed: Other Distress'] ?? '')) {
+                                return null
+                              }
+                              return (
+                                <label className="distress-field" key={label}>
+                                  <span>{label.replace('Raised Bed: ', '')}</span>
+                                  {options ? (
+                                    <span className="select-wrap">
+                                      <select
+                                        value={assetAssessment[label] ?? ''}
+                                        onChange={(event) => {
+                                          const nextVal = event.target.value
+                                          updateDistress(label, nextVal)
+                                          if (label === 'Raised Bed: Other Distress' && nextVal === '') {
+                                            updateDistress('Raised Bed: Other Distress Description', '')
+                                          }
+                                        }}
+                                      >
+                                        <option value="">Select level</option>
+                                        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                                      </select>
+                                      <SelectChevron />
+                                    </span>
+                                  ) : (
+                                    <input
+                                      className="assessment-text-input"
+                                      type={kind ?? 'text'}
                                       value={assetAssessment[label] ?? ''}
                                       onChange={(event) => updateDistress(label, event.target.value)}
-                                    >
-                                      <option value="">Select level</option>
-                                      {options.map((option) => <option key={option} value={option}>{option}</option>)}
-                                    </select>
-                                    <SelectChevron />
-                                  </span>
-                                ) : (
-                                  <input
-                                    className="assessment-text-input"
-                                    type={kind ?? 'text'}
-                                    value={assetAssessment[label] ?? ''}
-                                    onChange={(event) => updateDistress(label, event.target.value)}
-                                    placeholder="Describe observed distress"
-                                  />
-                                )}
-                              </label>
-                            ))}
+                                      placeholder="Describe observed distress"
+                                    />
+                                  )}
+                                </label>
+                              )
+                            })}
                           </div>
                         </section>
                       )}
