@@ -391,7 +391,7 @@ const demoAssets: Asset[] = [
     coordinates: '53.631232°N 113.555843°W',
     examplePhoto: '/assets/examples/statueArt-example-1.jpg',
     description:
-      "A statue of a bison animal, where a neighbouring sign says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips but only a little.",
+      "A statue of a bison, where a sign beside it says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips on the bison statue but only a little.",
     examples: [
       {
         title: "Example 1",
@@ -1305,18 +1305,18 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
     { label: 'Other Distress', options: bedOtherDistressOptions },
   ],
   bleachersPolygon: [
-    { label: 'Support: Chipping', materialField: 'Material', materials: ['Concrete', 'Other'] },
-    { label: 'Support: Cracking', materialField: 'Material', materials: ['Concrete', 'Other'] },
-    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
-    { label: 'Support: Leaning', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
-    { label: 'Support: Rusting', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Other'] },
-    { label: 'Support: Deformation (Bent)', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Other'] },
-    { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Metal', 'Other'] },
-    { label: 'Support: Splitting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Other'] },
-    { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Other'] },
-    { label: 'Support: Worn', materialField: 'Material', materials: ['Other'] },
-    { label: 'Support: Distortion', materialField: 'Material', materials: ['Other'] },
-    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Metal', 'Other'] },
+    { label: 'Support: Chipping', materialField: 'Material', materials: ['Concrete', 'Concrete/Material', 'Wood/Concrete', 'Asphalt', 'Other'] },
+    { label: 'Support: Cracking', materialField: 'Material', materials: ['Concrete', 'Concrete/Material', 'Wood/Concrete', 'Asphalt', 'Other'] },
+    { label: 'Support: Loose Connections / Missing Parts', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Support: Leaning', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Support: Rusting', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Concrete/Material', 'Other'] },
+    { label: 'Support: Deformation (Bent)', materialField: 'Material', materials: ['Wood/Metal', 'Metal', 'Concrete/Material', 'Other'] },
+    { label: 'Support: Paint Peeling', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Metal', 'Concrete/Material', 'Other'] },
+    { label: 'Support: Splitting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Wood/Concrete', 'Other'] },
+    { label: 'Support: Rotting', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Wood/Concrete', 'Other'] },
+    { label: 'Support: Worn', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Support: Distortion', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
+    { label: 'Support: Other Distress', kind: 'text', materialField: 'Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Chipping', materialField: 'Seat and/or Back Rest Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Cracking', materialField: 'Seat and/or Back Rest Material', materials: ['Concrete', 'Concrete/Material', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
     { label: 'Auxiliary: Loose Connections / Missing Parts', materialField: 'Seat and/or Back Rest Material', materials: ['Wood/Metal', 'Wood', 'Concrete', 'Concrete/Material', 'Metal', 'Asphalt', 'Wood/Concrete', 'Composite', 'Other'] },
@@ -1338,15 +1338,19 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
 const raisedBedDistressOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
 
 const raisedBedDistressFields: AssessmentField[] = [
-  { label: 'Raised Bed: Pushed Outward Or Bulged', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Leaning', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Rusting', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Deformation (Bent)', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Paint Peeling', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Worn', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Loose Connections / Missing Parts', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Other Distress', options: raisedBedDistressOptions },
-  { label: 'Raised Bed: Other Distress Description', kind: 'text' },
+  { label: 'Raised Bed: Cracking', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Concrete', 'Blocks/Brick', 'Stone', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Chipping', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Concrete', 'Blocks/Brick', 'Stone', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Pushed Outward Or Bulged', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Leaning', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Rusting', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Metal', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Deformation (Bent)', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Metal', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Paint Peeling', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Metal', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Splitting', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Rotting', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Worn', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Loose Connections / Missing Parts', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Other Distress', options: raisedBedDistressOptions, materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
+  { label: 'Raised Bed: Other Distress Description', kind: 'text', materialField: 'Raised Bed Border Material', materials: ['Blocks/Brick', 'Concrete', 'Metal', 'Stone', 'Wood', 'Unknown', 'N/A', 'Other'] },
 ]
 
 const safetyHazardOptions = [
@@ -1367,9 +1371,13 @@ const secondarySportsFixtureTypes = ['Backstop', 'Backstop with Canopy', 'Teachi
 function MapAssetGeometries({
   selectedAsset,
   onSelect,
+  savedIds,
+  assessments,
 }: {
   selectedAsset: Asset
   onSelect: (asset: Asset) => void
+  savedIds: string[]
+  assessments: Record<string, Record<string, string>>
 }) {
   return (
     <svg
@@ -1383,11 +1391,12 @@ function MapAssetGeometries({
         if (!geometry) return null
         const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
         const isSelected = asset.id === selectedAsset.id
+        const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
         return (
           <g
-            className={`map-geometry map-geometry--${geometry.kind} map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}`}
+            className={`map-geometry map-geometry--${geometry.kind} map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}${isCompleted ? ' map-geometry--completed' : ''}`}
             key={asset.id}
-            style={{ '--geometry-color': type.color } as CSSProperties}
+            style={{ '--geometry-color': isCompleted ? '#808a84' : type.color } as CSSProperties}
             role="button"
             tabIndex={0}
             aria-label={`${asset.id}, ${asset.name}`}
@@ -1498,6 +1507,42 @@ function AnyDistressField({
   )
 }
 
+function getAssessmentKey(assetId: string, exampleIndex = 0): string {
+  const asset = demoAssets.find((a) => a.id === assetId)
+  const numExamples = asset?.examples?.length ?? (asset?.examplePhoto ? 1 : 0)
+  if (numExamples > 1) {
+    return `${assetId}__ex${exampleIndex}`
+  }
+  return assetId
+}
+
+function parseAssessmentKey(key: string): { assetId: string; exampleIndex: number } {
+  const match = key.match(/^(.+)__ex(\d+)$/)
+  if (match) {
+    return { assetId: match[1], exampleIndex: parseInt(match[2], 10) }
+  }
+  return { assetId: key, exampleIndex: 0 }
+}
+
+function isAssetFullyAssessed(
+  asset: Asset,
+  savedIds: string[],
+  assessments: Record<string, Record<string, string>>
+): boolean {
+  const examplesCount = asset.examples && asset.examples.length > 0 ? asset.examples.length : 1
+  for (let idx = 0; idx < examplesCount; idx++) {
+    const key = getAssessmentKey(asset.id, idx)
+    const isSaved = savedIds.includes(key) || (idx === 0 && savedIds.includes(asset.id))
+    if (!isSaved) return false
+    const data = assessments[key] ?? (idx === 0 ? assessments[asset.id] ?? {} : {})
+    const hasConditionEntry = Object.values(data).some(
+      (val) => val !== undefined && val !== null && String(val).trim() !== ''
+    )
+    if (!hasConditionEntry) return false
+  }
+  return true
+}
+
 const STORAGE_KEY_ASSESSMENTS = 'osamdle_assessments_v1'
 const STORAGE_KEY_SAVED_IDS = 'osamdle_saved_ids_v1'
 
@@ -1545,7 +1590,6 @@ function App() {
 
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
-  const assetAssessment = assessments[selectedAsset.id] ?? {}
 
   const currentExamples = selectedAsset.examples && selectedAsset.examples.length > 0
     ? selectedAsset.examples
@@ -1553,20 +1597,54 @@ function App() {
       ? [{ photo: selectedAsset.examplePhoto, description: selectedAsset.description, title: 'Example 1' }]
       : []
 
+  const activeKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
+  const assetAssessment = assessments[activeKey] ?? (selectedExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
+  const isCurrentSaved = savedIds.includes(activeKey) || (selectedExampleIndex === 0 && savedIds.includes(selectedAsset.id))
+
   const activeExample = currentExamples[selectedExampleIndex] ?? currentExamples[0]
   const activePhotoUrl = activeExample?.photo || ''
   const activeDescription = activeExample?.description ?? selectedAsset.description ?? ''
   const hasPhoto = Boolean(activePhotoUrl)
   const componentDefinitions = smartFormComponents[selectedAsset.type]
-  const savedAssets = demoAssets.filter((asset) => savedIds.includes(asset.id))
-  const filteredSavedAssets = savedAssets.filter((asset) => {
+
+  const savedEntries = savedIds.map((key) => {
+    const { assetId, exampleIndex } = parseAssessmentKey(key)
+    const asset = demoAssets.find((a) => a.id === assetId)
+    if (!asset) return null
+    const typeInfo = assetTypes.find((t) => t.id === asset.type) ?? assetTypes[0]
+    const examples = asset.examples && asset.examples.length > 0
+      ? asset.examples
+      : asset.examplePhoto
+        ? [{ photo: asset.examplePhoto, description: asset.description, title: 'Example 1' }]
+        : []
+    const example = examples[exampleIndex] ?? examples[0]
+    const photoUrl = example?.photo || asset.examplePhoto || ''
+    const exampleTitle = examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : ''
+    const assessmentData = assessments[key] ?? (exampleIndex === 0 ? (assessments[asset.id] ?? {}) : {})
+    const entries = Object.entries(assessmentData).filter(
+      ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
+    )
+    return {
+      key,
+      asset,
+      typeInfo,
+      exampleIndex,
+      example,
+      photoUrl,
+      exampleTitle,
+      entries,
+    }
+  }).filter((item): item is NonNullable<typeof item> => item !== null)
+
+  const filteredSavedEntries = savedEntries.filter((item) => {
     if (!inventorySearch.trim()) return true
     const q = inventorySearch.toLowerCase().trim()
-    const typeInfo = assetTypes.find((t) => t.id === asset.type)
     return (
-      asset.id.toLowerCase().includes(q) ||
-      asset.name.toLowerCase().includes(q) ||
-      (typeInfo && typeInfo.label.toLowerCase().includes(q))
+      item.asset.id.toLowerCase().includes(q) ||
+      item.asset.name.toLowerCase().includes(q) ||
+      item.exampleTitle.toLowerCase().includes(q) ||
+      item.typeInfo.label.toLowerCase().includes(q) ||
+      item.entries.some(([k, v]) => k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q))
     )
   })
 
@@ -1650,9 +1728,9 @@ function App() {
     setZoomLevel(1)
   }
 
-  function chooseAsset(asset: Asset) {
+  function chooseAsset(asset: Asset, exampleIndex = 0) {
     setSelectedId(asset.id)
-    setSelectedExampleIndex(0)
+    setSelectedExampleIndex(exampleIndex)
     setIsPanelOpen(true)
     closeImageModal()
   }
@@ -1669,16 +1747,18 @@ function App() {
   }, [isImageModalOpen, isInventoryOpen])
 
   function updateDistress(name: string, value: string) {
+    const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
     setAssessments((current) => ({
       ...current,
-      [selectedAsset.id]: { ...current[selectedAsset.id], [name]: value },
+      [currentKey]: { ...(current[currentKey] ?? (selectedExampleIndex === 0 ? current[selectedAsset.id] : {})), [name]: value },
     }))
-    setSavedIds((current) => current.filter((id) => id !== selectedAsset.id))
+    setSavedIds((current) => current.filter((id) => id !== currentKey && (selectedExampleIndex !== 0 || id !== selectedAsset.id)))
   }
 
   function saveAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSavedIds((current) => current.includes(selectedAsset.id) ? current : [...current, selectedAsset.id])
+    const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
+    setSavedIds((current) => [currentKey, ...current.filter((id) => id !== currentKey)])
   }
 
   return (
@@ -1689,26 +1769,29 @@ function App() {
             <MapAssetGeometries
               selectedAsset={selectedAsset}
               onSelect={chooseAsset}
+              savedIds={savedIds}
+              assessments={assessments}
             />
             {pinAssets.map((asset) => {
               const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
               const isSelected = asset.id === selectedAsset.id
-              const isSaved = savedIds.includes(asset.id)
+              const isSaved = savedIds.some((k) => parseAssessmentKey(k).assetId === asset.id)
+              const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
               return (
                 <button
-                  className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}`}
+                  className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}${isCompleted ? ' map-pin--completed' : ''}`}
                   key={asset.id}
                   type="button"
                   style={{
                     left: `${asset.x}%`,
                     top: `${asset.y}%`,
-                    '--pin-color': type.color,
+                    '--pin-color': isCompleted ? '#808a84' : type.color,
                     '--pin-icon-scale': pinIconScales[asset.type] ?? 1.22,
                   } as CSSProperties}
                   onClick={() => chooseAsset(asset)}
-                  aria-label={`${asset.id}, ${asset.name}${isSaved ? ', assessment saved' : ''}`}
+                  aria-label={`${asset.id}, ${asset.name}${isCompleted ? ', assessment completed' : isSaved ? ', assessment saved' : ''}`}
                   aria-pressed={isSelected}
-                  title={`${asset.id} · ${asset.name}`}
+                  title={`${asset.id} · ${asset.name}${isCompleted ? ' (Completed)' : ''}`}
                 >
                   <img className="pin-icon" src={type.icon} alt="" draggable={false} />
                   {isSaved && <span className="pin-check" aria-hidden="true">✓</span>}
@@ -1842,7 +1925,8 @@ function App() {
               </div>
               <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
 
-              <div className="assessment-section">
+              <section className="assessment-section component-section">
+                <h2>Asset Presence</h2>
                 <div className="distress-fields">
                   <label className="distress-field">
                     <span>Asset Present</span>
@@ -1858,7 +1942,7 @@ function App() {
                     </span>
                   </label>
                 </div>
-              </div>
+              </section>
 
               {assetAssessment['Asset Present'] === 'Yes' && (
                 <>
@@ -2166,28 +2250,26 @@ function App() {
                 </div>
               </section>
 
-              {selectedAsset.type !== 'playgroundsPolygon' && (
-                <>
-                  <div className="assessment-section">
-                    <label className="distress-field" htmlFor="field-notes">
-                      <span>Field Notes</span>
-                      <textarea
-                        id="field-notes"
-                        className="assessment-text-input assessment-text-input--textarea"
-                        value={assetAssessment['Field Notes'] ?? ''}
-                        maxLength={100}
-                        onChange={(event) => updateDistress('Field Notes', event.target.value)}
-                      />
-                      <small className="field-helper">{(assetAssessment['Field Notes'] ?? '').length}/100 characters</small>
-                    </label>
-                  </div>
-                </>
-              )}
                 </>
               )}
 
-              <button className={`save-button${savedIds.includes(selectedAsset.id) ? ' save-button--saved' : ''}`} type="submit">
-                {savedIds.includes(selectedAsset.id) ? '✓  Draft saved for this session' : 'Save assessment draft'}
+              <section className="assessment-section component-section">
+                <h2>Field Notes</h2>
+                <label className="distress-field" htmlFor="field-notes">
+                  <textarea
+                    id="field-notes"
+                    className="assessment-text-input assessment-text-input--textarea"
+                    value={assetAssessment['Field Notes'] ?? ''}
+                    maxLength={100}
+                    onChange={(event) => updateDistress('Field Notes', event.target.value)}
+                    placeholder="Record any field notes or observations here..."
+                  />
+                  <small className="field-helper">{(assetAssessment['Field Notes'] ?? '').length}/100 characters</small>
+                </label>
+              </section>
+
+              <button className={`save-button${isCurrentSaved ? ' save-button--saved' : ''}`} type="submit">
+                {isCurrentSaved ? '✓  Draft saved for this session' : 'Save assessment draft'}
               </button>
             </form>
           </div>
@@ -2345,72 +2427,98 @@ function App() {
                     Select any asset on the map, complete its condition assessment smart form, and click <strong>Save assessment draft</strong> to record it here.
                   </p>
                 </div>
-              ) : filteredSavedAssets.length === 0 ? (
+              ) : filteredSavedEntries.length === 0 ? (
                 <div className="inventory-empty-state">
                   <p>No saved assets matched "{inventorySearch}".</p>
                 </div>
               ) : (
                 <div className="inventory-cards-list">
-                  {filteredSavedAssets.map((asset) => {
-                    const typeInfo = assetTypes.find((t) => t.id === asset.type) ?? assetTypes[0]
-                    const assessmentData = assessments[asset.id] ?? {}
-                    const entries = Object.entries(assessmentData).filter(
-                      ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
-                    )
-
-                    return (
-                      <article className="inventory-card" key={asset.id}>
-                        <div className="inventory-card-header">
-                          <div className="inventory-card-identity">
-                            <span
-                              className="inventory-card-type-icon"
-                              style={{ '--pin-color': typeInfo.color } as CSSProperties}
-                            >
-                              {typeInfo.short}
-                            </span>
-                            <div>
-                              <div className="inventory-card-title-row">
-                                <strong>{asset.id}</strong>
-                                <span className="inventory-card-name">· {asset.name}</span>
-                                <span className="inventory-card-type-label">{typeInfo.label}</span>
-                              </div>
-                              <span className="inventory-card-coords">{asset.coordinates}</span>
+                  {filteredSavedEntries.map((item) => (
+                    <article className="inventory-card" key={item.key}>
+                      <div className="inventory-card-header">
+                        <div className="inventory-card-identity">
+                          <span
+                            className="inventory-card-type-icon"
+                            style={{ '--pin-color': item.typeInfo.color } as CSSProperties}
+                          >
+                            {item.typeInfo.short}
+                          </span>
+                          <div>
+                            <div className="inventory-card-title-row">
+                              <strong>{item.asset.id}</strong>
+                              <span className="inventory-card-name">· {item.asset.name}</span>
+                              {item.exampleTitle && (
+                                <span className="inventory-card-example-tag">{item.exampleTitle}</span>
+                              )}
+                              <span className="inventory-card-type-label">{item.typeInfo.label}</span>
                             </div>
-                          </div>
-
-                          <div className="inventory-card-actions">
-                            <button
-                              type="button"
-                              className="inventory-card-btn inventory-card-btn--primary"
-                              onClick={() => {
-                                chooseAsset(asset)
-                                setIsInventoryOpen(false)
-                              }}
-                              title={`Open assessment form for ${asset.id}`}
-                            >
-                              ✎ View &amp; Edit Form
-                            </button>
-                            <button
-                              type="button"
-                              className="inventory-card-btn inventory-card-btn--danger"
-                              onClick={() => {
-                                setSavedIds((current) => current.filter((id) => id !== asset.id)); setAssessments((current) => { const next = { ...current }; delete next[asset.id]; return next; })
-                              }}
-                              title={`Remove ${asset.id} from drafts`}
-                            >
-                              Discard
-                            </button>
+                            <span className="inventory-card-coords">{item.asset.coordinates}</span>
                           </div>
                         </div>
 
+                        <div className="inventory-card-actions">
+                          <button
+                            type="button"
+                            className="inventory-card-btn inventory-card-btn--primary"
+                            onClick={() => {
+                              chooseAsset(item.asset, item.exampleIndex)
+                              setIsInventoryOpen(false)
+                            }}
+                            title={`Open assessment form for ${item.asset.id}${item.exampleTitle ? ` (${item.exampleTitle})` : ''}`}
+                          >
+                            ✎ View &amp; Edit Form
+                          </button>
+                          <button
+                            type="button"
+                            className="inventory-card-btn inventory-card-btn--danger"
+                            onClick={() => {
+                              setSavedIds((current) => current.filter((id) => id !== item.key))
+                              setAssessments((current) => {
+                                const next = { ...current }
+                                delete next[item.key]
+                                if (item.exampleIndex === 0) delete next[item.asset.id]
+                                return next
+                              })
+                            }}
+                            title={`Remove draft for ${item.asset.id}${item.exampleTitle ? ` (${item.exampleTitle})` : ''}`}
+                          >
+                            Discard
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="inventory-card-body">
+                        {item.photoUrl && (
+                          <div
+                            className="inventory-card-photo-box"
+                            onClick={() => {
+                              setSelectedId(item.asset.id)
+                              setSelectedExampleIndex(item.exampleIndex)
+                              setIsImageModalOpen(true)
+                            }}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Inspect photo for ${item.asset.name} ${item.exampleTitle}`}
+                            title="Click to inspect photo in high resolution"
+                          >
+                            <img
+                              src={item.photoUrl}
+                              alt={`${item.asset.name} ${item.exampleTitle}`}
+                              className="inventory-card-thumb"
+                              loading="lazy"
+                            />
+                            <span className="inventory-card-photo-hint">🔍 Enlarge</span>
+                          </div>
+                        )}
+
                         <div className="inventory-card-content">
-                          {entries.length === 0 ? (
+                          {item.entries.length === 0 ? (
                             <p className="inventory-card-empty-note">
                               Draft saved without custom form field values.
                             </p>
                           ) : (
                             <div className="inventory-fields-grid">
-                              {entries.map(([label, val]) => (
+                              {item.entries.map(([label, val]) => (
                                 <div
                                   key={label}
                                   className={`inventory-field-chip${label === 'Field Notes' ? ' inventory-field-chip--full' : ''}`}
@@ -2422,16 +2530,18 @@ function App() {
                             </div>
                           )}
                         </div>
-                      </article>
-                    )
-                  })}
+                      </div>
+                    </article>
+                  ))}
                 </div>
               )}
             </div>
 
             <footer className="inventory-modal-footer">
               <div className="inventory-footer-stats">
-                <span>{savedIds.length} of {demoAssets.length} total map assets assessed</span>
+                <span>
+                  {savedIds.length} {savedIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedIds.map((k) => parseAssessmentKey(k).assetId)).size} of {demoAssets.length} map assets assessed
+                </span>
               </div>
               {savedIds.length > 0 && (
                 <button
