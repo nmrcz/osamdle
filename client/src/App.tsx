@@ -221,7 +221,7 @@ const demoAssets: Asset[] = [
     coordinates: '53.630895°N 113.556171°W',
     examplePhoto: '/assets/examples/flagPole-example-1.jpg',
     description:
-      "Metal pole is straight with some subtle rusting.",
+      "Metal pole is straight and properly upright with some subtle rusting.",
     examples: [
       {
         title: "Example 1",
@@ -397,7 +397,7 @@ const demoAssets: Asset[] = [
         title: "Example 1",
         photo: "/assets/examples/statueArt-example-1.jpg",
         description:
-          "A statue of a bison animal, where a neighbouring sign says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips but only a little.",
+          "A statue of a bison, where a sign beside it says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips on the bison statue but only a little.",
       },
     ],
   },
@@ -1882,7 +1882,6 @@ function App() {
           )}
         </button>
 
-        
         <aside
           className={`assessment-panel${isPanelOpen ? '' : ' assessment-panel--collapsed'}`}
           aria-label={`Assessment for ${selectedAsset.name}`}
@@ -1895,7 +1894,7 @@ function App() {
                 <span className="asset-type-icon" style={{ '--pin-color': selectedType.color } as CSSProperties}>{selectedType.short}</span>
                 <div><p>{selectedType.label.toUpperCase()}</p><strong>{selectedAsset.id}</strong></div>
               </div>
-              
+
               <button
                 type="button"
                 className="close-panel"
@@ -1994,29 +1993,26 @@ function App() {
               </div>
               <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
 
-              <section className="assessment-section component-section">
-                <h2>Asset Presence</h2>
-                <div className="distress-fields">
-                  <label className="distress-field">
-                    <span>Asset Present</span>
-                    <span className="select-wrap">
-                      <select
-                        value={assetAssessment['Asset Present'] ?? ''}
-                        onChange={(event) => updateDistress('Asset Present', event.target.value)}
-                      >
-                        <option value="">Select status</option>
-                        {assetPresenceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </select>
-                      <SelectChevron />
-                    </span>
-                  </label>
-                </div>
-              </section>
+              <div className="distress-fields">
+                <label className="distress-field">
+                  <span>Asset Present</span>
+                  <span className="select-wrap">
+                    <select
+                      value={assetAssessment['Asset Present'] ?? ''}
+                      onChange={(event) => updateDistress('Asset Present', event.target.value)}
+                    >
+                      <option value="">Select status</option>
+                      {assetPresenceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                    </select>
+                    <SelectChevron />
+                  </span>
+                </label>
+              </div>
 
               {assetAssessment['Asset Present'] === 'Yes' && (
                 <>
                   {selectedAsset.type === 'table' && (
-                    <section className="assessment-section">
+                    <section className="assessment-section component-section">
                       <h2>Table Details</h2>
                       <div className="distress-fields">
                         {assetAttributesByType.table
@@ -2132,7 +2128,7 @@ function App() {
                     </>
                   ) : (
                     <>
-                    <section className="assessment-section component-section">
+                      <section className="assessment-section component-section">
                         <h2>{selectedAsset.type === 'fenceLine' ? 'Primary & Secondary Characteristics' : 'Primary Characteristics'}</h2>
                         <div className="distress-fields">
                           {assetAttributesByType[selectedAsset.type]
@@ -2157,8 +2153,7 @@ function App() {
                             />
                           )}
                         </div>
-                    </section>
-                      
+                      </section>
 
                       {/* Beds: Raised Bed Details box (only when Raised Bed = Yes) */}
                       {selectedAsset.type === 'bedsPolygon' && assetAssessment['Raised Bed'] === 'Yes' && (
@@ -2217,7 +2212,7 @@ function App() {
                         && showAnyDistress
                         && selectedAsset.type !== 'bedsPolygon'
                         && assetAssessment['Any Distress?'] === 'Yes' && (
-                        <div className="assessment-section">
+                        <section className="assessment-section component-section">
                           <h2>Primary Distress</h2>
                           {materialBasedDistressTypes.includes(selectedAsset.type) && selectedAsset.type !== 'light' && (
                             <p className="field-helper distress-reminder">
@@ -2229,17 +2224,17 @@ function App() {
                           <div className="distress-fields">
                             {renderDistressFields(primaryDistressFields)}
                           </div>
-                        </div>
+                        </section>
                       )}
                       {selectedAsset.type === 'fenceLine' && assetAssessment['Any Distress?'] === 'Yes' && (
-                        <div className="assessment-section">
+                        <section className="assessment-section component-section">
                           <h2>Secondary Distress</h2>
                           <div className="distress-fields">
                             {renderDistressFields(getApplicableDistressFields(
                               assessmentFieldsByType.fenceLine.filter(({ label }) => label.startsWith('Auxiliary:')),
                             ))}
                           </div>
-                        </div>
+                        </section>
                       )}
                       {selectedAsset.type === 'bedsPolygon'
                         && assetAssessment['Raised Bed'] === 'Yes'
@@ -2279,46 +2274,45 @@ function App() {
                         && selectedAsset.type !== 'bedsPolygon'
                         && assetAssessment['Any Distress?'] === 'Yes'
                         && primaryDistressFields.length === 0 && (
-                          <div className="assessment-section">
+                          <section className="assessment-section component-section">
                             <h2>Primary Distress</h2>
                             <p className="field-helper distress-reminder">Select a material with defined distress types above.</p>
-                          </div>
+                          </section>
                         )}
                     </>
                   )}
 
-              <section className="assessment-section component-section">
-                <h2>Graffiti and Hazards Reporting</h2>
-                <div className="distress-fields">
-                  <label className="distress-field">
-                    <span>Any Safety Hazards</span>
-                    <span className="select-wrap">
-                      <select
-                        value={assetAssessment['Any Safety Hazards'] ?? ''}
-                        onChange={(event) => updateDistress('Any Safety Hazards', event.target.value)}
-                      >
-                        <option value="">Select hazard</option>
-                        {safetyHazardOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </select>
-                      <SelectChevron />
-                    </span>
-                  </label>
-                  <label className="distress-field">
-                    <span>Graffiti Present</span>
-                    <span className="select-wrap">
-                      <select
-                        value={assetAssessment['Graffiti Present'] ?? ''}
-                        onChange={(event) => updateDistress('Graffiti Present', event.target.value)}
-                      >
-                        <option value="">Select status</option>
-                        {graffitiOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </select>
-                      <SelectChevron />
-                    </span>
-                  </label>
-                </div>
-              </section>
-
+                  <section className="assessment-section component-section">
+                    <h2>Graffiti and Hazards Reporting</h2>
+                    <div className="distress-fields">
+                      <label className="distress-field">
+                        <span>Any Safety Hazards</span>
+                        <span className="select-wrap">
+                          <select
+                            value={assetAssessment['Any Safety Hazards'] ?? ''}
+                            onChange={(event) => updateDistress('Any Safety Hazards', event.target.value)}
+                          >
+                            <option value="">Select hazard</option>
+                            {safetyHazardOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                          </select>
+                          <SelectChevron />
+                        </span>
+                      </label>
+                      <label className="distress-field">
+                        <span>Graffiti Present</span>
+                        <span className="select-wrap">
+                          <select
+                            value={assetAssessment['Graffiti Present'] ?? ''}
+                            onChange={(event) => updateDistress('Graffiti Present', event.target.value)}
+                          >
+                            <option value="">Select status</option>
+                            {graffitiOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                          </select>
+                          <SelectChevron />
+                        </span>
+                      </label>
+                    </div>
+                  </section>
                 </>
               )}
 
@@ -2480,7 +2474,7 @@ function App() {
           </div>
         </div>
       )}
-    
+
       {isInventoryOpen && (
         <div
           className="inventory-modal-backdrop"
