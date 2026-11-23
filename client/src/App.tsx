@@ -284,13 +284,13 @@ const demoAssets: Asset[] = [
     coordinates: '53.630962°N 113.556686°W',
     examplePhoto: '/assets/examples/phone-example-1.jpg',
     description:
-      "This is a &ldquo;Code Blue&rdquo; emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
+      "This is a Code Blue emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
     examples: [
       {
         title: "Example 1",
         photo: "/assets/examples/phone-example-1.jpg",
         description:
-          "This is a &ldquo;Code Blue&rdquo; emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
+          "This is a Code Blue emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
       },
     ],
   },
