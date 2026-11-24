@@ -511,7 +511,7 @@ const demoAssets: Asset[] = [
   {
     id: 'BD-001',
     type: 'bedsPolygon',
-    name: 'Flower bed',
+    name: 'Bed',
     x: 57.77,
     y: 63.8,
     coordinates: '53.630858°N 113.555645°W',
@@ -848,7 +848,7 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
   plaque: [
     { label: 'Material Type', options: ['Brass', 'Bronze', 'Copper', 'Plastic', 'Steel', 'Concrete', 'Stone', 'Other', 'Unknown', 'Aluminum'] },
     { label: 'TEXT', kind: 'text', helperText: 'Put N/A if there is no text.' },
-    { label: 'Parent Asset Type', options: ['Bleachers', 'Bollards', 'Curbing', 'Drinking Fountain', 'Decks', 'Fences', 'Fire Fixtures', 'Flag Poles', 'Litter Containers', 'Light Fixture', 'Playgrounds', 'Prefab Curbing', 'Pads', 'Phones', 'Roads', 'Retaining Structures', 'Statue Art', 'Signs', 'Benches', 'Tables', 'Trails', 'Utilities', 'Stairs', 'N/A'] },
+    { label: 'Parent Asset Type', options: ['Bleachers', 'Bollards', 'Curbing', 'Drinking Fountain', 'Decks', 'Fences', 'Fire Fixtures', 'Flag Poles', 'Litter Containers', 'Light Fixture', 'Playgrounds', 'Prefab Curbing', 'Pads', 'Phones', 'Roads', 'Retaining Structures', 'Statue Art', 'Signs', 'Benches', 'Tables', 'Trails', 'Utilities', 'Stairs', 'N/A'], helperText: '"N/A" will trigger collection of Secondary Structure (Base/Pole) information. Plinth are part of "Statue Art".' },
     { label: 'Security Mounting', options: ['Yes', 'No'] },
     { label: 'Base_Structure', options: ['Boulder', 'Building', 'Ground', 'Post', 'Unknown', 'Bench', 'Fence', 'Retaining Structure', 'Statues/Art', 'Table', 'Cairn', 'Bridge'] },
     { label: 'Base Material', options: ['Aggregate Finish', 'Concrete', 'Granite/Marble', 'Metal', 'Other', 'Stone', 'Unknown', 'Wood', 'Composite', 'Plastic', 'Boulder'] },
@@ -886,12 +886,16 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
     { label: 'Type', options: ['Round Picnic Table', 'Square Picnic Table', 'Other Table', 'Unknown'] },
     { label: 'Structure Material', options: ['Metal', 'Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Plastic', 'Stone', 'Other', 'Unknown'] },
     { label: 'Surface Material', options: ['Aggregate Finish', 'Concrete', 'Wood', 'Composite', 'Metal', 'Plastic', 'Stone', 'Other', 'Unknown'] },
-    { label: 'TAG NUMBER', kind: 'text', helperText: "Not all asset types are tagged; movable tables only for now." },
+    { label: 'TAG NUMBER', kind: 'text', helperText: 'Not all asset types are tagged; movable tables only for now. Put "N/A" if not applicable.' },
     { label: 'Portable?', options: ['Yes - chained', 'Yes - unchained', 'Yes - event', 'No', 'Unknown'] },
   ],
   utilityPoint: [
     { label: 'Material', options: ['Concrete', 'Copper', 'Metal', 'Other', 'Plastic', 'PVC', 'Tile', 'Unknown', 'Wood'] },
-    { label: 'Warning Label (FOR REFERENCE ONLY)', displayOnly: true, description: 'Electric Shock Warning = Power · High Voltage Warning = Power · Communications = Communications · Telephone = Communications · Shaw/Telus = Communications' },
+    {
+      label: 'Warning Label (FOR REFERENCE ONLY)',
+      options: ['Electric Shock Warning', 'High Voltage Warning', 'Communications', 'Telephone', 'Shaw/Telus', 'None', 'Other'],
+      helperText: 'Electric Shock Warning = Power · High Voltage Warning = Power · Communications = Communications · Telephone = Communications · Shaw/Telus = Communications',
+    },
     { label: 'Utility Type', options: ['Water', 'Storm', 'Irrigation', 'Power', 'Gas', 'Phone', 'Cable', 'Sanitary', 'Structural Anchor', 'Communications', 'Unknown'] },
     { label: 'Object Type', options: ['Access Hatch', 'Battery Box', 'Catch Basin', 'Culvert', 'Drain', 'Electrical Plug-In', 'Faucet', 'Hydrant', 'Manhole', 'Meter', 'Operating Fixture', 'Other', 'Outfall', 'Panel', 'Pedestal', 'Piling', 'Plugin', 'Pole', 'Solar Panel', 'Sprinkler', 'Switch', 'Switching Cubicle', 'Testing Well', 'Transformer', 'Valve', 'Vent Pipe', 'Wind Turbine', 'Unknown'] },
     { label: 'Is Attached to building?', options: ['Yes', 'No'] },
@@ -1360,6 +1364,7 @@ const raisedBedDistressFields: AssessmentField[] = [
 ]
 
 const safetyHazardOptions = [
+  'No',
   'Trip Hazard (50mm+ Sudden Elev Change)',
   'Protruding Parts',
   'Structure Unstable',
@@ -1450,10 +1455,14 @@ function AssessmentAttribute({
   field,
   value,
   onChange,
+  isRequired,
+  hasError,
 }: {
   field: AssetAttributeField
   value: string
   onChange: (label: string, value: string) => void
+  isRequired?: boolean
+  hasError?: boolean
 }) {
   const { label, options, kind, displayOnly, unit, min, max, step, helperText, description } = field
 
@@ -1468,25 +1477,33 @@ function AssessmentAttribute({
 
   return (
     <label className="distress-field" key={label}>
-      <span>{label}</span>
+      <span>
+        {label}
+        {isRequired && <span className="required-asterisk">*</span>}
+      </span>
       {options ? (
-        <span className="select-wrap">
-          <select value={value} onChange={(event) => onChange(label, event.target.value)}>
-            <option value="">Select value</option>
+        <span className={`select-wrap${hasError ? ' select-wrap--error' : ''}`}>
+          <select
+            value={value}
+            onChange={(event) => onChange(label, event.target.value)}
+            className={!value ? 'select--empty' : ''}
+            style={{ color: value ? '#20342f' : '#9aa79f' }}
+          >
+            <option value="" style={{ color: '#9aa79f' }}>No value</option>
             {options.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
           <SelectChevron />
         </span>
       ) : kind === 'textarea' ? (
         <textarea
-          className="assessment-text-input assessment-text-input--textarea"
+          className={`assessment-text-input assessment-text-input--textarea${hasError ? ' assessment-text-input--error' : ''}`}
           value={value}
           onChange={(event) => onChange(label, event.target.value)}
         />
       ) : (
         <span className={unit ? 'measurement-wrap' : undefined}>
           <input
-            className="assessment-text-input"
+            className={`assessment-text-input${hasError ? ' assessment-text-input--error' : ''}`}
             type={kind ?? 'text'}
             value={value}
             min={min}
@@ -1497,6 +1514,7 @@ function AssessmentAttribute({
           {unit && <span>{unit}</span>}
         </span>
       )}
+      {hasError && <span className="field-error-text">Required</span>}
       {helperText && <small className="field-helper">{helperText}</small>}
     </label>
   )
@@ -1505,20 +1523,33 @@ function AssessmentAttribute({
 function AnyDistressField({
   value,
   onChange,
+  isRequired,
+  hasError,
 }: {
   value: string
   onChange: (value: string) => void
+  isRequired?: boolean
+  hasError?: boolean
 }) {
   return (
     <label className="distress-field">
-      <span>Any Distress?</span>
-      <span className="select-wrap">
-        <select value={value} onChange={(event) => onChange(event.target.value)}>
-          <option value="">Select</option>
+      <span>
+        Any Distress?
+        {isRequired && <span className="required-asterisk">*</span>}
+      </span>
+      <span className={`select-wrap${hasError ? ' select-wrap--error' : ''}`}>
+        <select
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={!value ? 'select--empty' : ''}
+          style={{ color: value ? '#20342f' : '#9aa79f' }}
+        >
+          <option value="" style={{ color: '#9aa79f' }}>No value</option>
           {anyDistressOptions.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
         <SelectChevron />
       </span>
+      {hasError && <span className="field-error-text">Required</span>}
     </label>
   )
 }
@@ -1557,6 +1588,287 @@ function isAssetFullyAssessed(
     if (!hasConditionEntry) return false
   }
   return true
+}
+
+const requiredFieldsByAssetType: Record<AssetType, string[]> = {
+  bedsPolygon: [
+    'Surface Type',
+    'Content',
+    'Raised Bed',
+    'Surface Material Coverage',
+    'Living Plant Percentage',
+  ],
+  bench: [
+    'Type',
+    'Structure_Material',
+    'Surface Material',
+    'Any Distress? (support)',
+    'Any Distress? (auxiliary)',
+  ],
+  bikeRack: [
+    'Type',
+    'Material',
+    'Any Distress?',
+  ],
+  bleachersPolygon: [
+    'Type',
+    'Material',
+    'Number of Rows',
+    'Seat and/or Back Rest Material',
+    'Any Distress? (support)',
+    'Any Distress? (auxiliary)',
+  ],
+  bollard: [
+    'Type',
+    'Material',
+    'SUBSTANDARD_FLAG',
+    'Any Distress?',
+  ],
+  drinkingFountain: [
+    'Material',
+    'Any Distress?',
+  ],
+  fenceLine: [
+    'POST_MATERIAL',
+    'FENCE_MATERIAL',
+    'TYPE',
+    'ADDITION_TYPE',
+    'GATE',
+    'HEIGHT',
+    'COLOUR',
+    'NUMBER_OF_POSTS',
+  ],
+  fireFixture: [
+    'Type',
+    'Fire Fixture Material',
+    'Any Distress? (top)',
+    'Any Distress? (basePole)',
+  ],
+  flagPole: [
+    'Material',
+    'Any Distress?',
+  ],
+  hydroFeaturesPolygon: [
+    'Type',
+  ],
+  light: [
+    'Material',
+    'Type',
+    'LUMINAIRE_TYPE',
+    'Any Distress? (post)',
+    'Any Distress? (luminaire)',
+  ],
+  litterContainer: [
+    'Type',
+    'Material',
+    'Waste Type',
+    'Mobility',
+    'Any Distress?',
+  ],
+  phone: [
+    'Type',
+  ],
+  plaque: [
+    'Material Type',
+    'TEXT',
+    'Parent Asset Type',
+  ],
+  playgroundsPolygon: [
+    'Type',
+    'Surface Type',
+  ],
+  prefabCurbing: [
+    'Type',
+    'Material',
+    'Height',
+    'Any Distress?',
+  ],
+  sign: [
+    'Type',
+    'Material',
+    'Structure',
+    'Text',
+    'Width',
+    'Height',
+    'Orientation',
+    'Foreground Color',
+    'Background Color',
+    'Style',
+    'Any Distress? (auxiliary)',
+    'Any Distress? (support)',
+  ],
+  sportsFixturesPolygon: [
+    'Type',
+    'Material',
+    'Surface Material',
+  ],
+  sportsFixtureLine: [
+    'Type',
+    'Material',
+    'Any Distress? (support)',
+    'Any Distress? (auxiliary)',
+  ],
+  sportsFixture: [
+    'Type',
+    'On a Pole',
+    'Material',
+    'Any Distress? (support)',
+  ],
+  statueArt: [
+    'TYPE',
+    'Material',
+    'Any Distress?',
+  ],
+  table: [
+    'TAG NUMBER',
+    'Portable?',
+    'Type',
+    'Structure Material',
+    'Surface Material',
+    'Any Distress? (support)',
+    'Any Distress? (auxiliary)',
+  ],
+  utilityLine: [
+    'Utility_Type',
+    'Object_Type',
+    'Material',
+    'Position',
+    'Any Distress?',
+  ],
+  utilityPoint: [
+    'Material',
+    'Utility Type',
+    'Object Type',
+    'Any Distress?',
+  ],
+}
+
+function normalizeFieldKey(key: string): string {
+  return key.trim().toLowerCase().replace(/[\s_\-?/]+/g, '')
+}
+
+function isFieldMandatory(assetType: AssetType, fieldLabel: string): boolean {
+  if (fieldLabel === 'Asset Present') return true
+  if (fieldLabel === 'Any Safety Hazards' || fieldLabel === 'Graffiti Present') return true
+
+  const normTarget = normalizeFieldKey(fieldLabel)
+  const list = requiredFieldsByAssetType[assetType] || []
+  return list.some((item) => normalizeFieldKey(item) === normTarget)
+}
+
+function getMissingMandatoryFields(
+  asset: Asset,
+  currentAssessment: Record<string, string>,
+  secondaryAttributeLabels: Set<string> | null
+): { label: string; key: string }[] {
+  const missing: { label: string; key: string }[] = []
+
+  // 1. Asset Present is always mandatory
+  const assetPresent = currentAssessment['Asset Present'] ?? ''
+  if (!assetPresent.trim()) {
+    missing.push({ label: 'Asset Present', key: 'Asset Present' })
+    return missing
+  }
+
+  // If asset is not present / missing, subfields are not applicable
+  if (assetPresent !== 'Yes') {
+    return missing
+  }
+
+  // 2. Safety hazards & Graffiti are mandatory when Asset Present is Yes
+  const safety = currentAssessment['Any Safety Hazards'] ?? ''
+  if (!safety.trim()) {
+    missing.push({ label: 'Any Safety Hazards', key: 'Any Safety Hazards' })
+  }
+  const graffiti = currentAssessment['Graffiti Present'] ?? ''
+  if (!graffiti.trim()) {
+    missing.push({ label: 'Graffiti Present', key: 'Graffiti Present' })
+  }
+
+  // 3. Asset-specific mandatory fields
+  const components = smartFormComponents[asset.type]
+  if (components) {
+    components.forEach((component, index) => {
+      const isHidden = (asset.type === 'plaque' && component.id === 'basePole' && currentAssessment['Parent Asset Type'] !== 'N/A')
+        || (asset.type === 'sportsFixture' && component.id === 'auxiliary' && currentAssessment['On a Pole'] !== 'Yes')
+        || (asset.type === 'sportsFixtureLine' && component.id === 'auxiliary' && !secondarySportsFixtureTypes.includes(currentAssessment.Type ?? ''))
+      if (isHidden) return
+
+      const attrs = assetAttributesByType[asset.type].filter(({ label }) => {
+        if (asset.type === 'table' && ['TAG NUMBER', 'Portable?'].includes(label)) return false
+        if (asset.type === 'sign') {
+          return component.attributeLabels.includes(label) && (label !== 'Structure Material' || signStructureOptions.includes(currentAssessment.Structure ?? ''))
+        }
+        return index === 0 ? !secondaryAttributeLabels?.has(label) : component.attributeLabels.includes(label)
+      })
+
+      attrs.forEach(({ label }) => {
+        if (isFieldMandatory(asset.type, label)) {
+          const val = currentAssessment[label] ?? ''
+          if (!val.trim()) {
+            missing.push({ label, key: label })
+          }
+        }
+      })
+
+      const anyDistressKey = `Any Distress? (${component.id})`
+      if (isFieldMandatory(asset.type, anyDistressKey)) {
+        const val = currentAssessment[anyDistressKey] ?? ''
+        if (!val.trim()) {
+          missing.push({ label: anyDistressKey, key: anyDistressKey })
+        }
+      }
+    })
+
+    if (asset.type === 'table') {
+      ['TAG NUMBER', 'Portable?'].forEach((label) => {
+        if (isFieldMandatory('table', label)) {
+          const val = currentAssessment[label] ?? ''
+          if (!val.trim()) missing.push({ label, key: label })
+        }
+      })
+    }
+
+    if (asset.type === 'sign') {
+      ['Text', 'Width', 'Height', 'Orientation', 'Foreground Color', 'Background Color', 'Style'].forEach((label) => {
+        if (isFieldMandatory('sign', label)) {
+          const val = currentAssessment[label] ?? ''
+          if (!val.trim()) missing.push({ label, key: label })
+        }
+      })
+    }
+  } else {
+    // Non-component assets
+    const attrs = assetAttributesByType[asset.type] || []
+    attrs.forEach(({ label }) => {
+      if (isFieldMandatory(asset.type, label)) {
+        const val = currentAssessment[label] ?? ''
+        if (!val.trim()) {
+          missing.push({ label, key: label })
+        }
+      }
+    })
+
+    if (!assetsWithoutAnyDistress.includes(asset.type) && asset.type !== 'bedsPolygon') {
+      if (isFieldMandatory(asset.type, 'Any Distress?')) {
+        const val = currentAssessment['Any Distress?'] ?? ''
+        if (!val.trim()) {
+          missing.push({ label: 'Any Distress?', key: 'Any Distress?' })
+        }
+      }
+    }
+
+    if (asset.type === 'bedsPolygon') {
+      ['Surface Material Coverage', 'Living Plant Percentage'].forEach((label) => {
+        if (isFieldMandatory('bedsPolygon', label)) {
+          const val = currentAssessment[label] ?? ''
+          if (!val.trim()) missing.push({ label, key: label })
+        }
+      })
+    }
+  }
+
+  return missing
 }
 
 const STORAGE_KEY_ASSESSMENTS = 'osamdle_assessments_v1'
@@ -1604,6 +1916,8 @@ function App() {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isMagnifierActive, setIsMagnifierActive] = useState(false)
+  const [validationErrors, setValidationErrors] = useState<string[]>([])
+  const [showValidationAlert, setShowValidationAlert] = useState(false)
   const [lensState, setLensState] = useState({
     x: 0,
     y: 0,
@@ -1743,6 +2057,8 @@ function App() {
               <span className="select-wrap">
                 <select
                   value={selectedValue}
+                  className={!selectedValue ? 'select--empty' : ''}
+                  style={{ color: selectedValue ? '#20342f' : '#9aa79f' }}
                   onChange={(event) => {
                     const nextVal = event.target.value
                     updateDistress(label, nextVal)
@@ -1751,7 +2067,7 @@ function App() {
                     }
                   }}
                 >
-                  <option value="">Select {options ? 'value' : 'level'}</option>
+                  <option value="" style={{ color: '#9aa79f' }}>No value</option>
                   {(options ?? severityOptions).map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
                 <SelectChevron />
@@ -1825,6 +2141,8 @@ function App() {
   function chooseAsset(asset: Asset, exampleIndex = 0) {
     setSelectedId(asset.id)
     setSelectedExampleIndex(exampleIndex)
+    setValidationErrors([])
+    setShowValidationAlert(false)
     setIsPanelOpen(true)
     closeImageModal()
   }
@@ -1847,11 +2165,25 @@ function App() {
       [currentKey]: { ...(current[currentKey] ?? (selectedExampleIndex === 0 ? current[selectedAsset.id] : {})), [name]: value },
     }))
     setSavedIds((current) => current.filter((id) => id !== currentKey && (selectedExampleIndex !== 0 || id !== selectedAsset.id)))
+    if (validationErrors.includes(name) && value.trim() !== '') {
+      setValidationErrors((prev) => prev.filter((k) => k !== name))
+    }
   }
 
   function saveAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
+    const currentAssessment = assessments[currentKey] ?? (selectedExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
+    const missing = getMissingMandatoryFields(selectedAsset, currentAssessment, secondaryAttributeLabels)
+
+    if (missing.length > 0) {
+      setValidationErrors(missing.map((m) => m.key))
+      setShowValidationAlert(true)
+      return
+    }
+
+    setValidationErrors([])
+    setShowValidationAlert(false)
     setSavedIds((current) => [currentKey, ...current.filter((id) => id !== currentKey)])
   }
 
@@ -1955,6 +2287,8 @@ function App() {
                     className={`example-tab${selectedExampleIndex === idx ? ' example-tab--active' : ''}`}
                     onClick={() => {
                       setSelectedExampleIndex(idx)
+                      setValidationErrors([])
+                      setShowValidationAlert(false)
                     }}
                   >
                     {example.title || `Example ${idx + 1}`}
@@ -2025,17 +2359,23 @@ function App() {
 
               <div className="distress-fields">
                 <label className="distress-field">
-                  <span>Asset Present</span>
-                  <span className="select-wrap">
+                  <span>
+                    Asset Present
+                    <span className="required-asterisk">*</span>
+                  </span>
+                  <span className={`select-wrap${validationErrors.includes('Asset Present') ? ' select-wrap--error' : ''}`}>
                     <select
                       value={assetAssessment['Asset Present'] ?? ''}
                       onChange={(event) => updateDistress('Asset Present', event.target.value)}
+                      className={!assetAssessment['Asset Present'] ? 'select--empty' : ''}
+                      style={{ color: assetAssessment['Asset Present'] ? '#20342f' : '#9aa79f' }}
                     >
-                      <option value="">Select status</option>
+                      <option value="" style={{ color: '#9aa79f' }}>No value</option>
                       {assetPresenceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                     </select>
                     <SelectChevron />
                   </span>
+                  {validationErrors.includes('Asset Present') && <span className="field-error-text">Required</span>}
                 </label>
               </div>
 
@@ -2053,6 +2393,8 @@ function App() {
                               key={field.label}
                               value={assetAssessment[field.label] ?? ''}
                               onChange={updateDistress}
+                              isRequired={isFieldMandatory('table', field.label)}
+                              hasError={validationErrors.includes(field.label)}
                             />
                           ))}
                       </div>
@@ -2104,6 +2446,8 @@ function App() {
                                   key={field.label}
                                   value={assetAssessment[field.label] ?? ''}
                                   onChange={updateDistress}
+                                  isRequired={isFieldMandatory(selectedAsset.type, field.label)}
+                                  hasError={validationErrors.includes(field.label)}
                                 />
                               ))}
                               {!(selectedAsset.type === 'light' && component.id === 'post') && (
@@ -2150,6 +2494,8 @@ function App() {
                                   key={field.label}
                                   value={assetAssessment[field.label] ?? ''}
                                   onChange={updateDistress}
+                                  isRequired={isFieldMandatory('sign', field.label)}
+                                  hasError={validationErrors.includes(field.label)}
                                 />
                               ))}
                           </div>
@@ -2158,32 +2504,84 @@ function App() {
                     </>
                   ) : (
                     <>
-                      <section className="assessment-section component-section">
-                        <h2>{selectedAsset.type === 'fenceLine' ? 'Primary & Secondary Characteristics' : 'Primary Characteristics'}</h2>
-                        <div className="distress-fields">
-                          {assetAttributesByType[selectedAsset.type]
-                            .filter(({ label }) => {
-                              if (selectedAsset.type === 'bedsPolygon') {
-                                return ['Surface Type', 'Content', 'Raised Bed'].includes(label)
-                              }
-                              return true
-                            })
-                            .map((field) => (
-                            <AssessmentAttribute
-                              field={field}
-                              key={field.label}
-                              value={assetAssessment[field.label] ?? ''}
-                              onChange={updateDistress}
-                            />
-                          ))}
-                          {showAnyDistress && selectedAsset.type !== 'bedsPolygon' && (
-                            <AnyDistressField
-                              value={assetAssessment['Any Distress?'] ?? ''}
-                              onChange={(value) => updateDistress('Any Distress?', value)}
-                            />
-                          )}
-                        </div>
-                      </section>
+                      {selectedAsset.type === 'fenceLine' ? (
+                        <>
+                          <section className="assessment-section component-section">
+                            <h2>Primary Characteristics (Post)</h2>
+                            <div className="distress-fields">
+                              {assetAttributesByType.fenceLine
+                                .filter(({ label }) => ['POST_MATERIAL', 'NUMBER_OF_POSTS', 'HEIGHT', 'COLOUR'].includes(label))
+                                .map((field) => (
+                                  <AssessmentAttribute
+                                    field={field}
+                                    key={field.label}
+                                    value={assetAssessment[field.label] ?? ''}
+                                    onChange={updateDistress}
+                                    isRequired={isFieldMandatory('fenceLine', field.label)}
+                                    hasError={validationErrors.includes(field.label)}
+                                  />
+                                ))}
+                            </div>
+                          </section>
+
+                          <section className="assessment-section component-section">
+                            <h2>Secondary Characteristics (Fence)</h2>
+                            <div className="distress-fields">
+                              {assetAttributesByType.fenceLine
+                                .filter(({ label }) => ['FENCE_MATERIAL', 'TYPE', 'ADDITION_TYPE', 'GATE'].includes(label))
+                                .map((field) => (
+                                  <AssessmentAttribute
+                                    field={field}
+                                    key={field.label}
+                                    value={assetAssessment[field.label] ?? ''}
+                                    onChange={updateDistress}
+                                    isRequired={isFieldMandatory('fenceLine', field.label)}
+                                    hasError={validationErrors.includes(field.label)}
+                                  />
+                                ))}
+                              {showAnyDistress && (
+                                <AnyDistressField
+                                  value={assetAssessment['Any Distress?'] ?? ''}
+                                  onChange={(value) => updateDistress('Any Distress?', value)}
+                                  isRequired={isFieldMandatory('fenceLine', 'Any Distress?')}
+                                  hasError={validationErrors.includes('Any Distress?')}
+                                />
+                              )}
+                            </div>
+                          </section>
+                        </>
+                      ) : (
+                        <section className="assessment-section component-section">
+                          <h2>Primary Characteristics</h2>
+                          <div className="distress-fields">
+                            {assetAttributesByType[selectedAsset.type]
+                              .filter(({ label }) => {
+                                if (selectedAsset.type === 'bedsPolygon') {
+                                  return ['Surface Type', 'Content', 'Raised Bed'].includes(label)
+                                }
+                                return true
+                              })
+                              .map((field) => (
+                              <AssessmentAttribute
+                                field={field}
+                                key={field.label}
+                                value={assetAssessment[field.label] ?? ''}
+                                onChange={updateDistress}
+                                isRequired={isFieldMandatory(selectedAsset.type, field.label)}
+                                hasError={validationErrors.includes(field.label)}
+                              />
+                            ))}
+                            {showAnyDistress && selectedAsset.type !== 'bedsPolygon' && (
+                              <AnyDistressField
+                                value={assetAssessment['Any Distress?'] ?? ''}
+                                onChange={(value) => updateDistress('Any Distress?', value)}
+                                isRequired={isFieldMandatory(selectedAsset.type, 'Any Distress?')}
+                                hasError={validationErrors.includes('Any Distress?')}
+                              />
+                            )}
+                          </div>
+                        </section>
+                      )}
 
                       {/* Beds: Raised Bed Details box (only when Raised Bed = Yes) */}
                       {selectedAsset.type === 'bedsPolygon' && assetAssessment['Raised Bed'] === 'Yes' && (
@@ -2198,6 +2596,8 @@ function App() {
                                   key={field.label}
                                   value={assetAssessment[field.label] ?? ''}
                                   onChange={updateDistress}
+                                  isRequired={isFieldMandatory('bedsPolygon', field.label)}
+                                  hasError={validationErrors.includes(field.label)}
                                 />
                               ))}
                           </div>
@@ -2216,11 +2616,16 @@ function App() {
 
                               const primaryField = (
                                 <label className="distress-field" key={label}>
-                                  <span>{label}</span>
+                                  <span>
+                                    {label}
+                                    {isFieldMandatory('bedsPolygon', label) && <span className="required-asterisk">*</span>}
+                                  </span>
                                   {options ? (
-                                    <span className="select-wrap">
+                                    <span className={`select-wrap${validationErrors.includes(label) ? ' select-wrap--error' : ''}`}>
                                       <select
                                         value={selectedValue}
+                                        className={!selectedValue ? 'select--empty' : ''}
+                                        style={{ color: selectedValue ? '#20342f' : '#9aa79f' }}
                                         onChange={(event) => {
                                           const nextVal = event.target.value
                                           updateDistress(label, nextVal)
@@ -2229,7 +2634,7 @@ function App() {
                                           }
                                         }}
                                       >
-                                        <option value="">Select value</option>
+                                        <option value="" style={{ color: '#9aa79f' }}>No value</option>
                                         {options.map((option) => <option key={option} value={option}>{option}</option>)}
                                       </select>
                                       <SelectChevron />
@@ -2313,6 +2718,8 @@ function App() {
                                     <span className="select-wrap">
                                       <select
                                         value={assetAssessment[label] ?? ''}
+                                        className={!assetAssessment[label] ? 'select--empty' : ''}
+                                        style={{ color: assetAssessment[label] ? '#20342f' : '#9aa79f' }}
                                         onChange={(event) => {
                                           const nextVal = event.target.value
                                           updateDistress(label, nextVal)
@@ -2321,7 +2728,7 @@ function App() {
                                           }
                                         }}
                                       >
-                                        <option value="">Select level</option>
+                                        <option value="" style={{ color: '#9aa79f' }}>No value</option>
                                         {options.map((option) => <option key={option} value={option}>{option}</option>)}
                                       </select>
                                       <SelectChevron />
@@ -2357,30 +2764,42 @@ function App() {
                     <h2>Graffiti and Hazards Reporting</h2>
                     <div className="distress-fields">
                       <label className="distress-field">
-                        <span>Any Safety Hazards</span>
-                        <span className="select-wrap">
+                        <span>
+                          Any Safety Hazards
+                          <span className="required-asterisk">*</span>
+                        </span>
+                        <span className={`select-wrap${validationErrors.includes('Any Safety Hazards') ? ' select-wrap--error' : ''}`}>
                           <select
                             value={assetAssessment['Any Safety Hazards'] ?? ''}
                             onChange={(event) => updateDistress('Any Safety Hazards', event.target.value)}
+                            className={!assetAssessment['Any Safety Hazards'] ? 'select--empty' : ''}
+                            style={{ color: assetAssessment['Any Safety Hazards'] ? '#20342f' : '#9aa79f' }}
                           >
-                            <option value="">Select hazard</option>
+                            <option value="" style={{ color: '#9aa79f' }}>No value</option>
                             {safetyHazardOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                           </select>
                           <SelectChevron />
                         </span>
+                        {validationErrors.includes('Any Safety Hazards') && <span className="field-error-text">Required</span>}
                       </label>
                       <label className="distress-field">
-                        <span>Graffiti Present</span>
-                        <span className="select-wrap">
+                        <span>
+                          Graffiti Present
+                          <span className="required-asterisk">*</span>
+                        </span>
+                        <span className={`select-wrap${validationErrors.includes('Graffiti Present') ? ' select-wrap--error' : ''}`}>
                           <select
                             value={assetAssessment['Graffiti Present'] ?? ''}
                             onChange={(event) => updateDistress('Graffiti Present', event.target.value)}
+                            className={!assetAssessment['Graffiti Present'] ? 'select--empty' : ''}
+                            style={{ color: assetAssessment['Graffiti Present'] ? '#20342f' : '#9aa79f' }}
                           >
-                            <option value="">Select status</option>
+                            <option value="" style={{ color: '#9aa79f' }}>No value</option>
                             {graffitiOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                           </select>
                           <SelectChevron />
                         </span>
+                        {validationErrors.includes('Graffiti Present') && <span className="field-error-text">Required</span>}
                       </label>
                     </div>
                   </section>
@@ -2401,6 +2820,21 @@ function App() {
                   <small className="field-helper">{(assetAssessment['Field Notes'] ?? '').length}/100 characters</small>
                 </label>
               </section>
+
+              {showValidationAlert && validationErrors.length > 0 && (
+                <div className="validation-alert" role="alert">
+                  <div className="validation-alert-header">
+                    <span className="validation-alert-icon" aria-hidden="true">⚠️</span>
+                    <strong>Mandatory fields required</strong>
+                  </div>
+                  <p>Please complete all required fields marked with <span className="required-asterisk">*</span> before saving draft:</p>
+                  <ul className="validation-alert-list">
+                    {validationErrors.map((key) => (
+                      <li key={key}>{key.replace(/_/g, ' ')}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <button className={`save-button${isCurrentSaved ? ' save-button--saved' : ''}`} type="submit">
                 {isCurrentSaved ? '✓  Draft saved for this session' : 'Save assessment draft'}
