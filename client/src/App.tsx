@@ -1523,7 +1523,7 @@ function AssessmentAttribute({
 function AnyDistressField({
   value,
   onChange,
-  isRequired,
+  isRequired = true,
   hasError,
 }: {
   value: string
@@ -1595,6 +1595,7 @@ const requiredFieldsByAssetType: Record<AssetType, string[]> = {
     'Surface Type',
     'Content',
     'Raised Bed',
+    'Any Raised Bed Distress',
     'Surface Material Coverage',
     'Living Plant Percentage',
   ],
@@ -1637,6 +1638,7 @@ const requiredFieldsByAssetType: Record<AssetType, string[]> = {
     'HEIGHT',
     'COLOUR',
     'NUMBER_OF_POSTS',
+    'Any Distress?',
   ],
   fireFixture: [
     'Type',
@@ -1667,11 +1669,14 @@ const requiredFieldsByAssetType: Record<AssetType, string[]> = {
   ],
   phone: [
     'Type',
+    'Any Distress?',
   ],
   plaque: [
     'Material Type',
     'TEXT',
     'Parent Asset Type',
+    'Any Distress? (plate)',
+    'Any Distress? (basePole)',
   ],
   playgroundsPolygon: [
     'Type',
@@ -1713,6 +1718,7 @@ const requiredFieldsByAssetType: Record<AssetType, string[]> = {
     'On a Pole',
     'Material',
     'Any Distress? (support)',
+    'Any Distress? (auxiliary)',
   ],
   statueArt: [
     'TYPE',
@@ -1750,6 +1756,13 @@ function normalizeFieldKey(key: string): string {
 function isFieldMandatory(assetType: AssetType, fieldLabel: string): boolean {
   if (fieldLabel === 'Asset Present') return true
   if (fieldLabel === 'Any Safety Hazards' || fieldLabel === 'Graffiti Present') return true
+  if (
+    fieldLabel.startsWith('Any Distress?') ||
+    fieldLabel.startsWith('Any Distress') ||
+    fieldLabel === 'Any Raised Bed Distress'
+  ) {
+    return true
+  }
 
   const normTarget = normalizeFieldKey(fieldLabel)
   const list = requiredFieldsByAssetType[assetType] || []
@@ -1812,10 +1825,12 @@ function getMissingMandatoryFields(
       })
 
       const anyDistressKey = `Any Distress? (${component.id})`
-      if (isFieldMandatory(asset.type, anyDistressKey)) {
-        const val = currentAssessment[anyDistressKey] ?? ''
-        if (!val.trim()) {
-          missing.push({ label: anyDistressKey, key: anyDistressKey })
+      if (!(asset.type === 'light' && component.id === 'post')) {
+        if (isFieldMandatory(asset.type, anyDistressKey)) {
+          const val = currentAssessment[anyDistressKey] ?? ''
+          if (!val.trim()) {
+            missing.push({ label: anyDistressKey, key: anyDistressKey })
+          }
         }
       }
     })
@@ -1850,10 +1865,13 @@ function getMissingMandatoryFields(
     })
 
     if (!assetsWithoutAnyDistress.includes(asset.type) && asset.type !== 'bedsPolygon') {
-      if (isFieldMandatory(asset.type, 'Any Distress?')) {
-        const val = currentAssessment['Any Distress?'] ?? ''
-        if (!val.trim()) {
-          missing.push({ label: 'Any Distress?', key: 'Any Distress?' })
+      const isAttachedUtility = asset.type === 'utilityPoint' && currentAssessment['Is Attached to building?'] === 'Yes'
+      if (!isAttachedUtility) {
+        if (isFieldMandatory(asset.type, 'Any Distress?')) {
+          const val = currentAssessment['Any Distress?'] ?? ''
+          if (!val.trim()) {
+            missing.push({ label: 'Any Distress?', key: 'Any Distress?' })
+          }
         }
       }
     }
@@ -1865,6 +1883,12 @@ function getMissingMandatoryFields(
           if (!val.trim()) missing.push({ label, key: label })
         }
       })
+      if (currentAssessment['Raised Bed'] === 'Yes') {
+        const val = currentAssessment['Any Raised Bed Distress'] ?? ''
+        if (!val.trim()) {
+          missing.push({ label: 'Any Raised Bed Distress', key: 'Any Raised Bed Distress' })
+        }
+      }
     }
   }
 
@@ -2454,6 +2478,8 @@ function App() {
                                 <AnyDistressField
                                   value={assetAssessment[anyDistressKey] ?? ''}
                                   onChange={(value) => updateDistress(anyDistressKey, value)}
+                                  isRequired={isFieldMandatory(selectedAsset.type, anyDistressKey)}
+                                  hasError={validationErrors.includes(anyDistressKey)}
                                 />
                               )}
                             </div>
