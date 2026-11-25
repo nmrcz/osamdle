@@ -25,7 +25,16 @@ type AssetType =
   | 'bleachersPolygon'
   | 'hydroFeaturesPolygon'
   | 'playgroundsPolygon'
+  | 'sportsFieldsPolygon'
   | 'sportsFixturesPolygon'
+
+type EngineeredLineType =
+  | 'bridgesBoardwalks'
+  | 'curbGutter'
+  | 'retainingStructures'
+  | 'roads'
+  | 'stairs'
+  | 'trails'
 
 type AssetExample = {
   photo: string
@@ -69,7 +78,62 @@ const assetTypes: { id: AssetType; label: string; short: string; color: string; 
   { id: 'bleachersPolygon', label: 'Bleachers (Polygon)', short: 'BL', color: '#ffb400', icon: '/assets/bleachers.png' },
   { id: 'hydroFeaturesPolygon', label: 'Hydro Features (Polygon)', short: 'HY', color: '#69c5df', icon: '/assets/hydro-features-polygon.svg' },
   { id: 'playgroundsPolygon', label: 'Playgrounds (Polygon)', short: 'PG', color: '#f05acb', icon: '/assets/playgrounds-polygon.svg' },
+  { id: 'sportsFieldsPolygon', label: 'Sports Fields (Polygon)', short: 'FD', color: '#f472b6', icon: '/assets/sports-fields-polygon.svg' },
   { id: 'sportsFixturesPolygon', label: 'Sports Fixtures (Polygon)', short: 'SP', color: '#0058b8', icon: '/assets/sports-fixtures-polygon.svg' },
+]
+
+const engineeredAssetTypes: {
+  id: EngineeredLineType
+  label: string
+  short: string
+  color: string
+  secondaryColor?: string
+  icon: string
+}[] = [
+  {
+    id: 'bridgesBoardwalks',
+    label: 'Bridges/Boardwalks',
+    short: 'BB',
+    color: '#FF0000',
+    icon: '/assets/bridges-boardwalks-line.svg',
+  },
+  {
+    id: 'curbGutter',
+    label: 'Curb/Curb & Gutter',
+    short: 'CG',
+    color: '#8D00FF',
+    icon: '/assets/curb-gutter-line.svg',
+  },
+  {
+    id: 'retainingStructures',
+    label: 'Retaining Structures',
+    short: 'RS',
+    color: '#F88481',
+    icon: '/assets/retaining-structures-line.svg',
+  },
+  {
+    id: 'roads',
+    label: 'Roads',
+    short: 'RD',
+    color: '#6CA0FC',
+    secondaryColor: '#CE90B5',
+    icon: '/assets/roads-line.svg',
+  },
+  {
+    id: 'stairs',
+    label: 'Stairs',
+    short: 'ST',
+    color: '#FF00FF',
+    icon: '/assets/stairs-line.svg',
+  },
+  {
+    id: 'trails',
+    label: 'Trails',
+    short: 'TR',
+    color: '#EE982B',
+    secondaryColor: '#9DB2CE',
+    icon: '/assets/trails-line.svg',
+  },
 ]
 
 const pinIconScales: Partial<Record<AssetType, number>> = {
@@ -588,6 +652,19 @@ const demoAssets: Asset[] = [
         description:
           "A spray deck with no observed hazards.",
       },
+    ],
+  },
+  {
+    id: 'FD-001',
+    type: 'sportsFieldsPolygon',
+    name: 'Sports field',
+    x: 73.5,
+    y: 16.5,
+    coordinates: '53.630660°N 113.555480°W',
+    examplePhoto: '/assets/examples/playgroundsPolygon-example-2.jpg',
+    description:
+      "A full basketball court that has asphalt as its pavement, no observed hazards.",
+    examples: [
       {
         title: "Basketball Court",
         photo: "/assets/examples/playgroundsPolygon-example-2.jpg",
@@ -624,12 +701,23 @@ const geometryTypes: AssetType[] = [
   'bedsPolygon',
   'hydroFeaturesPolygon',
   'playgroundsPolygon',
+  'sportsFieldsPolygon',
   'sportsFixturesPolygon',
 ]
 
 type GeometryPoint = { x: number; y: number }
 type MapGeometry = { kind: 'line' | 'polygon'; shapes: GeometryPoint[][] }
 type MapGeometries = Partial<Record<AssetType, MapGeometry>>
+
+type EngineeredLineAsset = {
+  id: string
+  type: EngineeredLineType
+  name: string
+  coordinates: string
+  examplePhoto?: string
+  description?: string
+  shapes: GeometryPoint[][]
+}
 
 const defaultGeometries: MapGeometries = {
   fenceLine: { kind: 'line', shapes: [[
@@ -670,6 +758,12 @@ const defaultGeometries: MapGeometries = {
     { x: 925.957175, y: 559.37664 }, { x: 904.729687, y: 564.36364 }, { x: 887.894136, y: 551.064951 },
     { x: 882.770229, y: 543.584419 }, { x: 882.770229, y: 531.116887 }, { x: 883.502255, y: 521.142855 },
   ]] },
+  sportsFieldsPolygon: { kind: 'polygon', shapes: [[
+    { x: 925, y: 105 },
+    { x: 985, y: 105 },
+    { x: 985, y: 150 },
+    { x: 925, y: 150 },
+  ]] },
   sportsFixturesPolygon: { kind: 'polygon', shapes: [[
     { x: 911.317536, y: 401.454532 }, { x: 822.01576, y: 397.298688 }, { x: 812.499972, y: 379.013 },
     { x: 812.499972, y: 349.090903 }, { x: 815.427911, y: 318.337651 }, { x: 824.211672, y: 289.246742 },
@@ -679,6 +773,85 @@ const defaultGeometries: MapGeometries = {
     { x: 925.225205, y: 433.038973 },
   ]] },
 }
+
+const defaultEngineeredAssets: EngineeredLineAsset[] = [
+  {
+    id: 'RD-001',
+    type: 'roads',
+    name: 'North Park Access Road',
+    coordinates: '53.630740°N 113.556210°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [[
+      { x: 585, y: 92 }, { x: 645, y: 82 }, { x: 715, y: 74 },
+      { x: 790, y: 72 }, { x: 865, y: 76 }, { x: 935, y: 84 },
+    ]],
+  },
+  {
+    id: 'CG-001',
+    type: 'curbGutter',
+    name: 'Parking Lot Curb & Gutter',
+    coordinates: '53.630835°N 113.556980°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [[
+      { x: 620, y: 128 }, { x: 695, y: 122 }, { x: 775, y: 122 }, { x: 845, y: 128 },
+    ]],
+  },
+  {
+    id: 'TR-001',
+    type: 'trails',
+    name: 'Perimeter Multi-Use Trail',
+    coordinates: '53.630985°N 113.555890°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [
+      [
+        { x: 265, y: 195 }, { x: 258, y: 295 }, { x: 268, y: 410 },
+        { x: 302, y: 525 }, { x: 372, y: 615 }, { x: 475, y: 658 },
+        { x: 615, y: 668 }, { x: 750, y: 655 },
+      ],
+      [
+        { x: 612, y: 195 }, { x: 622, y: 295 }, { x: 632, y: 395 },
+        { x: 638, y: 495 },
+      ],
+    ],
+  },
+  {
+    id: 'BB-001',
+    type: 'bridgesBoardwalks',
+    name: 'Pond Channel Footbridge',
+    coordinates: '53.630590°N 113.555310°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [[
+      { x: 422, y: 342 }, { x: 472, y: 342 },
+    ]],
+  },
+  {
+    id: 'RS-001',
+    type: 'retainingStructures',
+    name: 'East Berm Retaining Structure',
+    coordinates: '53.630630°N 113.556380°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [[
+      { x: 1058, y: 175 }, { x: 1026, y: 245 }, { x: 1008, y: 320 },
+      { x: 1018, y: 405 }, { x: 1014, y: 475 },
+    ]],
+  },
+  {
+    id: 'ST-001',
+    type: 'stairs',
+    name: 'South Terrace Stairs',
+    coordinates: '53.631140°N 113.556710°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [[
+      { x: 785, y: 608 }, { x: 822, y: 632 },
+    ]],
+  },
+]
 
 type AssessmentField = {
   label: string
@@ -755,7 +928,7 @@ const drinkingFountainSeverityOptions = ['Minor', 'Major - NOT Affecting Stabili
 const phoneSeverityOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
 const assetPresenceOptions = ['Yes', 'No / Missing', 'Removed', 'Abandoned in Place', 'Yes - Not Assessed']
 const anyDistressOptions = ['Yes', 'No']
-const assetsWithoutAnyDistress: AssetType[] = ['hydroFeaturesPolygon', 'playgroundsPolygon', 'sportsFixturesPolygon']
+const assetsWithoutAnyDistress: AssetType[] = ['hydroFeaturesPolygon', 'playgroundsPolygon', 'sportsFieldsPolygon', 'sportsFixturesPolygon']
 const bedCoverageOptions = ['3/4 or more', '3/4 to 2/3', '2/3 to 1/3', '1/3 or less']
 const bedOtherDistressOptions = ['Minor', 'Major - NOT Affecting Stability', 'Major - Affecting Stability']
 const normalizeMaterial = (material: string) => material.trim().toLowerCase().replace(/\s*\/\s*/g, '/')
@@ -941,9 +1114,65 @@ const assetAttributesByType: Record<AssetType, AssetAttributeField[]> = {
     { label: 'Type', options: ['Playground', 'Outdoor Exercise Area', 'Spray Deck', 'Spray Park', 'Wading Pool', 'Skateboard Park', 'Play Sandbox', 'Bike Bumps'] },
     { label: 'Surface Type', options: ['Sand', 'Bike bump', 'Rubber', 'Mulch', 'Sand and Mulch', 'Mulch and Rubber', 'Sand and Rubber', 'Gravel', 'Asphalt', 'Concrete', 'Ground.'] },
   ],
+  sportsFieldsPolygon: [
+    {
+      label: 'Type',
+      options: [
+        'Basketball Court - Full',
+        'Volleyball Court',
+        'Basketball Court - Half',
+        'Batting Cage',
+        'Horseshoe Pit',
+        'Javelin',
+        'Jump Pit',
+        'Runway',
+        'Shot Put',
+        'Tennis Court',
+        'Bike Bumps',
+        'Golf Course - Bunker',
+        'Golf Course - Driving Range',
+        'Golf Course - Fairway',
+        'Golf Course - Green',
+        'Golf Course - Tee Box',
+        'Other',
+        'Track',
+      ],
+    },
+    {
+      label: 'Surface Material',
+      options: [
+        'Turf',
+        'Asphalt',
+        'Artificial Turf',
+        'Clay',
+        'Concrete',
+        'Rubber',
+        'Sand',
+        'Shale',
+        'Aggregate',
+        'Unknown',
+      ],
+    },
+  ],
   sportsFixturesPolygon: [
-    { label: 'Material', options: ['Shale', 'Engineered Fill'] },
     { label: 'Type', options: ['Sports Field Surface Area'] },
+    {
+      label: 'Material',
+      options: [
+        'No Value',
+        'Aggregate Finish',
+        'Artificial Turf',
+        'Asphalt',
+        'Clay',
+        'Concrete',
+        'Rubber',
+        'Sand',
+        'Shale',
+        'Turf',
+        'Unknown',
+        'Manufactured Fill',
+      ],
+    },
   ],
 }
 
@@ -1342,6 +1571,7 @@ const assessmentFieldsByType: Record<AssetType, AssessmentField[]> = {
   ],
   hydroFeaturesPolygon: [],
   playgroundsPolygon: [],
+  sportsFieldsPolygon: [],
   sportsFixturesPolygon: [{ label: 'Sports Fixture Structure' }, { label: 'Sports Fixture Surface' }],
 }
 
@@ -1425,6 +1655,67 @@ function MapAssetGeometries({
               const Shape = geometry.kind === 'polygon' ? 'polygon' : 'polyline'
               return (
                 <Shape className="map-geometry-shape" key={shapeIndex} points={pointString} />
+              )
+            })}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+function EngineeredMapGeometries({
+  selectedId,
+  onSelect,
+  savedIds,
+}: {
+  selectedId: string
+  onSelect: (asset: EngineeredLineAsset) => void
+  savedIds: string[]
+}) {
+  return (
+    <svg
+      className="map-geometries"
+      viewBox="0 0 1300 768"
+      preserveAspectRatio="none"
+      aria-label="Infrastructure asset geometries"
+    >
+      {defaultEngineeredAssets.map((asset) => {
+        const type = engineeredAssetTypes.find((item) => item.id === asset.type) ?? engineeredAssetTypes[0]
+        const isSelected = asset.id === selectedId
+        const isCompleted = savedIds.includes(asset.id)
+        return (
+          <g
+            key={asset.id}
+            className={`map-geometry map-geometry--line map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}${isCompleted ? ' map-geometry--completed' : ''}`}
+            style={{
+              '--geometry-color': isCompleted ? '#808a84' : type.color,
+              '--geometry-secondary-color': isCompleted ? '#808a84' : (type.secondaryColor ?? type.color),
+            } as CSSProperties}
+            role="button"
+            tabIndex={0}
+            aria-label={`${asset.id}, ${asset.name}`}
+            aria-pressed={isSelected}
+            onClick={() => onSelect(asset)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                onSelect(asset)
+              }
+            }}
+          >
+            {asset.shapes.map((points, shapeIndex) => {
+              const pointString = points.map(({ x, y }) => `${x},${y}`).join(' ')
+              return (
+                <g key={shapeIndex}>
+                  <polyline className="map-geometry-shape" points={pointString} />
+                  {type.secondaryColor && (
+                    <polyline
+                      className="map-geometry-shape map-geometry-shape--secondary"
+                      points={pointString}
+                    />
+                  )}
+                </g>
               )
             })}
           </g>
@@ -1702,10 +1993,13 @@ const requiredFieldsByAssetType: Record<AssetType, string[]> = {
     'Any Distress? (auxiliary)',
     'Any Distress? (support)',
   ],
+  sportsFieldsPolygon: [
+    'Type',
+    'Surface Material',
+  ],
   sportsFixturesPolygon: [
     'Type',
     'Material',
-    'Surface Material',
   ],
   sportsFixtureLine: [
     'Type',
@@ -1776,19 +2070,16 @@ function getMissingMandatoryFields(
 ): { label: string; key: string }[] {
   const missing: { label: string; key: string }[] = []
 
-  // 1. Asset Present is always mandatory
   const assetPresent = currentAssessment['Asset Present'] ?? ''
   if (!assetPresent.trim()) {
     missing.push({ label: 'Asset Present', key: 'Asset Present' })
     return missing
   }
 
-  // If asset is not present / missing, subfields are not applicable
   if (assetPresent !== 'Yes') {
     return missing
   }
 
-  // 2. Safety hazards & Graffiti are mandatory when Asset Present is Yes
   const safety = currentAssessment['Any Safety Hazards'] ?? ''
   if (!safety.trim()) {
     missing.push({ label: 'Any Safety Hazards', key: 'Any Safety Hazards' })
@@ -1798,7 +2089,6 @@ function getMissingMandatoryFields(
     missing.push({ label: 'Graffiti Present', key: 'Graffiti Present' })
   }
 
-  // 3. Asset-specific mandatory fields
   const components = smartFormComponents[asset.type]
   if (components) {
     components.forEach((component, index) => {
@@ -1853,7 +2143,6 @@ function getMissingMandatoryFields(
       })
     }
   } else {
-    // Non-component assets
     const attrs = assetAttributesByType[asset.type] || []
     attrs.forEach(({ label }) => {
       if (isFieldMandatory(asset.type, label)) {
@@ -1897,19 +2186,6 @@ function getMissingMandatoryFields(
 
 type LayerType = 'amenity' | 'engineered'
 
-const engineeredLineCategories = [
-  'Bridge / Boardwalks',
-  'Retaining Structure',
-  'Roads',
-  'Trails',
-] as const
-
-const engineeredPolygonCategories = [
-  'Deck / Raised Deck',
-  'Platforms',
-  'Open Space Structures',
-] as const
-
 const STORAGE_KEY_AMENITY_ASSESSMENTS = 'osamdle_amenity_assessments_v1'
 const STORAGE_KEY_AMENITY_SAVED_IDS = 'osamdle_amenity_saved_ids_v1'
 const STORAGE_KEY_ENGINEERED_ASSESSMENTS = 'osamdle_engineered_assessments_v1'
@@ -1919,6 +2195,7 @@ const STORAGE_KEY_LEGACY_SAVED_IDS = 'osamdle_saved_ids_v1'
 
 function App() {
   const [selectedId, setSelectedId] = useState('SI-001')
+  const [selectedEngineeredId, setSelectedEngineeredId] = useState('RD-001')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
   const [activeLayer, setActiveLayer] = useState<LayerType>('amenity')
   const [inventoryModalLayer, setInventoryModalLayer] = useState<LayerType>('amenity')
@@ -2012,6 +2289,11 @@ function App() {
   const selectedAsset = demoAssets.find((asset) => asset.id === selectedId) ?? demoAssets[0]
   const selectedType = assetTypes.find((type) => type.id === selectedAsset.type) ?? assetTypes[0]
 
+  const selectedEngineeredAsset = defaultEngineeredAssets.find((asset) => asset.id === selectedEngineeredId) ?? defaultEngineeredAssets[0]
+  const selectedEngineeredType = engineeredAssetTypes.find((type) => type.id === selectedEngineeredAsset.type) ?? engineeredAssetTypes[0]
+  const currentEngineeredAssessment = engineeredAssessments[selectedEngineeredAsset.id] ?? {}
+  const isCurrentEngineeredSaved = savedEngineeredIds.includes(selectedEngineeredAsset.id)
+
   const currentExamples = selectedAsset.examples && selectedAsset.examples.length > 0
     ? selectedAsset.examples
     : selectedAsset.examplePhoto
@@ -2068,6 +2350,17 @@ function App() {
       item.entries.some(([k, v]) => k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q))
     )
   })
+
+  const savedEngineeredEntries = savedEngineeredIds.map((id) => {
+    const asset = defaultEngineeredAssets.find((a) => a.id === id)
+    if (!asset) return null
+    const typeInfo = engineeredAssetTypes.find((t) => t.id === asset.type) ?? engineeredAssetTypes[0]
+    const assessmentData = engineeredAssessments[id] ?? {}
+    const entries = Object.entries(assessmentData).filter(
+      ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
+    )
+    return { asset, typeInfo, entries }
+  }).filter((item): item is NonNullable<typeof item> => item !== null)
 
   const isAttachedUtility = selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes'
   const showAnyDistress = !assetsWithoutAnyDistress.includes(selectedAsset.type) && !isAttachedUtility
@@ -2228,6 +2521,12 @@ function App() {
     closeImageModal()
   }
 
+  function chooseEngineeredAsset(asset: EngineeredLineAsset) {
+    setActiveLayer('engineered')
+    setSelectedEngineeredId(asset.id)
+    setIsPanelOpen(true)
+  }
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -2251,6 +2550,14 @@ function App() {
     }
   }
 
+  function updateEngineeredField(name: string, value: string) {
+    setEngineeredAssessments((current) => ({
+      ...current,
+      [selectedEngineeredAsset.id]: { ...(current[selectedEngineeredAsset.id] ?? {}), [name]: value },
+    }))
+    setSavedEngineeredIds((current) => current.filter((id) => id !== selectedEngineeredAsset.id))
+  }
+
   function saveAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
@@ -2266,6 +2573,14 @@ function App() {
     setValidationErrors([])
     setShowValidationAlert(false)
     setSavedIds((current) => [currentKey, ...current.filter((id) => id !== currentKey)])
+  }
+
+  function saveEngineeredAssessment(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSavedEngineeredIds((current) => [
+      selectedEngineeredAsset.id,
+      ...current.filter((id) => id !== selectedEngineeredAsset.id),
+    ])
   }
 
   return (
@@ -2309,36 +2624,11 @@ function App() {
                 })}
               </>
             ) : (
-              <div className="engineered-layer-canvas">
-                <div className="engineered-layer-card">
-                  <div className="engineered-card-badge">ENGINEERED ASSETS LAYER</div>
-                  <h2>Lines &amp; Polygons</h2>
-                  <p className="engineered-card-desc">
-                    Linear and polygonal infrastructure assets across the park.
-                  </p>
-                  <div className="engineered-groups">
-                    <div className="engineered-group">
-                      <span className="engineered-group-title">Lines (Linear Infrastructure):</span>
-                      <div className="engineered-chips">
-                        {engineeredLineCategories.map((name) => (
-                          <span key={name} className="engineered-chip">{name}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="engineered-group">
-                      <span className="engineered-group-title">Polygons (Area Structures):</span>
-                      <div className="engineered-chips">
-                        {engineeredPolygonCategories.map((name) => (
-                          <span key={name} className="engineered-chip">{name}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="engineered-card-hint">
-                    Map canvas is currently blank for this layer. Line and polygon geometries will be displayed here once mapped.
-                  </p>
-                </div>
-              </div>
+              <EngineeredMapGeometries
+                selectedId={selectedEngineeredAsset.id}
+                onSelect={chooseEngineeredAsset}
+                savedIds={savedEngineeredIds}
+              />
             )}
           </div>
 
@@ -2356,7 +2646,7 @@ function App() {
             setIsInventoryOpen(true)
           }}
           aria-label="Open Inventory List"
-          title={`Open saved ${activeLayer === 'amenity' ? 'amenity' : 'engineered'} asset inventory list`}
+          title={`Open saved ${activeLayer === 'amenity' ? 'amenity' : 'infrastructure'} asset inventory list`}
         >
           <span className="inventory-toggle-icon" aria-hidden="true">📋</span>
           <span>Inventory List</span>
@@ -2369,17 +2659,16 @@ function App() {
 
         {/* Bottom-Right Layer Switcher */}
         <div className="layer-switcher" role="radiogroup" aria-label="Asset Layers">
-          <span className="layer-switcher-label">Layer:</span>
           <button
             type="button"
             role="radio"
             aria-checked={activeLayer === 'amenity'}
             className={`layer-switch-btn${activeLayer === 'amenity' ? ' layer-switch-btn--active' : ''}`}
             onClick={() => setActiveLayer('amenity')}
-            title="Show Amenity Assets layer (benches, signs, bike racks, bleachers, etc.)"
+            title="Show Amenity layer (benches, signs, bike racks, bleachers, etc.)"
           >
             <span className="layer-switch-icon" aria-hidden="true">🌳</span>
-            <span>Amenity Assets</span>
+            <span>Amenity</span>
             <span className="layer-switch-count">{demoAssets.length}</span>
           </button>
           <button
@@ -2388,17 +2677,17 @@ function App() {
             aria-checked={activeLayer === 'engineered'}
             className={`layer-switch-btn${activeLayer === 'engineered' ? ' layer-switch-btn--active' : ''}`}
             onClick={() => setActiveLayer('engineered')}
-            title="Show Engineered Assets layer: Lines (Bridge/Boardwalks, Retaining Structure, Roads, Trails) & Polygons (Deck/Raised Deck, Platforms, Open Space Structures)"
+            title="Show Infrastructure layer: Bridges/Boardwalks, Curb/Curb & Gutter, Retaining Structures, Roads, Stairs, Trails"
           >
             <span className="layer-switch-icon" aria-hidden="true">🏗️</span>
-            <span>Engineered Assets</span>
-            <span className="layer-switch-tag">Lines &amp; Polygons</span>
+            <span>Infrastructure</span>
+            <span className="layer-switch-count">{defaultEngineeredAssets.length}</span>
           </button>
         </div>
 
         <aside
           className={`assessment-panel${isPanelOpen ? '' : ' assessment-panel--collapsed'}`}
-          aria-label={activeLayer === 'amenity' ? `Assessment for ${selectedAsset.name}` : 'Engineered Assets Layer'}
+          aria-label={activeLayer === 'amenity' ? `Assessment for ${selectedAsset.name}` : `Assessment for ${selectedEngineeredAsset.name}`}
           aria-hidden={!isPanelOpen}
           inert={!isPanelOpen}
         >
@@ -2407,13 +2696,13 @@ function App() {
               <div className="asset-identity">
                 <span
                   className="asset-type-icon"
-                  style={{ '--pin-color': activeLayer === 'amenity' ? selectedType.color : '#2563eb' } as CSSProperties}
+                  style={{ '--pin-color': activeLayer === 'amenity' ? selectedType.color : selectedEngineeredType.color } as CSSProperties}
                 >
-                  {activeLayer === 'amenity' ? selectedType.short : 'ENG'}
+                  {activeLayer === 'amenity' ? selectedType.short : selectedEngineeredType.short}
                 </span>
                 <div>
-                  <p>{activeLayer === 'amenity' ? selectedType.label.toUpperCase() : 'LAYER: ENGINEERED'}</p>
-                  <strong>{activeLayer === 'amenity' ? selectedAsset.id : 'Engineered Assets'}</strong>
+                  <p>{activeLayer === 'amenity' ? selectedType.label.toUpperCase() : selectedEngineeredType.label.toUpperCase()}</p>
+                  <strong>{activeLayer === 'amenity' ? selectedAsset.id : selectedEngineeredAsset.id}</strong>
                 </div>
               </div>
 
@@ -2431,52 +2720,148 @@ function App() {
             </div>
 
             {activeLayer === 'engineered' ? (
-              <div className="engineered-panel-content">
-                <div className="section-heading">
-                  <div>
-                    <p className="section-eyebrow">LINES &amp; POLYGONS</p>
-                    <h1>Engineered Assets</h1>
-                  </div>
-                  <span className="demo-badge">FUTURE LAYER</span>
+              <>
+                <div className="coordinates">
+                  <span aria-hidden="true">⌖</span>
+                  <span>{selectedEngineeredAsset.coordinates}</span>
+                  <span className="location-label">SAMPLE LOCATION</span>
                 </div>
-                <p className="form-helper">
-                  Linear and polygon infrastructure assets are grouped into this layer. Features will be mapped and selectable once implemented.
+
+                <div className="asset-image-wrap">
+                  {selectedEngineeredAsset.examplePhoto ? (
+                    <img
+                      className="uploaded-photo"
+                      src={selectedEngineeredAsset.examplePhoto}
+                      alt={`${selectedEngineeredAsset.name} inspection scenario`}
+                    />
+                  ) : (
+                    <img
+                      className="asset-illustration"
+                      src={selectedEngineeredType.icon}
+                      alt={`${selectedEngineeredType.label} icon`}
+                    />
+                  )}
+                  <span className="image-tag">
+                    {selectedEngineeredAsset.examplePhoto ? 'EXAMPLE PHOTO' : 'SAMPLE IMAGE'}
+                  </span>
+                </div>
+                <p className="image-caption">
+                  {selectedEngineeredAsset.name} · illustrative preview
                 </p>
 
-                <section className="assessment-section component-section">
-                  <h2>Lines (Linear Assets)</h2>
-                  <ul className="engineered-feature-list">
-                    <li><strong>Bridge / Boardwalks:</strong> Footbridges, pedestrian crossings, and structural boardwalks.</li>
-                    <li><strong>Retaining Structure:</strong> Gravity walls, MSE retaining structures, and slope supports.</li>
-                    <li><strong>Roads:</strong> Paved park roads, access routes, and vehicular pathways.</li>
-                    <li><strong>Trails:</strong> Granular paths, multi-use paved trails, and unpaved park routes.</li>
-                  </ul>
-                </section>
-
-                <section className="assessment-section component-section">
-                  <h2>Polygons (Area Structures)</h2>
-                  <ul className="engineered-feature-list">
-                    <li><strong>Deck / Raised Deck:</strong> Viewing decks, elevated platforms, and timber boardwalk decks.</li>
-                    <li><strong>Platforms:</strong> Structural pads, concrete platforms, and scenic lookouts.</li>
-                    <li><strong>Open Space Structures:</strong> Gazebos, picnic shelters, shade structures, and pavilions.</li>
-                  </ul>
-                </section>
-
-                <div className="engineered-status-box">
-                  <span className="engineered-status-icon" aria-hidden="true">ℹ️</span>
-                  <p>
-                    This layer is currently empty while asset geometries and survey attributes are being digitized. Switch back to <strong>Amenity Assets</strong> to review and assess existing map amenities.
+                <div className="asset-inspection-note">
+                  <div className="inspection-note-header">
+                    <span className="inspection-note-icon" aria-hidden="true">📋</span>
+                    <strong>Field Observation / Physical Inspection</strong>
+                  </div>
+                  <p className="inspection-note-body">
+                    {selectedEngineeredAsset.description || 'Field observation and physical inspection description to be filled in.'}
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="engineered-switch-back-btn"
-                  onClick={() => setActiveLayer('amenity')}
-                >
-                  ← Switch to Amenity Assets
-                </button>
-              </div>
+                <form className="assessment-form" onSubmit={saveEngineeredAssessment}>
+                  <div className="section-heading">
+                    <div>
+                      <p className="section-eyebrow">CONDITION REVIEW</p>
+                      <h1>Asset assessment</h1>
+                    </div>
+                    <span className="demo-badge">DEMO</span>
+                  </div>
+                  <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
+
+                  <div className="distress-fields">
+                    <label className="distress-field">
+                      <span>Asset Present</span>
+                      <span className="select-wrap">
+                        <select
+                          value={currentEngineeredAssessment['Asset Present'] ?? ''}
+                          onChange={(e) => updateEngineeredField('Asset Present', e.target.value)}
+                          className={!currentEngineeredAssessment['Asset Present'] ? 'select--empty' : ''}
+                          style={{ color: currentEngineeredAssessment['Asset Present'] ? '#20342f' : '#9aa79f' }}
+                        >
+                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                          {assetPresenceOptions.map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                        <SelectChevron />
+                      </span>
+                    </label>
+
+                    <label className="distress-field">
+                      <span>Surface / Structural Material</span>
+                      <span className="select-wrap">
+                        <select
+                          value={currentEngineeredAssessment['Material'] ?? ''}
+                          onChange={(e) => updateEngineeredField('Material', e.target.value)}
+                          className={!currentEngineeredAssessment['Material'] ? 'select--empty' : ''}
+                          style={{ color: currentEngineeredAssessment['Material'] ? '#20342f' : '#9aa79f' }}
+                        >
+                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                          {['Asphalt', 'Concrete', 'Granular / Gravel', 'Timber / Wood', 'Steel / Metal', 'Stone / Masonry', 'Composite', 'Other'].map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                        <SelectChevron />
+                      </span>
+                    </label>
+
+                    <label className="distress-field">
+                      <span>Overall Condition Rating</span>
+                      <span className="select-wrap">
+                        <select
+                          value={currentEngineeredAssessment['Condition'] ?? ''}
+                          onChange={(e) => updateEngineeredField('Condition', e.target.value)}
+                          className={!currentEngineeredAssessment['Condition'] ? 'select--empty' : ''}
+                          style={{ color: currentEngineeredAssessment['Condition'] ? '#20342f' : '#9aa79f' }}
+                        >
+                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                          {['Good', 'Fair', 'Poor', 'Critical'].map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                        <SelectChevron />
+                      </span>
+                    </label>
+
+                    <label className="distress-field">
+                      <span>Any Safety Hazards</span>
+                      <span className="select-wrap">
+                        <select
+                          value={currentEngineeredAssessment['Any Safety Hazards'] ?? ''}
+                          onChange={(e) => updateEngineeredField('Any Safety Hazards', e.target.value)}
+                          className={!currentEngineeredAssessment['Any Safety Hazards'] ? 'select--empty' : ''}
+                          style={{ color: currentEngineeredAssessment['Any Safety Hazards'] ? '#20342f' : '#9aa79f' }}
+                        >
+                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                          {safetyHazardOptions.map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                        <SelectChevron />
+                      </span>
+                    </label>
+
+                    <label className="distress-field">
+                      <span>Field Notes</span>
+                      <textarea
+                        className="assessment-text-input assessment-text-input--textarea"
+                        value={currentEngineeredAssessment['Field Notes'] ?? ''}
+                        maxLength={100}
+                        onChange={(e) => updateEngineeredField('Field Notes', e.target.value)}
+                        placeholder="Record any field notes or observations here..."
+                      />
+                    </label>
+                  </div>
+
+                  <button
+                    className={`save-button${isCurrentEngineeredSaved ? ' save-button--saved' : ''}`}
+                    type="submit"
+                  >
+                    {isCurrentEngineeredSaved ? '✓  Draft saved for this session' : 'Save assessment draft'}
+                  </button>
+                </form>
+              </>
             ) : (
               <>
 
@@ -2795,7 +3180,6 @@ function App() {
                         </section>
                       )}
 
-                      {/* Beds: Raised Bed Details box (only when Raised Bed = Yes) */}
                       {selectedAsset.type === 'bedsPolygon' && assetAssessment['Raised Bed'] === 'Yes' && (
                         <section className="assessment-section component-section">
                           <h2>Raised Bed Details</h2>
@@ -2816,7 +3200,6 @@ function App() {
                         </section>
                       )}
 
-                      {/* Beds: Primary Distress box (always shown for beds) */}
                       {selectedAsset.type === 'bedsPolygon' && (
                         <section className="assessment-section component-section">
                           <h2>Primary Distress</h2>
@@ -3218,7 +3601,6 @@ function App() {
                   Review all condition assessments, characteristics, and field notes saved in draft for each layer.
                 </p>
 
-                {/* Layer Tabs in Inventory Modal */}
                 <div className="inventory-modal-layer-tabs" role="tablist" aria-label="Inventory layer selection">
                   <button
                     type="button"
@@ -3228,7 +3610,7 @@ function App() {
                     onClick={() => setInventoryModalLayer('amenity')}
                   >
                     <span className="inventory-tab-icon" aria-hidden="true">🌳</span>
-                    <span>Amenity Assets</span>
+                    <span>Amenity</span>
                     <span className="inventory-tab-badge">{savedIds.length}</span>
                   </button>
                   <button
@@ -3239,7 +3621,7 @@ function App() {
                     onClick={() => setInventoryModalLayer('engineered')}
                   >
                     <span className="inventory-tab-icon" aria-hidden="true">🏗️</span>
-                    <span>Engineered Assets</span>
+                    <span>Infrastructure</span>
                     <span className="inventory-tab-badge">{savedEngineeredIds.length}</span>
                   </button>
                 </div>
@@ -3275,17 +3657,82 @@ function App() {
                 savedEngineeredIds.length === 0 ? (
                   <div className="inventory-empty-state">
                     <div className="inventory-empty-icon" aria-hidden="true">🏗️</div>
-                    <h3>No Saved Engineered Assets</h3>
+                    <h3>No Saved Infrastructure Assets</h3>
                     <p>
-                      No draft assessments saved for the <strong>Engineered Assets</strong> layer yet.
-                    </p>
-                    <p className="inventory-empty-subnote">
-                      Lines (Bridge / Boardwalks, Retaining Structure, Roads, Trails) and Polygons (Deck / Raised Deck, Platforms, Open Space Structures) will appear here once assessed.
+                      Select any line feature on the <strong>Infrastructure</strong> layer and save its draft to review it here.
                     </p>
                   </div>
                 ) : (
                   <div className="inventory-cards-list">
-                    {/* Placeholder for future engineered asset cards */}
+                    {savedEngineeredEntries.map((item) => (
+                      <article className="inventory-card" key={item.asset.id}>
+                        <div className="inventory-card-header">
+                          <div className="inventory-card-identity">
+                            <span
+                              className="inventory-card-type-icon"
+                              style={{ '--pin-color': item.typeInfo.color } as CSSProperties}
+                            >
+                              {item.typeInfo.short}
+                            </span>
+                            <div>
+                              <div className="inventory-card-title-row">
+                                <strong>{item.asset.id}</strong>
+                                <span className="inventory-card-name">· {item.asset.name}</span>
+                                <span className="inventory-card-type-label">{item.typeInfo.label}</span>
+                              </div>
+                              <span className="inventory-card-coords">{item.asset.coordinates}</span>
+                            </div>
+                          </div>
+
+                          <div className="inventory-card-actions">
+                            <button
+                              type="button"
+                              className="inventory-card-btn inventory-card-btn--primary"
+                              onClick={() => {
+                                chooseEngineeredAsset(item.asset)
+                                setIsInventoryOpen(false)
+                              }}
+                            >
+                              ✎ View &amp; Edit Form
+                            </button>
+                            <button
+                              type="button"
+                              className="inventory-card-btn inventory-card-btn--danger"
+                              onClick={() => {
+                                setSavedEngineeredIds((current) => current.filter((id) => id !== item.asset.id))
+                                setEngineeredAssessments((current) => {
+                                  const next = { ...current }
+                                  delete next[item.asset.id]
+                                  return next
+                                })
+                              }}
+                            >
+                              Discard
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="inventory-card-content">
+                          {item.entries.length === 0 ? (
+                            <p className="inventory-card-empty-note">
+                              Draft saved without custom form field values.
+                            </p>
+                          ) : (
+                            <div className="inventory-fields-grid">
+                              {item.entries.map(([label, val]) => (
+                                <div
+                                  key={label}
+                                  className={`inventory-field-chip${label === 'Field Notes' ? ' inventory-field-chip--full' : ''}`}
+                                >
+                                  <span className="inventory-field-label">{label}:</span>
+                                  <strong className="inventory-field-value">{val}</strong>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 )
               ) : savedIds.length === 0 ? (
@@ -3414,7 +3861,7 @@ function App() {
                   </span>
                 ) : (
                   <span>
-                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved for Engineered Assets layer
+                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {savedEngineeredIds.length} of {defaultEngineeredAssets.length} infrastructure assets assessed
                   </span>
                 )}
               </div>
@@ -3429,14 +3876,14 @@ function App() {
                         setAssessments({})
                       }
                     } else {
-                      if (window.confirm('Are you sure you want to clear all saved Engineered drafts?')) {
+                      if (window.confirm('Are you sure you want to clear all saved Infrastructure drafts?')) {
                         setSavedEngineeredIds([])
                         setEngineeredAssessments({})
                       }
                     }
                   }}
                 >
-                  Clear All {inventoryModalLayer === 'amenity' ? 'Amenity' : 'Engineered'} Drafts
+                  Clear All {inventoryModalLayer === 'amenity' ? 'Amenity' : 'Infrastructure'} Drafts
                 </button>
               )}
               <button

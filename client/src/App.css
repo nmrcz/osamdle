@@ -79,6 +79,48 @@
   stroke: #ff7800;
 }
 
+.map-geometry--bridgesBoardwalks .map-geometry-shape {
+  stroke: #FF0000;
+  stroke-width: 5px;
+}
+
+.map-geometry--curbGutter .map-geometry-shape {
+  stroke: #8D00FF;
+  stroke-width: 5px;
+}
+
+.map-geometry--retainingStructures .map-geometry-shape {
+  stroke: #F88481;
+  stroke-width: 5px;
+}
+
+.map-geometry--roads .map-geometry-shape {
+  stroke: #6CA0FC;
+  stroke-width: 5px;
+}
+
+.map-geometry--roads .map-geometry-shape--secondary {
+  stroke: #CE90B5;
+  stroke-dasharray: 14 14;
+  stroke-linecap: butt;
+}
+
+.map-geometry--stairs .map-geometry-shape {
+  stroke: #FF00FF;
+  stroke-width: 5px;
+}
+
+.map-geometry--trails .map-geometry-shape {
+  stroke: #EE982B;
+  stroke-width: 5px;
+}
+
+.map-geometry--trails .map-geometry-shape--secondary {
+  stroke: #9DB2CE;
+  stroke-dasharray: 12 12;
+  stroke-linecap: butt;
+}
+
 .map-geometry--polygon .map-geometry-shape {
   fill: var(--geometry-color);
   fill-opacity: .3;
@@ -118,6 +160,27 @@
 .map-geometry--sportsFixtureLine:focus-visible .map-geometry-shape,
 .map-geometry--sportsFixtureLine.map-geometry--selected .map-geometry-shape {
   stroke-width: 5px;
+}
+
+.map-geometry--bridgesBoardwalks:hover .map-geometry-shape,
+.map-geometry--bridgesBoardwalks:focus-visible .map-geometry-shape,
+.map-geometry--bridgesBoardwalks.map-geometry--selected .map-geometry-shape,
+.map-geometry--curbGutter:hover .map-geometry-shape,
+.map-geometry--curbGutter:focus-visible .map-geometry-shape,
+.map-geometry--curbGutter.map-geometry--selected .map-geometry-shape,
+.map-geometry--retainingStructures:hover .map-geometry-shape,
+.map-geometry--retainingStructures:focus-visible .map-geometry-shape,
+.map-geometry--retainingStructures.map-geometry--selected .map-geometry-shape,
+.map-geometry--roads:hover .map-geometry-shape,
+.map-geometry--roads:focus-visible .map-geometry-shape,
+.map-geometry--roads.map-geometry--selected .map-geometry-shape,
+.map-geometry--stairs:hover .map-geometry-shape,
+.map-geometry--stairs:focus-visible .map-geometry-shape,
+.map-geometry--stairs.map-geometry--selected .map-geometry-shape,
+.map-geometry--trails:hover .map-geometry-shape,
+.map-geometry--trails:focus-visible .map-geometry-shape,
+.map-geometry--trails.map-geometry--selected .map-geometry-shape {
+  stroke-width: 6.5px;
 }
 
 .map-geometry--polygon .map-geometry-shape,
@@ -334,7 +397,7 @@
   font-size: 18px;
 }
 
-.coordinates > span:first-child {
+.coordinates>span:first-child {
   color: #498069;
   font-size: 24px;
 }
@@ -649,7 +712,7 @@
   min-width: 0;
 }
 
-.measurement-wrap > span {
+.measurement-wrap>span {
   color: #7d8983;
   font-size: 16.5px;
   font-weight: 500;
@@ -667,7 +730,7 @@
   font-size: 16.5px;
 }
 
-.select-wrap > span,
+.select-wrap>span,
 .select-chevron {
   position: absolute;
   top: 50%;
@@ -689,68 +752,6 @@
   height: 7px;
 }
 
-.photo-upload {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 17px;
-  padding: 12px;
-  border: 1px dashed #cbd9ce;
-  border-radius: 9px;
-  background: #fbfcfa;
-  cursor: pointer;
-}
-
-.photo-upload:hover { background: #f5f8f4; }
-
-.photo-upload input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-.photo-upload:focus-within {
-  outline: 2px solid #70a489;
-  outline-offset: 2px;
-}
-
-.upload-icon {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 8px;
-  background: #eaf2eb;
-  color: #4e8068;
-  font-size: 33px;
-}
-
-.photo-upload > span:nth-of-type(2) {
-  display: grid;
-  gap: 3px;
-}
-
-.photo-upload strong {
-  color: #4a5e53;
-  font-size: 18px;
-}
-
-.photo-upload small {
-  color: #929d96;
-  font-size: 15px;
-}
-
-.upload-arrow {
-  margin-left: auto;
-  color: #829187;
-  font-size: 27px;
-}
-
 .save-button {
   width: 100%;
   min-height: 46px;
@@ -766,23 +767,32 @@
   transition: background .15s ease;
 }
 
-.save-button:hover { background: #28684f; }
-.save-button--saved { background: #edf5ef; color: #347d61; }
+.save-button:hover {
+  background: #28684f;
+}
 
-.local-note {
-  margin: 11px 0 0;
-  color: #9aa39d;
-  font-size: 15px;
-  text-align: center;
+.save-button--saved {
+  background: #edf5ef;
+  color: #347d61;
 }
 
 @media (min-width: 1200px) {
-  .assessment-panel { width: 540px; }
+  .assessment-panel {
+    width: 540px;
+  }
 }
 
 @media (max-width: 760px) {
-  .show-panel { top: 12px; left: 12px; min-height: 36px; }
-  .map-attribution { display: none; }
+  .show-panel {
+    top: 12px;
+    left: 12px;
+    min-height: 36px;
+  }
+
+  .map-attribution {
+    display: none;
+  }
+
   .assessment-panel {
     top: auto;
     bottom: 58px;
@@ -791,19 +801,63 @@
     max-height: min(70vh, 640px);
     border-radius: 13px;
   }
-  .panel-header { padding: 15px 17px 12px; }
-  .asset-type-icon { width: 38px; height: 38px; }
-  .coordinates { min-height: 42px; margin: 0 15px 12px; padding: 0 10px; }
-  .asset-image-wrap { margin: 0 15px; }
-  .asset-illustration, .uploaded-photo { height: 136px; }
-  .image-caption { margin: 7px 17px 13px; }
-  .assessment-form { padding: 15px 17px 17px; }
-  .distress-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .select-wrap { height: 42px; }
-  .select-wrap select { padding-left: 11px; font-size: 18px; }
-  .select-wrap > span, .select-chevron { top: 50%; right: 12px; transform: translateY(-50%); }
-  .assessment-text-input { height: 42px; }
-  .photo-upload { margin-top: 13px; }
+
+  .panel-header {
+    padding: 15px 17px 12px;
+  }
+
+  .asset-type-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .coordinates {
+    min-height: 42px;
+    margin: 0 15px 12px;
+    padding: 0 10px;
+  }
+
+  .asset-image-wrap {
+    margin: 0 15px;
+  }
+
+  .asset-illustration,
+  .uploaded-photo {
+    height: 136px;
+  }
+
+  .image-caption {
+    margin: 7px 17px 13px;
+  }
+
+  .assessment-form {
+    padding: 15px 17px 17px;
+  }
+
+  .distress-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .select-wrap {
+    height: 42px;
+  }
+
+  .select-wrap select {
+    padding-left: 11px;
+    font-size: 18px;
+  }
+
+  .select-wrap>span,
+  .select-chevron {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+  }
+
+  .assessment-text-input {
+    height: 42px;
+  }
 }
 
 /* Image Inspection Modal / Lightbox */
@@ -819,8 +873,13 @@
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .image-modal-dialog {
@@ -988,38 +1047,7 @@
   color: #d1ded6;
 }
 
-@media (max-width: 760px) {
-  .image-modal-header {
-    flex-wrap: wrap;
-    padding: 10px 14px;
-    gap: 10px;
-  }
-  .image-modal-title {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .image-modal-controls {
-    width: 100%;
-    justify-content: flex-end;
-  }
-  .image-modal-viewport {
-    padding: 12px;
-  }
-  .image-modal-img {
-    max-width: 94vw;
-    max-height: 60vh;
-  }
-  .image-modal-footer {
-    margin: 0 12px 12px;
-    padding: 10px 12px;
-    font-size: 16.5px;
-  }
-}
-
-
-/* ==========================================================================
-   Top-Right Inventory Toggle Button
-   ========================================================================== */
+/* Top-Right Inventory Toggle Button */
 .inventory-toggle-btn {
   position: absolute;
   top: 18px;
@@ -1066,9 +1094,7 @@
   box-shadow: 0 2px 6px rgba(0, 168, 132, 0.35);
 }
 
-/* ==========================================================================
-   Inventory List Modal & Cards
-   ========================================================================== */
+/* Inventory List Modal & Cards */
 .inventory-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1093,7 +1119,6 @@
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   overflow: hidden;
-  animation: modalScaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .inventory-modal-header {
@@ -1446,55 +1471,6 @@
   background: #2e664e;
 }
 
-@media (max-width: 760px) {
-  .inventory-toggle-btn {
-    top: 12px;
-    right: 12px;
-    padding: 8px 12px;
-    font-size: 16.5px;
-  }
-  .inventory-modal-dialog {
-    max-height: 94vh;
-  }
-  .inventory-modal-header {
-    flex-direction: column;
-    padding: 16px 18px;
-  }
-  .inventory-modal-header-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .inventory-search-input {
-    width: 100%;
-  }
-  .inventory-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .inventory-card-actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
-}
-
-
-/* Saved indicator in example tab */
-.example-tab-saved-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 6px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #2e7d32;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  vertical-align: middle;
-}
-
-/* Example tag in inventory card header */
 .inventory-card-example-tag {
   display: inline-block;
   padding: 2px 9px;
@@ -1506,7 +1482,6 @@
   font-weight: 700;
 }
 
-/* Inventory card body with photo thumbnail */
 .inventory-card-body {
   display: flex;
   gap: 16px;
@@ -1566,17 +1541,6 @@
   padding: 0;
 }
 
-@media (max-width: 640px) {
-  .inventory-card-body {
-    flex-direction: column;
-  }
-  .inventory-card-photo-box {
-    width: 100%;
-    height: 150px;
-  }
-}
-
-
 /* Completed / Assessed assets turned grey */
 .map-pin--completed .pin-icon {
   filter: grayscale(100%) opacity(0.82) drop-shadow(0 1px 2px #1d302d80) !important;
@@ -1589,7 +1553,13 @@
 .map-geometry--completed.map-geometry--line .map-geometry-shape,
 .map-geometry--completed.map-geometry--fenceLine .map-geometry-shape,
 .map-geometry--completed.map-geometry--utilityLine .map-geometry-shape,
-.map-geometry--completed.map-geometry--sportsFixtureLine .map-geometry-shape {
+.map-geometry--completed.map-geometry--sportsFixtureLine .map-geometry-shape,
+.map-geometry--completed.map-geometry--bridgesBoardwalks .map-geometry-shape,
+.map-geometry--completed.map-geometry--curbGutter .map-geometry-shape,
+.map-geometry--completed.map-geometry--retainingStructures .map-geometry-shape,
+.map-geometry--completed.map-geometry--roads .map-geometry-shape,
+.map-geometry--completed.map-geometry--stairs .map-geometry-shape,
+.map-geometry--completed.map-geometry--trails .map-geometry-shape {
   stroke: #808a84 !important;
 }
 
@@ -1603,7 +1573,6 @@
   fill: #808a84 !important;
   fill-opacity: 0.35 !important;
 }
-
 
 /* Hover Magnifier Loupe */
 .image-modal-stage-wrapper {
@@ -1659,7 +1628,6 @@
   box-shadow: 0 0 10px rgba(59, 126, 97, 0.55);
 }
 
-
 /* Form typography consistency */
 input,
 select,
@@ -1670,14 +1638,12 @@ option {
   font-family: inherit;
 }
 
-/* Mandatory asterisk */
 .required-asterisk {
   color: #dc2626;
   font-weight: 800;
   margin-left: 4px;
 }
 
-/* Required field error styling */
 .select-wrap--error,
 .assessment-text-input--error {
   border-color: #dc2626 !important;
@@ -1693,13 +1659,11 @@ option {
   font-weight: 700;
 }
 
-/* Default / No value styling */
 .select-wrap select.select--empty,
 .select-wrap select option[value=""] {
   color: #9aa79f !important;
 }
 
-/* Validation Alert Banner */
 .validation-alert {
   background: #fef2f2;
   border: 1.5px solid #ef4444;
@@ -1737,10 +1701,7 @@ option {
   font-weight: 600;
 }
 
-
-/* ==========================================================================
-   Bottom-Right Layer Switcher
-   ========================================================================== */
+/* Bottom-Right Layer Switcher */
 .layer-switcher {
   position: absolute;
   bottom: 18px;
@@ -1754,15 +1715,6 @@ option {
   border: 1px solid #d5ded7;
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(35, 57, 45, 0.14);
-}
-
-.layer-switcher-label {
-  font-size: 14px;
-  font-weight: 750;
-  color: #52625a;
-  padding: 0 4px 0 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .layer-switch-btn {
@@ -1815,199 +1767,7 @@ option {
   color: #ffffff;
 }
 
-.layer-switch-tag {
-  background: #eef3f0;
-  color: #436152;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.layer-switch-btn--active .layer-switch-tag {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-@media (max-width: 760px) {
-  .layer-switcher {
-    bottom: 12px;
-    right: 12px;
-    padding: 4px;
-    gap: 4px;
-  }
-  .layer-switch-btn {
-    padding: 6px 10px;
-    font-size: 14px;
-  }
-  .layer-switcher-label {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   Engineered Assets Layer Canvas Placeholder
-   ========================================================================== */
-.engineered-layer-canvas {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  background: radial-gradient(circle at center, rgba(238, 244, 250, 0.6) 0%, rgba(224, 234, 244, 0.75) 100%);
-  pointer-events: none;
-}
-
-.engineered-layer-card {
-  max-width: 580px;
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 16px;
-  padding: 26px 30px;
-  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.14);
-  text-align: center;
-  pointer-events: auto;
-}
-
-.engineered-card-badge {
-  display: inline-block;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1d4ed8;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-}
-
-.engineered-layer-card h2 {
-  margin: 0 0 8px;
-  color: #1e293b;
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.engineered-card-desc {
-  margin: 0 0 20px;
-  color: #475569;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.engineered-groups {
-  display: grid;
-  gap: 14px;
-  text-align: left;
-  background: #f8fafc;
-  padding: 16px 18px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  margin-bottom: 18px;
-}
-
-.engineered-group-title {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 750;
-  color: #334155;
-  margin-bottom: 7px;
-}
-
-.engineered-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.engineered-chip {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #1e3a5f;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 13.5px;
-  font-weight: 650;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.engineered-card-hint {
-  margin: 0;
-  color: #64748b;
-  font-size: 14px;
-  font-style: italic;
-}
-
-/* ==========================================================================
-   Engineered Assets Panel Content
-   ========================================================================== */
-.engineered-panel-content {
-  padding-top: 4px;
-}
-
-.engineered-feature-list {
-  margin: 0;
-  padding-left: 20px;
-  display: grid;
-  gap: 8px;
-}
-
-.engineered-feature-list li {
-  color: #334155;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.engineered-feature-list strong {
-  color: #0f172a;
-}
-
-.engineered-status-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin: 18px 0;
-}
-
-.engineered-status-icon {
-  font-size: 20px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.engineered-status-box p {
-  margin: 0;
-  color: #1e40af;
-  font-size: 14.5px;
-  line-height: 1.5;
-}
-
-.engineered-switch-back-btn {
-  width: 100%;
-  padding: 12px;
-  background: #23392d;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: background 0.16s ease;
-}
-
-.engineered-switch-back-btn:hover {
-  background: #182a20;
-}
-
-/* ==========================================================================
-   Inventory Modal Layer Tabs
-   ========================================================================== */
+/* Inventory Modal Layer Tabs */
 .inventory-modal-layer-tabs {
   display: flex;
   align-items: center;
@@ -2064,10 +1824,4 @@ option {
 .inventory-layer-tab--active .inventory-tab-badge {
   background: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-}
-
-.inventory-empty-subnote {
-  margin-top: 8px !important;
-  color: #64748b !important;
-  font-size: 14px !important;
 }
