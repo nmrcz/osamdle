@@ -1895,15 +1895,37 @@ function getMissingMandatoryFields(
   return missing
 }
 
-const STORAGE_KEY_ASSESSMENTS = 'osamdle_assessments_v1'
-const STORAGE_KEY_SAVED_IDS = 'osamdle_saved_ids_v1'
+type LayerType = 'amenity' | 'engineered'
+
+const engineeredLineCategories = [
+  'Bridge / Boardwalks',
+  'Retaining Structure',
+  'Roads',
+  'Trails',
+] as const
+
+const engineeredPolygonCategories = [
+  'Deck / Raised Deck',
+  'Platforms',
+  'Open Space Structures',
+] as const
+
+const STORAGE_KEY_AMENITY_ASSESSMENTS = 'osamdle_amenity_assessments_v1'
+const STORAGE_KEY_AMENITY_SAVED_IDS = 'osamdle_amenity_saved_ids_v1'
+const STORAGE_KEY_ENGINEERED_ASSESSMENTS = 'osamdle_engineered_assessments_v1'
+const STORAGE_KEY_ENGINEERED_SAVED_IDS = 'osamdle_engineered_saved_ids_v1'
+const STORAGE_KEY_LEGACY_ASSESSMENTS = 'osamdle_assessments_v1'
+const STORAGE_KEY_LEGACY_SAVED_IDS = 'osamdle_saved_ids_v1'
 
 function App() {
   const [selectedId, setSelectedId] = useState('SI-001')
   const [isPanelOpen, setIsPanelOpen] = useState(true)
+  const [activeLayer, setActiveLayer] = useState<LayerType>('amenity')
+  const [inventoryModalLayer, setInventoryModalLayer] = useState<LayerType>('amenity')
+
   const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_ASSESSMENTS)
+      const saved = localStorage.getItem(STORAGE_KEY_AMENITY_ASSESSMENTS) || localStorage.getItem(STORAGE_KEY_LEGACY_ASSESSMENTS)
       return saved ? JSON.parse(saved) : {}
     } catch {
       return {}
@@ -1911,30 +1933,64 @@ function App() {
   })
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_SAVED_IDS)
+      const saved = localStorage.getItem(STORAGE_KEY_AMENITY_SAVED_IDS) || localStorage.getItem(STORAGE_KEY_LEGACY_SAVED_IDS)
       return saved ? JSON.parse(saved) : []
     } catch {
       return []
     }
   })
+
+  const [engineeredAssessments, setEngineeredAssessments] = useState<Record<string, Record<string, string>>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_ENGINEERED_ASSESSMENTS)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+  const [savedEngineeredIds, setSavedEngineeredIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_ENGINEERED_SAVED_IDS)
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      return []
+    }
+  })
+
   const [isInventoryOpen, setIsInventoryOpen] = useState(false)
   const [inventorySearch, setInventorySearch] = useState('')
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY_ASSESSMENTS, JSON.stringify(assessments))
+      localStorage.setItem(STORAGE_KEY_AMENITY_ASSESSMENTS, JSON.stringify(assessments))
     } catch (err) {
-      console.error('Failed to save assessments to localStorage', err)
+      console.error('Failed to save amenity assessments to localStorage', err)
     }
   }, [assessments])
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY_SAVED_IDS, JSON.stringify(savedIds))
+      localStorage.setItem(STORAGE_KEY_AMENITY_SAVED_IDS, JSON.stringify(savedIds))
     } catch (err) {
-      console.error('Failed to save savedIds to localStorage', err)
+      console.error('Failed to save amenity savedIds to localStorage', err)
     }
   }, [savedIds])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_ENGINEERED_ASSESSMENTS, JSON.stringify(engineeredAssessments))
+    } catch (err) {
+      console.error('Failed to save engineered assessments to localStorage', err)
+    }
+  }, [engineeredAssessments])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_ENGINEERED_SAVED_IDS, JSON.stringify(savedEngineeredIds))
+    } catch (err) {
+      console.error('Failed to save engineered savedIds to localStorage', err)
+    }
+  }, [savedEngineeredIds])
 
   const [selectedExampleIndex, setSelectedExampleIndex] = useState(0)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
@@ -2163,6 +2219,7 @@ function App() {
   }
 
   function chooseAsset(asset: Asset, exampleIndex = 0) {
+    setActiveLayer('amenity')
     setSelectedId(asset.id)
     setSelectedExampleIndex(exampleIndex)
     setValidationErrors([])
@@ -2216,69 +2273,148 @@ function App() {
       <section className="map-workspace" aria-label="Asset assessment map">
         <div className="map-stage">
           <div className="map-zoom">
-            <MapAssetGeometries
-              selectedAsset={selectedAsset}
-              onSelect={chooseAsset}
-              savedIds={savedIds}
-              assessments={assessments}
-            />
-            {pinAssets.map((asset) => {
-              const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
-              const isSelected = asset.id === selectedAsset.id
-              const isSaved = savedIds.some((k) => parseAssessmentKey(k).assetId === asset.id)
-              const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
-              return (
-                <button
-                  className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}${isCompleted ? ' map-pin--completed' : ''}`}
-                  key={asset.id}
-                  type="button"
-                  style={{
-                    left: `${asset.x}%`,
-                    top: `${asset.y}%`,
-                    '--pin-color': isCompleted ? '#808a84' : type.color,
-                    '--pin-icon-scale': pinIconScales[asset.type] ?? 1.22,
-                  } as CSSProperties}
-                  onClick={() => chooseAsset(asset)}
-                  aria-label={`${asset.id}, ${asset.name}${isCompleted ? ', assessment completed' : isSaved ? ', assessment saved' : ''}`}
-                  aria-pressed={isSelected}
-                  title={`${asset.id} · ${asset.name}${isCompleted ? ' (Completed)' : ''}`}
-                >
-                  <img className="pin-icon" src={type.icon} alt="" draggable={false} />
-                  {isSaved && <span className="pin-check" aria-hidden="true">✓</span>}
-                </button>
-              )
-            })}
+            {activeLayer === 'amenity' ? (
+              <>
+                <MapAssetGeometries
+                  selectedAsset={selectedAsset}
+                  onSelect={chooseAsset}
+                  savedIds={savedIds}
+                  assessments={assessments}
+                />
+                {pinAssets.map((asset) => {
+                  const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
+                  const isSelected = asset.id === selectedAsset.id
+                  const isSaved = savedIds.some((k) => parseAssessmentKey(k).assetId === asset.id)
+                  const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
+                  return (
+                    <button
+                      className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}${isCompleted ? ' map-pin--completed' : ''}`}
+                      key={asset.id}
+                      type="button"
+                      style={{
+                        left: `${asset.x}%`,
+                        top: `${asset.y}%`,
+                        '--pin-color': isCompleted ? '#808a84' : type.color,
+                        '--pin-icon-scale': pinIconScales[asset.type] ?? 1.22,
+                      } as CSSProperties}
+                      onClick={() => chooseAsset(asset)}
+                      aria-label={`${asset.id}, ${asset.name}${isCompleted ? ', assessment completed' : isSaved ? ', assessment saved' : ''}`}
+                      aria-pressed={isSelected}
+                      title={`${asset.id} · ${asset.name}${isCompleted ? ' (Completed)' : ''}`}
+                    >
+                      <img className="pin-icon" src={type.icon} alt="" draggable={false} />
+                      {isSaved && <span className="pin-check" aria-hidden="true">✓</span>}
+                    </button>
+                  )
+                })}
+              </>
+            ) : (
+              <div className="engineered-layer-canvas">
+                <div className="engineered-layer-card">
+                  <div className="engineered-card-badge">ENGINEERED ASSETS LAYER</div>
+                  <h2>Lines &amp; Polygons</h2>
+                  <p className="engineered-card-desc">
+                    Linear and polygonal infrastructure assets across the park.
+                  </p>
+                  <div className="engineered-groups">
+                    <div className="engineered-group">
+                      <span className="engineered-group-title">Lines (Linear Infrastructure):</span>
+                      <div className="engineered-chips">
+                        {engineeredLineCategories.map((name) => (
+                          <span key={name} className="engineered-chip">{name}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="engineered-group">
+                      <span className="engineered-group-title">Polygons (Area Structures):</span>
+                      <div className="engineered-chips">
+                        {engineeredPolygonCategories.map((name) => (
+                          <span key={name} className="engineered-chip">{name}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="engineered-card-hint">
+                    Map canvas is currently blank for this layer. Line and polygon geometries will be displayed here once mapped.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
-          <div className="map-attribution">OSAMdle 2027</div>
+          <div className={`map-attribution${isPanelOpen ? ' map-attribution--panel-open' : ''}`}>
+            OSAMdle 2027
+          </div>
         </div>
 
-        {/* Top-Right Inventory List Button */}
+        {/* Top-Right Inventory Button */}
         <button
           className="inventory-toggle-btn"
           type="button"
-          onClick={() => setIsInventoryOpen(true)}
+          onClick={() => {
+            setInventoryModalLayer(activeLayer)
+            setIsInventoryOpen(true)
+          }}
           aria-label="Open Inventory List"
-          title="Open saved asset inventory list"
+          title={`Open saved ${activeLayer === 'amenity' ? 'amenity' : 'engineered'} asset inventory list`}
         >
           <span className="inventory-toggle-icon" aria-hidden="true">📋</span>
           <span>Inventory List</span>
-          {savedIds.length > 0 && (
-            <span className="inventory-toggle-badge">{savedIds.length}</span>
+          {(activeLayer === 'amenity' ? savedIds.length : savedEngineeredIds.length) > 0 && (
+            <span className="inventory-toggle-badge">
+              {activeLayer === 'amenity' ? savedIds.length : savedEngineeredIds.length}
+            </span>
           )}
         </button>
 
+        {/* Bottom-Right Layer Switcher */}
+        <div className="layer-switcher" role="radiogroup" aria-label="Asset Layers">
+          <span className="layer-switcher-label">Layer:</span>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={activeLayer === 'amenity'}
+            className={`layer-switch-btn${activeLayer === 'amenity' ? ' layer-switch-btn--active' : ''}`}
+            onClick={() => setActiveLayer('amenity')}
+            title="Show Amenity Assets layer (benches, signs, bike racks, bleachers, etc.)"
+          >
+            <span className="layer-switch-icon" aria-hidden="true">🌳</span>
+            <span>Amenity Assets</span>
+            <span className="layer-switch-count">{demoAssets.length}</span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={activeLayer === 'engineered'}
+            className={`layer-switch-btn${activeLayer === 'engineered' ? ' layer-switch-btn--active' : ''}`}
+            onClick={() => setActiveLayer('engineered')}
+            title="Show Engineered Assets layer: Lines (Bridge/Boardwalks, Retaining Structure, Roads, Trails) & Polygons (Deck/Raised Deck, Platforms, Open Space Structures)"
+          >
+            <span className="layer-switch-icon" aria-hidden="true">🏗️</span>
+            <span>Engineered Assets</span>
+            <span className="layer-switch-tag">Lines &amp; Polygons</span>
+          </button>
+        </div>
+
         <aside
           className={`assessment-panel${isPanelOpen ? '' : ' assessment-panel--collapsed'}`}
-          aria-label={`Assessment for ${selectedAsset.name}`}
+          aria-label={activeLayer === 'amenity' ? `Assessment for ${selectedAsset.name}` : 'Engineered Assets Layer'}
           aria-hidden={!isPanelOpen}
           inert={!isPanelOpen}
         >
           <div className="panel-scroll">
             <div className="panel-header">
               <div className="asset-identity">
-                <span className="asset-type-icon" style={{ '--pin-color': selectedType.color } as CSSProperties}>{selectedType.short}</span>
-                <div><p>{selectedType.label.toUpperCase()}</p><strong>{selectedAsset.id}</strong></div>
+                <span
+                  className="asset-type-icon"
+                  style={{ '--pin-color': activeLayer === 'amenity' ? selectedType.color : '#2563eb' } as CSSProperties}
+                >
+                  {activeLayer === 'amenity' ? selectedType.short : 'ENG'}
+                </span>
+                <div>
+                  <p>{activeLayer === 'amenity' ? selectedType.label.toUpperCase() : 'LAYER: ENGINEERED'}</p>
+                  <strong>{activeLayer === 'amenity' ? selectedAsset.id : 'Engineered Assets'}</strong>
+                </div>
               </div>
 
               <button
@@ -2293,6 +2429,56 @@ function App() {
                 </svg>
               </button>
             </div>
+
+            {activeLayer === 'engineered' ? (
+              <div className="engineered-panel-content">
+                <div className="section-heading">
+                  <div>
+                    <p className="section-eyebrow">LINES &amp; POLYGONS</p>
+                    <h1>Engineered Assets</h1>
+                  </div>
+                  <span className="demo-badge">FUTURE LAYER</span>
+                </div>
+                <p className="form-helper">
+                  Linear and polygon infrastructure assets are grouped into this layer. Features will be mapped and selectable once implemented.
+                </p>
+
+                <section className="assessment-section component-section">
+                  <h2>Lines (Linear Assets)</h2>
+                  <ul className="engineered-feature-list">
+                    <li><strong>Bridge / Boardwalks:</strong> Footbridges, pedestrian crossings, and structural boardwalks.</li>
+                    <li><strong>Retaining Structure:</strong> Gravity walls, MSE retaining structures, and slope supports.</li>
+                    <li><strong>Roads:</strong> Paved park roads, access routes, and vehicular pathways.</li>
+                    <li><strong>Trails:</strong> Granular paths, multi-use paved trails, and unpaved park routes.</li>
+                  </ul>
+                </section>
+
+                <section className="assessment-section component-section">
+                  <h2>Polygons (Area Structures)</h2>
+                  <ul className="engineered-feature-list">
+                    <li><strong>Deck / Raised Deck:</strong> Viewing decks, elevated platforms, and timber boardwalk decks.</li>
+                    <li><strong>Platforms:</strong> Structural pads, concrete platforms, and scenic lookouts.</li>
+                    <li><strong>Open Space Structures:</strong> Gazebos, picnic shelters, shade structures, and pavilions.</li>
+                  </ul>
+                </section>
+
+                <div className="engineered-status-box">
+                  <span className="engineered-status-icon" aria-hidden="true">ℹ️</span>
+                  <p>
+                    This layer is currently empty while asset geometries and survey attributes are being digitized. Switch back to <strong>Amenity Assets</strong> to review and assess existing map amenities.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="engineered-switch-back-btn"
+                  onClick={() => setActiveLayer('amenity')}
+                >
+                  ← Switch to Amenity Assets
+                </button>
+              </div>
+            ) : (
+              <>
 
             <div className="coordinates">
               <span aria-hidden="true">⌖</span>
@@ -2866,6 +3052,8 @@ function App() {
                 {isCurrentSaved ? '✓  Draft saved for this session' : 'Save assessment draft'}
               </button>
             </form>
+              </>
+            )}
           </div>
         </aside>
       </section>
@@ -3023,15 +3211,42 @@ function App() {
                   <span className="inventory-modal-icon" aria-hidden="true">📋</span>
                   <h2>Saved Asset Inventory</h2>
                   <span className="inventory-modal-count-badge">
-                    {savedIds.length} {savedIds.length === 1 ? 'Asset' : 'Assets'} Saved
+                    {inventoryModalLayer === 'amenity' ? savedIds.length : savedEngineeredIds.length} {((inventoryModalLayer === 'amenity' ? savedIds.length : savedEngineeredIds.length) === 1) ? 'Asset' : 'Assets'} Saved
                   </span>
                 </div>
                 <p className="inventory-modal-subtitle">
-                  Review all condition assessments, characteristics, and field notes saved in draft for this session.
+                  Review all condition assessments, characteristics, and field notes saved in draft for each layer.
                 </p>
+
+                {/* Layer Tabs in Inventory Modal */}
+                <div className="inventory-modal-layer-tabs" role="tablist" aria-label="Inventory layer selection">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={inventoryModalLayer === 'amenity'}
+                    className={`inventory-layer-tab${inventoryModalLayer === 'amenity' ? ' inventory-layer-tab--active' : ''}`}
+                    onClick={() => setInventoryModalLayer('amenity')}
+                  >
+                    <span className="inventory-tab-icon" aria-hidden="true">🌳</span>
+                    <span>Amenity Assets</span>
+                    <span className="inventory-tab-badge">{savedIds.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={inventoryModalLayer === 'engineered'}
+                    className={`inventory-layer-tab${inventoryModalLayer === 'engineered' ? ' inventory-layer-tab--active' : ''}`}
+                    onClick={() => setInventoryModalLayer('engineered')}
+                  >
+                    <span className="inventory-tab-icon" aria-hidden="true">🏗️</span>
+                    <span>Engineered Assets</span>
+                    <span className="inventory-tab-badge">{savedEngineeredIds.length}</span>
+                  </button>
+                </div>
               </div>
+
               <div className="inventory-modal-header-actions">
-                {savedIds.length > 0 && (
+                {inventoryModalLayer === 'amenity' && savedIds.length > 0 && (
                   <input
                     type="search"
                     className="inventory-search-input"
@@ -3056,17 +3271,34 @@ function App() {
             </header>
 
             <div className="inventory-modal-body">
-              {savedIds.length === 0 ? (
+              {inventoryModalLayer === 'engineered' ? (
+                savedEngineeredIds.length === 0 ? (
+                  <div className="inventory-empty-state">
+                    <div className="inventory-empty-icon" aria-hidden="true">🏗️</div>
+                    <h3>No Saved Engineered Assets</h3>
+                    <p>
+                      No draft assessments saved for the <strong>Engineered Assets</strong> layer yet.
+                    </p>
+                    <p className="inventory-empty-subnote">
+                      Lines (Bridge / Boardwalks, Retaining Structure, Roads, Trails) and Polygons (Deck / Raised Deck, Platforms, Open Space Structures) will appear here once assessed.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="inventory-cards-list">
+                    {/* Placeholder for future engineered asset cards */}
+                  </div>
+                )
+              ) : savedIds.length === 0 ? (
                 <div className="inventory-empty-state">
                   <div className="inventory-empty-icon" aria-hidden="true">📝</div>
-                  <h3>No Saved Drafts Yet</h3>
+                  <h3>No Saved Amenity Drafts Yet</h3>
                   <p>
-                    Select any asset on the map, complete its condition assessment smart form, and click <strong>Save assessment draft</strong> to record it here.
+                    Select any amenity asset on the map, complete its condition assessment smart form, and click <strong>Save assessment draft</strong> to record it here.
                   </p>
                 </div>
               ) : filteredSavedEntries.length === 0 ? (
                 <div className="inventory-empty-state">
-                  <p>No saved assets matched "{inventorySearch}".</p>
+                  <p>No saved amenity assets matched "{inventorySearch}".</p>
                 </div>
               ) : (
                 <div className="inventory-cards-list">
@@ -3176,22 +3408,35 @@ function App() {
 
             <footer className="inventory-modal-footer">
               <div className="inventory-footer-stats">
-                <span>
-                  {savedIds.length} {savedIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedIds.map((k) => parseAssessmentKey(k).assetId)).size} of {demoAssets.length} map assets assessed
-                </span>
+                {inventoryModalLayer === 'amenity' ? (
+                  <span>
+                    {savedIds.length} {savedIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedIds.map((k) => parseAssessmentKey(k).assetId)).size} of {demoAssets.length} amenity assets assessed
+                  </span>
+                ) : (
+                  <span>
+                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved for Engineered Assets layer
+                  </span>
+                )}
               </div>
-              {savedIds.length > 0 && (
+              {((inventoryModalLayer === 'amenity' ? savedIds.length : savedEngineeredIds.length) > 0) && (
                 <button
                   type="button"
                   className="inventory-clear-all-btn"
                   onClick={() => {
-                    if (window.confirm('Are you sure you want to clear all saved drafts?')) {
-                      setSavedIds([]);
-                      setAssessments({});
+                    if (inventoryModalLayer === 'amenity') {
+                      if (window.confirm('Are you sure you want to clear all saved Amenity drafts?')) {
+                        setSavedIds([])
+                        setAssessments({})
+                      }
+                    } else {
+                      if (window.confirm('Are you sure you want to clear all saved Engineered drafts?')) {
+                        setSavedEngineeredIds([])
+                        setEngineeredAssessments({})
+                      }
                     }
                   }}
                 >
-                  Clear All Drafts
+                  Clear All {inventoryModalLayer === 'amenity' ? 'Amenity' : 'Engineered'} Drafts
                 </button>
               )}
               <button

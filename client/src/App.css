@@ -217,11 +217,18 @@
 
 .map-attribution {
   position: absolute;
-  right: 18px;
-  bottom: 13px;
+  left: 18px;
+  bottom: 14px;
+  z-index: 1;
   color: #596a5c;
   font-size: 13.5px;
   text-shadow: 0 1px 3px #ffffffc9;
+  transition: left 0.2s ease;
+  pointer-events: none;
+}
+
+.map-attribution--panel-open {
+  left: 536px;
 }
 
 .assessment-panel {
@@ -1728,4 +1735,339 @@ option {
 .validation-alert-list li {
   margin-bottom: 4px;
   font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Bottom-Right Layer Switcher
+   ========================================================================== */
+.layer-switcher {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  padding: 5px 6px;
+  border: 1px solid #d5ded7;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(35, 57, 45, 0.14);
+}
+
+.layer-switcher-label {
+  font-size: 14px;
+  font-weight: 750;
+  color: #52625a;
+  padding: 0 4px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.layer-switch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #334d40;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.layer-switch-btn:hover {
+  background: #f0f4f1;
+  color: #192e24;
+}
+
+.layer-switch-btn--active {
+  background: #23392d;
+  color: #ffffff;
+  border-color: #23392d;
+  box-shadow: 0 2px 8px rgba(35, 57, 45, 0.22);
+}
+
+.layer-switch-btn--active:hover {
+  background: #182a20;
+  color: #ffffff;
+}
+
+.layer-switch-icon {
+  font-size: 18px;
+}
+
+.layer-switch-count {
+  background: #e2ece5;
+  color: #23392d;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.layer-switch-btn--active .layer-switch-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.layer-switch-tag {
+  background: #eef3f0;
+  color: #436152;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.layer-switch-btn--active .layer-switch-tag {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .layer-switcher {
+    bottom: 12px;
+    right: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .layer-switch-btn {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .layer-switcher-label {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Engineered Assets Layer Canvas Placeholder
+   ========================================================================== */
+.engineered-layer-canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: radial-gradient(circle at center, rgba(238, 244, 250, 0.6) 0%, rgba(224, 234, 244, 0.75) 100%);
+  pointer-events: none;
+}
+
+.engineered-layer-card {
+  max-width: 580px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 26px 30px;
+  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.14);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.engineered-card-badge {
+  display: inline-block;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.engineered-layer-card h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.engineered-card-desc {
+  margin: 0 0 20px;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.engineered-groups {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+  background: #f8fafc;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.engineered-group-title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 750;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+.engineered-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.engineered-chip {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e3a5f;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.engineered-card-hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Engineered Assets Panel Content
+   ========================================================================== */
+.engineered-panel-content {
+  padding-top: 4px;
+}
+
+.engineered-feature-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.engineered-feature-list li {
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.engineered-feature-list strong {
+  color: #0f172a;
+}
+
+.engineered-status-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+
+.engineered-status-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.engineered-status-box p {
+  margin: 0;
+  color: #1e40af;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.engineered-switch-back-btn {
+  width: 100%;
+  padding: 12px;
+  background: #23392d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.engineered-switch-back-btn:hover {
+  background: #182a20;
+}
+
+/* ==========================================================================
+   Inventory Modal Layer Tabs
+   ========================================================================== */
+.inventory-modal-layer-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.inventory-layer-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1.5px solid #d1dad4;
+  border-radius: 9px;
+  background: #f7faf8;
+  color: #41554b;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.inventory-layer-tab:hover {
+  background: #eef4f0;
+  border-color: #3b7e61;
+}
+
+.inventory-layer-tab--active {
+  background: #23392d;
+  color: #ffffff;
+  border-color: #23392d;
+  box-shadow: 0 2px 8px rgba(35, 57, 45, 0.22);
+}
+
+.inventory-layer-tab--active:hover {
+  background: #182a20;
+  color: #ffffff;
+}
+
+.inventory-tab-icon {
+  font-size: 17px;
+}
+
+.inventory-tab-badge {
+  background: #d8e5dd;
+  color: #23392d;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.inventory-layer-tab--active .inventory-tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.inventory-empty-subnote {
+  margin-top: 8px !important;
+  color: #64748b !important;
+  font-size: 14px !important;
 }
