@@ -1,11 +1,13 @@
 export type EngineeredLineType =
   | 'bridgesBoardwalks'
   | 'curbGutter'
+  | 'deskRaisedPlatforms'
+  | 'openSpaceStructures'
+  | 'pads'
   | 'retainingStructures'
   | 'roads'
   | 'stairs'
   | 'trails'
-
 export type InfraAttributeField = {
   fieldKey?: string
   label: string

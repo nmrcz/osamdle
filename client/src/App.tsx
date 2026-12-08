@@ -30,7 +30,6 @@ type AssetType =
   | 'sportsFieldsPolygon'
   | 'sportsFixturesPolygon'
 
-<<<<<<< HEAD
 type EngineeredLineType =
   | 'bridgesBoardwalks'
   | 'curbGutter'
@@ -42,8 +41,6 @@ type EngineeredLineType =
   | 'stairs'
   | 'trails'
 
-=======
->>>>>>> 5363dbf2751eaa7e62b2bdce9a07e68e6ab01d86
 type AssetExample = {
   photo: string
   description?: string
