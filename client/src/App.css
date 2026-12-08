@@ -721,6 +721,9 @@
   cursor: pointer;
   font: inherit;
   font-size: 18px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .assessment-text-input {
@@ -1886,5 +1889,130 @@ option {
 
 .inventory-layer-tab--active .inventory-tab-badge {
   background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Infrastructure Trail Categories & Collapsible Question Boxes */
+.infra-category-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #d5dcd7;
+}
+
+.infra-category-subheading {
+  margin: 0 0 10px;
+  color: #293a34;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.infra-collapsible-box {
+  margin-top: 14px;
+  border: 1px solid #d5d9df;
+  border-radius: 9px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.infra-collapsible-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 0;
+  background: #f1f5f3;
+  color: #293a34;
+  font-size: 16.5px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.infra-collapsible-toggle:hover {
+  background: #e7eeea;
+}
+
+.infra-collapsible-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infra-collapsible-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #4b6156;
+  flex-shrink: 0;
+}
+
+.infra-collapsible-meta {
+  background: #dfeae4;
+  color: #23392d;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+
+.infra-collapsible-body {
+  padding: 12px 13px;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #e4e8e5;
+}
+
+.infra-mc-question {
+  display: grid;
+  gap: 7px;
+}
+
+.infra-mc-label {
+  color: #3e4e46;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.infra-mc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.infra-mc-pill {
+  padding: 6px 14px;
+  border: 1.5px solid #cfd8d2;
+  border-radius: 8px;
+  background: #fbfcfb;
+  color: #44574e;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.infra-mc-pill:hover {
+  border-color: #3b7e61;
+  background: #f2f7f4;
+  color: #1f342b;
+}
+
+.infra-mc-pill--selected {
+  background: #23392d;
+  border-color: #23392d;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(35, 57, 45, 0.18);
+}
+
+.infra-mc-pill--selected:hover {
+  background: #182a20;
+  border-color: #182a20;
   color: #ffffff;
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef, type CSSProperties, type FormEvent } from 'react'
 import './App.css'
+import { InfrastructureForm } from './InfrastructureForm'
+import { getMissingInfraMandatoryFields, type EngineeredLineType } from './infrastructureConfig'
 
 type AssetType =
   | 'bench'
@@ -28,6 +30,7 @@ type AssetType =
   | 'sportsFieldsPolygon'
   | 'sportsFixturesPolygon'
 
+<<<<<<< HEAD
 type EngineeredLineType =
   | 'bridgesBoardwalks'
   | 'curbGutter'
@@ -39,6 +42,8 @@ type EngineeredLineType =
   | 'stairs'
   | 'trails'
 
+=======
+>>>>>>> 5363dbf2751eaa7e62b2bdce9a07e68e6ab01d86
 type AssetExample = {
   photo: string
   description?: string
@@ -2397,6 +2402,9 @@ function App() {
   const [isMagnifierActive, setIsMagnifierActive] = useState(false)
   const [validationErrors, setValidationErrors] = useState<string[]>([])
   const [showValidationAlert, setShowValidationAlert] = useState(false)
+  const [infraValidationErrors, setInfraValidationErrors] = useState<string[]>([])
+  const [infraValidationLabels, setInfraValidationLabels] = useState<Record<string, string>>({})
+  const [showInfraValidationAlert, setShowInfraValidationAlert] = useState(false)
   const [lensState, setLensState] = useState({
     x: 0,
     y: 0,
@@ -2646,6 +2654,9 @@ function App() {
   function chooseEngineeredAsset(asset: EngineeredLineAsset) {
     setActiveLayer('engineered')
     setSelectedEngineeredId(asset.id)
+    setInfraValidationErrors([])
+    setInfraValidationLabels({})
+    setShowInfraValidationAlert(false)
     setIsPanelOpen(true)
   }
 
@@ -2678,6 +2689,9 @@ function App() {
       [selectedEngineeredAsset.id]: { ...(current[selectedEngineeredAsset.id] ?? {}), [name]: value },
     }))
     setSavedEngineeredIds((current) => current.filter((id) => id !== selectedEngineeredAsset.id))
+    if (infraValidationErrors.includes(name) && value.trim() !== '') {
+      setInfraValidationErrors((prev) => prev.filter((k) => k !== name))
+    }
   }
 
   function saveAssessment(event: FormEvent<HTMLFormElement>) {
@@ -2699,6 +2713,21 @@ function App() {
 
   function saveEngineeredAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const missing = getMissingInfraMandatoryFields(selectedEngineeredAsset.type, currentEngineeredAssessment)
+    if (missing.length > 0) {
+      const labelMap: Record<string, string> = {}
+      missing.forEach((m) => {
+        labelMap[m.key] = m.label
+      })
+      setInfraValidationErrors(missing.map((m) => m.key))
+      setInfraValidationLabels(labelMap)
+      setShowInfraValidationAlert(true)
+      return
+    }
+
+    setInfraValidationErrors([])
+    setInfraValidationLabels({})
+    setShowInfraValidationAlert(false)
     setSavedEngineeredIds((current) => [
       selectedEngineeredAsset.id,
       ...current.filter((id) => id !== selectedEngineeredAsset.id),
@@ -2881,108 +2910,20 @@ function App() {
                   </p>
                 </div>
 
-                <form className="assessment-form" onSubmit={saveEngineeredAssessment}>
-                  <div className="section-heading">
-                    <div>
-                      <p className="section-eyebrow">CONDITION REVIEW</p>
-                      <h1>Asset assessment</h1>
-                    </div>
-                    <span className="demo-badge">DEMO</span>
-                  </div>
-                  <p className="form-helper">Record asset presence, primary characteristics, safety hazards, graffiti, and field notes.</p>
-
-                  <div className="distress-fields">
-                    <label className="distress-field">
-                      <span>Asset Present</span>
-                      <span className="select-wrap">
-                        <select
-                          value={currentEngineeredAssessment['Asset Present'] ?? ''}
-                          onChange={(e) => updateEngineeredField('Asset Present', e.target.value)}
-                          className={!currentEngineeredAssessment['Asset Present'] ? 'select--empty' : ''}
-                          style={{ color: currentEngineeredAssessment['Asset Present'] ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {assetPresenceOptions.map((option) => (
-                            <option key={option} value={option}>{option}</option>
-                          ))}
-                        </select>
-                        <SelectChevron />
-                      </span>
-                    </label>
-
-                    <label className="distress-field">
-                      <span>Surface / Structural Material</span>
-                      <span className="select-wrap">
-                        <select
-                          value={currentEngineeredAssessment['Material'] ?? ''}
-                          onChange={(e) => updateEngineeredField('Material', e.target.value)}
-                          className={!currentEngineeredAssessment['Material'] ? 'select--empty' : ''}
-                          style={{ color: currentEngineeredAssessment['Material'] ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {['Asphalt', 'Concrete', 'Granular / Gravel', 'Timber / Wood', 'Steel / Metal', 'Stone / Masonry', 'Composite', 'Other'].map((option) => (
-                            <option key={option} value={option}>{option}</option>
-                          ))}
-                        </select>
-                        <SelectChevron />
-                      </span>
-                    </label>
-
-                    <label className="distress-field">
-                      <span>Overall Condition Rating</span>
-                      <span className="select-wrap">
-                        <select
-                          value={currentEngineeredAssessment['Condition'] ?? ''}
-                          onChange={(e) => updateEngineeredField('Condition', e.target.value)}
-                          className={!currentEngineeredAssessment['Condition'] ? 'select--empty' : ''}
-                          style={{ color: currentEngineeredAssessment['Condition'] ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {['Good', 'Fair', 'Poor', 'Critical'].map((option) => (
-                            <option key={option} value={option}>{option}</option>
-                          ))}
-                        </select>
-                        <SelectChevron />
-                      </span>
-                    </label>
-
-                    <label className="distress-field">
-                      <span>Any Safety Hazards</span>
-                      <span className="select-wrap">
-                        <select
-                          value={currentEngineeredAssessment['Any Safety Hazards'] ?? ''}
-                          onChange={(e) => updateEngineeredField('Any Safety Hazards', e.target.value)}
-                          className={!currentEngineeredAssessment['Any Safety Hazards'] ? 'select--empty' : ''}
-                          style={{ color: currentEngineeredAssessment['Any Safety Hazards'] ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {safetyHazardOptions.map((option) => (
-                            <option key={option} value={option}>{option}</option>
-                          ))}
-                        </select>
-                        <SelectChevron />
-                      </span>
-                    </label>
-
-                    <label className="distress-field">
-                      <span>Field Notes</span>
-                      <textarea
-                        className="assessment-text-input assessment-text-input--textarea"
-                        value={currentEngineeredAssessment['Field Notes'] ?? ''}
-                        maxLength={100}
-                        onChange={(e) => updateEngineeredField('Field Notes', e.target.value)}
-                        placeholder="Record any field notes or observations here..."
-                      />
-                    </label>
-                  </div>
-
-                  <button
-                    className={`save-button${isCurrentEngineeredSaved ? ' save-button--saved' : ''}`}
-                    type="submit"
-                  >
-                    {isCurrentEngineeredSaved ? '✓  Draft saved for this session' : 'Save assessment draft'}
-                  </button>
-                </form>
+                <InfrastructureForm
+                  assetId={selectedEngineeredAsset.id}
+                  assetType={selectedEngineeredAsset.type}
+                  assessment={currentEngineeredAssessment}
+                  onChange={updateEngineeredField}
+                  onSubmit={saveEngineeredAssessment}
+                  isSaved={isCurrentEngineeredSaved}
+                  validationErrors={infraValidationErrors}
+                  validationLabels={infraValidationLabels}
+                  showValidationAlert={showInfraValidationAlert}
+                  assetPresenceOptions={assetPresenceOptions}
+                  safetyHazardOptions={safetyHazardOptions}
+                  graffitiOptions={graffitiOptions}
+                />
               </>
             ) : (
               <>
