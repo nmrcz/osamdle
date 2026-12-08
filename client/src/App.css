@@ -190,6 +190,52 @@
   stroke-width: 3px;
 }
 
+.map-geometry--deskRaisedPlatforms .map-geometry-shape {
+  fill: url(#decks-hatch-pattern);
+  fill-opacity: 1;
+  stroke: #949ebe;
+  stroke-width: 3.5px;
+  pointer-events: all;
+}
+
+.map-geometry--deskRaisedPlatforms:hover .map-geometry-shape,
+.map-geometry--deskRaisedPlatforms.map-geometry--selected .map-geometry-shape {
+  stroke-width: 4.5px;
+}
+
+.map-geometry--openSpaceStructures .map-geometry-shape {
+  fill: transparent;
+  fill-opacity: 1;
+  stroke: #ff0000;
+  stroke-width: 3.5px;
+  pointer-events: all;
+}
+
+.map-geometry--openSpaceStructures:hover .map-geometry-shape,
+.map-geometry--openSpaceStructures.map-geometry--selected .map-geometry-shape {
+  fill: rgba(255, 0, 0, 0.08);
+  stroke-width: 4.5px;
+}
+
+.map-geometry--pads .map-geometry-shape {
+  fill: transparent;
+  fill-opacity: 1;
+  stroke: #f5b041;
+  stroke-width: 3.5px;
+  pointer-events: all;
+}
+
+.map-geometry--pads:hover .map-geometry-shape,
+.map-geometry--pads.map-geometry--selected .map-geometry-shape {
+  fill: rgba(245, 176, 65, 0.12);
+  stroke-width: 4.5px;
+}
+
+.map-geometry-pad-dot {
+  fill: #f5b041;
+  pointer-events: all;
+}
+
 .map-pin {
   position: absolute;
   display: grid;
@@ -1572,6 +1618,23 @@
   stroke: #808a84 !important;
   fill: #808a84 !important;
   fill-opacity: 0.35 !important;
+}
+
+.map-geometry--completed.map-geometry--deskRaisedPlatforms .map-geometry-shape {
+  stroke: #808a84 !important;
+  fill: url(#decks-hatch-pattern-completed) !important;
+  fill-opacity: 1 !important;
+}
+
+.map-geometry--completed.map-geometry--openSpaceStructures .map-geometry-shape,
+.map-geometry--completed.map-geometry--pads .map-geometry-shape {
+  stroke: #808a84 !important;
+  fill: rgba(128, 138, 132, 0.15) !important;
+  fill-opacity: 1 !important;
+}
+
+.map-geometry--completed .map-geometry-pad-dot {
+  fill: #808a84 !important;
 }
 
 /* Hover Magnifier Loupe */

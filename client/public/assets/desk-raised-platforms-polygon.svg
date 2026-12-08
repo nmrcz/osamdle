@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <defs>
+    <pattern id="deck-icon-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#858b95" stroke-width="2" />
+    </pattern>
+  </defs>
+  <rect x="6" y="6" width="52" height="32" rx="2" fill="url(#deck-icon-hatch)" stroke="#949ebe" stroke-width="3.5" stroke-linejoin="round" />
+</svg>

@@ -31,6 +31,9 @@ type AssetType =
 type EngineeredLineType =
   | 'bridgesBoardwalks'
   | 'curbGutter'
+  | 'deskRaisedPlatforms'
+  | 'openSpaceStructures'
+  | 'pads'
   | 'retainingStructures'
   | 'roads'
   | 'stairs'
@@ -86,6 +89,7 @@ const engineeredAssetTypes: {
   id: EngineeredLineType
   label: string
   short: string
+  kind: 'line' | 'polygon'
   color: string
   secondaryColor?: string
   icon: string
@@ -94,6 +98,7 @@ const engineeredAssetTypes: {
     id: 'bridgesBoardwalks',
     label: 'Bridges/Boardwalks',
     short: 'BB',
+    kind: 'line',
     color: '#FF0000',
     icon: '/assets/bridges-boardwalks-line.svg',
   },
@@ -101,13 +106,39 @@ const engineeredAssetTypes: {
     id: 'curbGutter',
     label: 'Curb/Curb & Gutter',
     short: 'CG',
+    kind: 'line',
     color: '#8D00FF',
     icon: '/assets/curb-gutter-line.svg',
+  },
+  {
+    id: 'deskRaisedPlatforms',
+    label: 'Decks/Raised Platforms',
+    short: 'DR',
+    kind: 'polygon',
+    color: '#949ebe',
+    icon: '/assets/desk-raised-platforms-polygon.svg',
+  },
+  {
+    id: 'openSpaceStructures',
+    label: 'Open Space Structures',
+    short: 'OS',
+    kind: 'polygon',
+    color: '#ff0000',
+    icon: '/assets/open-space-structures-polygon.svg',
+  },
+  {
+    id: 'pads',
+    label: 'Pads',
+    short: 'PD',
+    kind: 'polygon',
+    color: '#f5b041',
+    icon: '/assets/pads-polygon.svg',
   },
   {
     id: 'retainingStructures',
     label: 'Retaining Structures',
     short: 'RS',
+    kind: 'line',
     color: '#F88481',
     icon: '/assets/retaining-structures-line.svg',
   },
@@ -115,6 +146,7 @@ const engineeredAssetTypes: {
     id: 'roads',
     label: 'Roads',
     short: 'RD',
+    kind: 'line',
     color: '#6CA0FC',
     secondaryColor: '#CE90B5',
     icon: '/assets/roads-line.svg',
@@ -123,6 +155,7 @@ const engineeredAssetTypes: {
     id: 'stairs',
     label: 'Stairs',
     short: 'ST',
+    kind: 'line',
     color: '#FF00FF',
     icon: '/assets/stairs-line.svg',
   },
@@ -130,6 +163,7 @@ const engineeredAssetTypes: {
     id: 'trails',
     label: 'Trails',
     short: 'TR',
+    kind: 'line',
     color: '#EE982B',
     secondaryColor: '#9DB2CE',
     icon: '/assets/trails-line.svg',
@@ -782,10 +816,11 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     coordinates: '53.630740°N 113.556210°W',
     examplePhoto: '',
     description: '',
-    shapes: [[
-      { x: 585, y: 92 }, { x: 645, y: 82 }, { x: 715, y: 74 },
-      { x: 790, y: 72 }, { x: 865, y: 76 }, { x: 935, y: 84 },
-    ]],
+    shapes: [
+      [
+        { x: 646, y: 88.3 }, { x: 675.9, y: 78.9 }, { x: 756.8, y: 53.9 }, { x: 835.7, y: 42.2 }, { x: 917.3, y: 46.9 }, { x: 986.9, y: 69.5 }, { x: 1081.8, y: 128.1 },
+      ],
+    ],
   },
   {
     id: 'CG-001',
@@ -794,9 +829,11 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     coordinates: '53.630835°N 113.556980°W',
     examplePhoto: '',
     description: '',
-    shapes: [[
-      { x: 620, y: 128 }, { x: 695, y: 122 }, { x: 775, y: 122 }, { x: 845, y: 128 },
-    ]],
+    shapes: [
+      [
+        { x: 732.9, y: 215.6 }, { x: 788.6, y: 196.1 }, { x: 857.6, y: 184.4 }, { x: 916.6, y: 65.6 },
+      ],
+    ],
   },
   {
     id: 'TR-001',
@@ -807,13 +844,10 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     description: '',
     shapes: [
       [
-        { x: 265, y: 195 }, { x: 258, y: 295 }, { x: 268, y: 410 },
-        { x: 302, y: 525 }, { x: 372, y: 615 }, { x: 475, y: 658 },
-        { x: 615, y: 668 }, { x: 750, y: 655 },
+        { x: 592.3, y: 124.2 }, { x: 498.1, y: 96.1 }, { x: 405.9, y: 98.4 }, { x: 344.9, y: 113.3 }, { x: 326.3, y: 133.6 }, { x: 313.7, y: 143 }, { x: 282.6, y: 132.8 }, { x: 237.4, y: 133.6 }, { x: 200.3, y: 175 }, { x: 181.7, y: 228.9 }, { x: 187, y: 290.6 }, { x: 201.6, y: 354.7 }, { x: 224.2, y: 393.8 }, { x: 240.1, y: 419.5 }, { x: 250.1, y: 450 }, { x: 309.1, y: 523.5 }, { x: 349.5, y: 547.7 }, { x: 377.4, y: 571.9 }, { x: 401.3, y: 606.3 }, { x: 475, y: 658 }, { x: 524.6, y: 675 }, { x: 568.4, y: 667.2 }, { x: 590.3, y: 649.2 }, { x: 615.5, y: 602.4 },
       ],
       [
-        { x: 612, y: 195 }, { x: 622, y: 295 }, { x: 632, y: 395 },
-        { x: 638, y: 495 },
+        { x: 689.8, y: 174.2 }, { x: 693.8, y: 210.9 }, { x: 693.8, y: 250 }, { x: 693.8, y: 330.5 }, { x: 737.6, y: 402.4 }, { x: 739.5, y: 446.1 },
       ],
     ],
   },
@@ -824,9 +858,11 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     coordinates: '53.630590°N 113.555310°W',
     examplePhoto: '',
     description: '',
-    shapes: [[
-      { x: 422, y: 342 }, { x: 472, y: 342 },
-    ]],
+    shapes: [
+      [
+        { x: 453, y: 235.9 }, { x: 500.8, y: 253.1 }, { x: 544.5, y: 282 }, { x: 575.1, y: 315.6 },
+      ],
+    ],
   },
   {
     id: 'RS-001',
@@ -835,10 +871,11 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     coordinates: '53.630630°N 113.556380°W',
     examplePhoto: '',
     description: '',
-    shapes: [[
-      { x: 1058, y: 175 }, { x: 1026, y: 245 }, { x: 1008, y: 320 },
-      { x: 1018, y: 405 }, { x: 1014, y: 475 },
-    ]],
+    shapes: [
+      [
+        { x: 1239, y: 233.6 }, { x: 1228.4, y: 289.1 }, { x: 1207.8, y: 398.5 }, { x: 1187.2, y: 464.1 }, { x: 1158.1, y: 565.6 }, { x: 1123.6, y: 682.1 },
+      ],
+    ],
   },
   {
     id: 'ST-001',
@@ -847,9 +884,50 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     coordinates: '53.631140°N 113.556710°W',
     examplePhoto: '',
     description: '',
-    shapes: [[
-      { x: 785, y: 608 }, { x: 822, y: 632 },
-    ]],
+    shapes: [
+      [
+        { x: 660.6, y: 427.4 }, { x: 676.5, y: 459.4 }, { x: 695.1, y: 489.9 },
+      ],
+    ],
+  },
+  {
+    id: 'DR-001',
+    type: 'deskRaisedPlatforms',
+    name: 'Pondside Raised Platform',
+    coordinates: '53.630615°N 113.555420°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [
+      [
+        { x: 543.9, y: 243 }, { x: 553.8, y: 193.8 }, { x: 575.7, y: 211.7 }, { x: 591.6, y: 243 }, { x: 580.4, y: 275.8 },
+      ],
+    ],
+  },
+  {
+    id: 'OS-001',
+    type: 'openSpaceStructures',
+    name: 'Central Park Shelter Structure',
+    coordinates: '53.630910°N 113.556150°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [
+      [
+        { x: 787.3, y: 284.4 }, { x: 816.5, y: 283.6 }, { x: 830.4, y: 314.1 }, { x: 815.2, y: 342.2 }, { x: 790.6, y: 341.4 }, { x: 774.7, y: 313.3 },
+      ],
+    ],
+  },
+  {
+    id: 'PD-001',
+    type: 'pads',
+    name: 'Picnic Area Concrete Pad',
+    coordinates: '53.631095°N 113.556490°W',
+    examplePhoto: '',
+    description: '',
+    shapes: [
+      [
+        { x: 734.9, y: 621.9 }, { x: 784.6, y: 622.7 }, { x: 784.6, y: 659.4 }, { x: 734.9, y: 658.6 },
+      ],
+    ],
   },
 ]
 
@@ -1673,6 +1751,14 @@ function EngineeredMapGeometries({
   onSelect: (asset: EngineeredLineAsset) => void
   savedIds: string[]
 }) {
+  // Render polygons underneath lines so overlapping line assets remain easy to click
+  const orderedAssets = [...defaultEngineeredAssets].sort((a, b) => {
+    const aKind = engineeredAssetTypes.find((item) => item.id === a.type)?.kind ?? 'line'
+    const bKind = engineeredAssetTypes.find((item) => item.id === b.type)?.kind ?? 'line'
+    if (aKind === bKind) return 0
+    return aKind === 'polygon' ? -1 : 1
+  })
+
   return (
     <svg
       className="map-geometries"
@@ -1680,14 +1766,38 @@ function EngineeredMapGeometries({
       preserveAspectRatio="none"
       aria-label="Infrastructure asset geometries"
     >
-      {defaultEngineeredAssets.map((asset) => {
+      <defs>
+        <pattern
+          id="decks-hatch-pattern"
+          width="10"
+          height="10"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="10" height="10" fill="rgba(255, 255, 255, 0.25)" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#7c838e" strokeWidth="2.2" />
+        </pattern>
+        <pattern
+          id="decks-hatch-pattern-completed"
+          width="10"
+          height="10"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="10" height="10" fill="rgba(128, 138, 132, 0.14)" />
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#808a84" strokeWidth="2.2" />
+        </pattern>
+      </defs>
+      {orderedAssets.map((asset) => {
         const type = engineeredAssetTypes.find((item) => item.id === asset.type) ?? engineeredAssetTypes[0]
+        const isPolygon = type.kind === 'polygon'
         const isSelected = asset.id === selectedId
         const isCompleted = savedIds.includes(asset.id)
+        const ShapeTag = isPolygon ? 'polygon' : 'polyline'
         return (
           <g
             key={asset.id}
-            className={`map-geometry map-geometry--line map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}${isCompleted ? ' map-geometry--completed' : ''}`}
+            className={`map-geometry map-geometry--${type.kind} map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}${isCompleted ? ' map-geometry--completed' : ''}`}
             style={{
               '--geometry-color': isCompleted ? '#808a84' : type.color,
               '--geometry-secondary-color': isCompleted ? '#808a84' : (type.secondaryColor ?? type.color),
@@ -1706,10 +1816,22 @@ function EngineeredMapGeometries({
           >
             {asset.shapes.map((points, shapeIndex) => {
               const pointString = points.map(({ x, y }) => `${x},${y}`).join(' ')
+              const xs = points.map((p) => p.x)
+              const ys = points.map((p) => p.y)
+              const padDotX = xs.length > 0 ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0
+              const padDotY = ys.length > 0 ? Math.max(6, Math.min(...ys) - 9) : 0
               return (
                 <g key={shapeIndex}>
-                  <polyline className="map-geometry-shape" points={pointString} />
-                  {type.secondaryColor && (
+                  <ShapeTag className="map-geometry-shape" points={pointString} />
+                  {asset.type === 'pads' && points.length > 0 && (
+                    <circle
+                      className="map-geometry-pad-dot"
+                      cx={padDotX}
+                      cy={padDotY}
+                      r={4.5}
+                    />
+                  )}
+                  {!isPolygon && type.secondaryColor && (
                     <polyline
                       className="map-geometry-shape map-geometry-shape--secondary"
                       points={pointString}
@@ -2677,7 +2799,7 @@ function App() {
             aria-checked={activeLayer === 'engineered'}
             className={`layer-switch-btn${activeLayer === 'engineered' ? ' layer-switch-btn--active' : ''}`}
             onClick={() => setActiveLayer('engineered')}
-            title="Show Infrastructure layer: Bridges/Boardwalks, Curb/Curb & Gutter, Retaining Structures, Roads, Stairs, Trails"
+            title="Show Infrastructure layer: Bridges/Boardwalks, Curb/Curb & Gutter, Decks/Raised Platforms, Open Space Structures, Pads, Retaining Structures, Roads, Stairs, Trails"
           >
             <span className="layer-switch-icon" aria-hidden="true">🏗️</span>
             <span>Infrastructure</span>
@@ -3659,7 +3781,7 @@ function App() {
                     <div className="inventory-empty-icon" aria-hidden="true">🏗️</div>
                     <h3>No Saved Infrastructure Assets</h3>
                     <p>
-                      Select any line feature on the <strong>Infrastructure</strong> layer and save its draft to review it here.
+                      Select any feature on the <strong>Infrastructure</strong> layer and save its draft to review it here.
                     </p>
                   </div>
                 ) : (
