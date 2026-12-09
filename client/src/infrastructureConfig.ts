@@ -8,6 +8,7 @@ export type EngineeredLineType =
   | 'roads'
   | 'stairs'
   | 'trails'
+
 export type InfraAttributeField = {
   fieldKey?: string
   label: string
@@ -69,6 +70,20 @@ export const bridgeMaterialOptions = [
   'Unknown',
 ]
 
+export const deckMaterialOptions = [
+  'Asphalt',
+  'Brick',
+  'Composite',
+  'Concrete',
+  'Concrete and Paving Stone',
+  'Gravel',
+  'Natural',
+  'Paving Stone',
+  'Plastic',
+  'Unknown',
+  'Wood',
+]
+
 export const retainingMaterialOptions = [
   'Blocks / Bricks',
   'Concrete',
@@ -95,6 +110,13 @@ export const roadSurfaceTypeOptions = [
   'Skate Tile',
   'Unknown',
   'Stabilized Gravel',
+]
+
+export const padTypeOptions = [
+  'Pad',
+  'Plaza',
+  'Parking Lot',
+  'Curb Access Ramp',
 ]
 
 export const infraDistressOrder = [
@@ -305,6 +327,144 @@ export function buildBridgeDistressFields(prefix: 'Base Support' | 'Walkway', ma
 
 export const bridgePrimaryDistressFields = buildBridgeDistressFields('Base Support', 'Material', false)
 export const bridgeSecondaryDistressFields = buildBridgeDistressFields('Walkway', 'Walkway and Railing Material', true)
+
+export const deckPrimaryFields: InfraAttributeField[] = [
+  {
+    label: 'Type',
+    options: ['Boat Launch', 'Deck', 'Dock', 'Lookout - Structural', 'Unknown', 'Viewpoint'],
+    required: true,
+  },
+  {
+    label: 'Does it have Structural Fundation ?',
+    options: ['Yes', 'No'],
+    required: true,
+  },
+  {
+    label: 'Material',
+    options: deckMaterialOptions,
+    required: true,
+  },
+  {
+    label: 'TAG NUMBER',
+    kind: 'text',
+    helperText: 'Put "N/A" if not applicable.',
+    required: true,
+  },
+]
+
+export const deckSecondaryFields: InfraAttributeField[] = [
+  {
+    label: 'Railing',
+    options: ['Yes', 'No'],
+    required: true,
+  },
+  {
+    label: 'Railing Material',
+    options: bridgeMaterialOptions,
+    required: true,
+  },
+]
+
+export const deckPrimaryDistressFields: InfraDistressField[] = [
+  {
+    fieldKey: 'Deck Floor: Chipping',
+    label: 'Chipping',
+    materialField: 'Material',
+    materials: ['Brick', 'Concrete', 'Concrete and Paving Stone', 'Paving Stone', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Cracking',
+    label: 'Cracking',
+    materialField: 'Material',
+    materials: ['Asphalt', 'Brick', 'Concrete', 'Concrete and Paving Stone', 'Paving Stone', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Splitting',
+    label: 'Splitting',
+    materialField: 'Material',
+    materials: ['Wood', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Rotting',
+    label: 'Rotting',
+    materialField: 'Material',
+    materials: ['Wood', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Rusting',
+    label: 'Rusting',
+    materialField: 'Material',
+    materials: ['Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Deformation (Bent)',
+    label: 'Deformation (Bent)',
+    materialField: 'Material',
+    materials: ['Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Paint Peeling',
+    label: 'Paint Peeling',
+    materialField: 'Material',
+    materials: ['Wood', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Worn',
+    label: 'Worn',
+    materialField: 'Material',
+    materials: ['Composite', 'Plastic', 'Gravel', 'Natural', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Distortion',
+    label: 'Distortion',
+    materialField: 'Material',
+    materials: ['Composite', 'Plastic', 'Unknown'],
+  },
+  {
+    fieldKey: 'Deck Floor: Loose Connections / Missing Parts',
+    label: 'Loose Connections / Missing Parts',
+    alwaysVisible: true,
+  },
+  {
+    fieldKey: 'Deck Floor: Leaning',
+    label: 'Leaning',
+    alwaysVisible: true,
+  },
+  {
+    fieldKey: 'Deck Floor: Loose Base',
+    label: 'Loose Base',
+    alwaysVisible: true,
+  },
+  {
+    fieldKey: 'Deck Floor: Other Distress',
+    label: 'Other Distress',
+    alwaysVisible: true,
+  },
+]
+
+export const deckSecondaryDistressFields = buildBridgeDistressFields('Walkway', 'Railing Material', false).map((field) => ({
+  ...field,
+  fieldKey: field.fieldKey.replace('Walkway:', 'Deck Railing:'),
+}))
+
+export const padPrimaryFields: InfraAttributeField[] = [
+  {
+    label: 'Type',
+    options: padTypeOptions,
+    required: true,
+  },
+  {
+    label: 'Material',
+    options: roadSurfaceTypeOptions,
+    required: true,
+  },
+  {
+    label: 'Number of Parking Spaces',
+    kind: 'text',
+    helperText: 'Put "N/A" if not applicable.',
+    required: true,
+  },
+]
 
 export const retainingPrimaryFields: InfraAttributeField[] = [
   { label: 'Type', options: ['Wall', 'Gabion Basket', 'Riprap', 'Unknown'], required: true },
@@ -1051,6 +1211,21 @@ export function getMissingInfraMandatoryFields(
     }
   }
 
+  const checkSurfaceDistressFields = () => {
+    checkField('Surface Type or Hazards/Graffiti', 'Surface Type or Hazards/Graffiti')
+
+    const selectedSurface = (assessment['Surface Type or Hazards/Graffiti'] ?? '').trim()
+    if (selectedSurface === 'Asphalt') {
+      checkField('Asphalt Distress Category', 'Asphalt Distress Category')
+    } else if (selectedSurface === 'Concrete') {
+      checkField('Concrete Distress Category', 'Concrete Distress Category')
+    } else if (selectedSurface === 'Gravel/Shale/Crushed Rock') {
+      checkField('Gravel/Shale/Crushed Rock Distress Category', 'Gravel/Shale/Crushed Rock Distress Category')
+    } else if (selectedSurface === 'Paving Stone/Brick') {
+      checkField('Paving Stone/Brick Distress Category', 'Paving Stone/Brick Distress Category')
+    }
+  }
+
   if (type === 'stairs') {
     stairsPrimaryFields.forEach((f) => {
       if (f.required) checkField(f.fieldKey ?? f.label, f.label)
@@ -1069,6 +1244,23 @@ export function getMissingInfraMandatoryFields(
     })
     checkField('Any Distress? (support)', 'Any Distress? (Base Support)')
     checkField('Any Distress? (walkway)', 'Any Distress? (Walkway & Railing)')
+  } else if (type === 'deskRaisedPlatforms') {
+    deckPrimaryFields.forEach((f) => {
+      if (f.required) checkField(f.fieldKey ?? f.label, f.label)
+    })
+    checkField('Any Distress? (floor)', 'Any Distress? (Floor/Structures)')
+    deckSecondaryFields.forEach((f) => {
+      if (f.required) checkField(f.fieldKey ?? f.label, f.label)
+    })
+    checkField('Any Distress? (railing)', 'Any Distress? (Railing)')
+  } else if (type === 'pads') {
+    padPrimaryFields.forEach((f) => {
+      if (f.required) checkField(f.fieldKey ?? f.label, f.label)
+    })
+    checkField('Any Distress?', 'Any Distress?')
+    if ((assessment['Any Distress?'] ?? '').trim() === 'Yes') {
+      checkSurfaceDistressFields()
+    }
   } else if (type === 'retainingStructures') {
     retainingPrimaryFields.forEach((f) => {
       if (f.required) checkField(f.fieldKey ?? f.label, f.label)
@@ -1079,19 +1271,7 @@ export function getMissingInfraMandatoryFields(
     primaryFields.forEach((f) => {
       if (f.required) checkField(f.fieldKey ?? f.label, f.label)
     })
-
-    checkField('Surface Type or Hazards/Graffiti', 'Surface Type or Hazards/Graffiti')
-
-    const selectedSurface = (assessment['Surface Type or Hazards/Graffiti'] ?? '').trim()
-    if (selectedSurface === 'Asphalt') {
-      checkField('Asphalt Distress Category', 'Asphalt Distress Category')
-    } else if (selectedSurface === 'Concrete') {
-      checkField('Concrete Distress Category', 'Concrete Distress Category')
-    } else if (selectedSurface === 'Gravel/Shale/Crushed Rock') {
-      checkField('Gravel/Shale/Crushed Rock Distress Category', 'Gravel/Shale/Crushed Rock Distress Category')
-    } else if (selectedSurface === 'Paving Stone/Brick') {
-      checkField('Paving Stone/Brick Distress Category', 'Paving Stone/Brick Distress Category')
-    }
+    checkSurfaceDistressFields()
   }
 
   checkField('Any Safety Hazards', 'Any Safety Hazards')

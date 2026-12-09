@@ -22,6 +22,10 @@ import {
   curbConditionFields,
   curbDistressFields,
   curbPrimaryFields,
+  deckPrimaryDistressFields,
+  deckPrimaryFields,
+  deckSecondaryDistressFields,
+  deckSecondaryFields,
   getInfraDistressOrder,
   gravelDistressCategoryOptions,
   gravelDrainageFields,
@@ -29,6 +33,7 @@ import {
   gravelSurfaceDeformationFields,
   gravelSurfaceDeformationQuestions,
   infraSeverityOptions,
+  padPrimaryFields,
   pavingBlockDeficiencyFields,
   pavingJointDeficiencyFields,
   pavingStoneDistressCategoryOptions,
@@ -312,27 +317,17 @@ function filterDistressByMaterial(fields: InfraDistressField[], assessment: Reco
     .sort((a, b) => getInfraDistressOrder(a.label) - getInfraDistressOrder(b.label))
 }
 
-export function InfrastructureForm({
-  assetId,
-  assetType,
+function SurfaceDistressSection({
+  title,
   assessment,
   onChange,
-  onSubmit,
-  isSaved,
   validationErrors,
-  validationLabels,
-  showValidationAlert,
-  assetPresenceOptions,
-  safetyHazardOptions,
-  graffitiOptions,
-}: InfrastructureFormProps) {
-  const isPresent = assessment['Asset Present'] === 'Yes'
-
-  const curbPrimaryDistress = filterDistressByMaterial(curbDistressFields, assessment)
-  const bridgeSupportDistress = filterDistressByMaterial(bridgePrimaryDistressFields, assessment)
-  const bridgeWalkwayDistress = filterDistressByMaterial(bridgeSecondaryDistressFields, assessment)
-  const retainingDistress = filterDistressByMaterial(retainingDistressFields, assessment)
-
+}: {
+  title: string
+  assessment: Record<string, string>
+  onChange: (key: string, value: string) => void
+  validationErrors: string[]
+}) {
   const trailDistressSurface = assessment['Surface Type or Hazards/Graffiti'] ?? ''
   const asphaltCategory = assessment['Asphalt Distress Category'] ?? ''
   const showCracking = asphaltCategory === 'Cracking' || asphaltCategory === 'ALL Distress'
@@ -355,6 +350,435 @@ export function InfrastructureForm({
   const showPavingBlocks = pavingCategory === 'Block Deficiencies' || pavingCategory === 'ALL Distress'
   const showPavingSurface = pavingCategory === 'Surface Defects and Deformations' || pavingCategory === 'ALL Distress'
   const showPavingJoints = pavingCategory === 'Joint Deficiencies' || pavingCategory === 'ALL Distress'
+
+  return (
+    <section className="assessment-section component-section">
+      <h2>{title}</h2>
+      <div className="distress-fields">
+        <label className="distress-field">
+          <span>
+            Surface Type or Hazards/Graffiti
+            <span className="required-asterisk">*</span>
+          </span>
+          <span className={`select-wrap${validationErrors.includes('Surface Type or Hazards/Graffiti') ? ' select-wrap--error' : ''}`}>
+            <select
+              value={trailDistressSurface}
+              onChange={(event) => onChange('Surface Type or Hazards/Graffiti', event.target.value)}
+              className={!trailDistressSurface ? 'select--empty' : ''}
+              style={{ color: trailDistressSurface ? '#20342f' : '#9aa79f' }}
+            >
+              <option value="" style={{ color: '#9aa79f' }}>No value</option>
+              {trailDistressSurfaceOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <InfraSelectChevron />
+          </span>
+          {validationErrors.includes('Surface Type or Hazards/Graffiti') && (
+            <span className="field-error-text">Required</span>
+          )}
+        </label>
+
+        {trailDistressSurface === 'Asphalt' && (
+          <label className="distress-field">
+            <span>
+              Asphalt Distress Category
+              <span className="required-asterisk">*</span>
+            </span>
+            <span className={`select-wrap${validationErrors.includes('Asphalt Distress Category') ? ' select-wrap--error' : ''}`}>
+              <select
+                value={asphaltCategory}
+                onChange={(event) => onChange('Asphalt Distress Category', event.target.value)}
+                className={!asphaltCategory ? 'select--empty' : ''}
+                style={{ color: asphaltCategory ? '#20342f' : '#9aa79f' }}
+              >
+                <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                {asphaltDistressCategoryOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <InfraSelectChevron />
+            </span>
+            {validationErrors.includes('Asphalt Distress Category') && (
+              <span className="field-error-text">Required</span>
+            )}
+          </label>
+        )}
+
+        {trailDistressSurface === 'Concrete' && (
+          <label className="distress-field">
+            <span>
+              Concrete Distress Category
+              <span className="required-asterisk">*</span>
+            </span>
+            <span className={`select-wrap${validationErrors.includes('Concrete Distress Category') ? ' select-wrap--error' : ''}`}>
+              <select
+                value={concreteCategory}
+                onChange={(event) => onChange('Concrete Distress Category', event.target.value)}
+                className={!concreteCategory ? 'select--empty' : ''}
+                style={{ color: concreteCategory ? '#20342f' : '#9aa79f' }}
+              >
+                <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                {concreteDistressCategoryOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <InfraSelectChevron />
+            </span>
+            {validationErrors.includes('Concrete Distress Category') && (
+              <span className="field-error-text">Required</span>
+            )}
+          </label>
+        )}
+
+        {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && (
+          <label className="distress-field">
+            <span>
+              Gravel/Shale/Crushed Rock Distress Category
+              <span className="required-asterisk">*</span>
+            </span>
+            <span className={`select-wrap${validationErrors.includes('Gravel/Shale/Crushed Rock Distress Category') ? ' select-wrap--error' : ''}`}>
+              <select
+                value={gravelCategory}
+                onChange={(event) => onChange('Gravel/Shale/Crushed Rock Distress Category', event.target.value)}
+                className={!gravelCategory ? 'select--empty' : ''}
+                style={{ color: gravelCategory ? '#20342f' : '#9aa79f' }}
+              >
+                <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                {gravelDistressCategoryOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <InfraSelectChevron />
+            </span>
+            {validationErrors.includes('Gravel/Shale/Crushed Rock Distress Category') && (
+              <span className="field-error-text">Required</span>
+            )}
+          </label>
+        )}
+
+        {trailDistressSurface === 'Paving Stone/Brick' && (
+          <label className="distress-field">
+            <span>
+              Paving Stone/Brick Distress Category
+              <span className="required-asterisk">*</span>
+            </span>
+            <span className={`select-wrap${validationErrors.includes('Paving Stone/Brick Distress Category') ? ' select-wrap--error' : ''}`}>
+              <select
+                value={pavingCategory}
+                onChange={(event) => onChange('Paving Stone/Brick Distress Category', event.target.value)}
+                className={!pavingCategory ? 'select--empty' : ''}
+                style={{ color: pavingCategory ? '#20342f' : '#9aa79f' }}
+              >
+                <option value="" style={{ color: '#9aa79f' }}>No value</option>
+                {pavingStoneDistressCategoryOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <InfraSelectChevron />
+            </span>
+            {validationErrors.includes('Paving Stone/Brick Distress Category') && (
+              <span className="field-error-text">Required</span>
+            )}
+          </label>
+        )}
+      </div>
+
+      {trailDistressSurface === 'Graffiti/Drainage/Hazard Issues' && (
+        <div className="infra-category-block">
+          <p className="field-helper distress-reminder">
+            Report ALL Trip Hazards as separate point from distress reporting
+          </p>
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={trailHazardGraffitiFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDeformations && (
+        <div className="infra-category-block">
+          {gravelCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Deformations</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={gravelSurfaceDeformationFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={gravelSurfaceDeformationQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDefects && (
+        <div className="infra-category-block">
+          {gravelCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Defects</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={gravelSurfaceDefectFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDrainage && (
+        <div className="infra-category-block">
+          {gravelCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Drainage</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={gravelDrainageFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Paving Stone/Brick' && showPavingBlocks && (
+        <div className="infra-category-block">
+          {pavingCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Block Deficiencies</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={pavingBlockDeficiencyFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Paving Stone/Brick' && showPavingSurface && (
+        <div className="infra-category-block">
+          {pavingCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Defects and Deformations</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={pavingSurfaceDefectDeformationFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={pavingSurfaceDeformationQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Paving Stone/Brick' && showPavingJoints && (
+        <div className="infra-category-block">
+          {pavingCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Joint Deficiencies</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={pavingJointDeficiencyFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Concrete' && showConcreteDeepCracking && (
+        <div className="infra-category-block">
+          {concreteCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Deep Cracking</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={concreteDeepCrackingFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={concreteDeepCrackingQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Concrete' && showConcretePatches && (
+        <div className="infra-category-block">
+          {concreteCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Patches &amp; Spalling</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={concretePatchesSpallingFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Concrete' && showConcreteDefects && (
+        <div className="infra-category-block">
+          {concreteCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Defects/Shallow Cracks</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={concreteSurfaceDefectsFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={concreteSurfaceDefectsQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Concrete' && showConcreteDeformations && (
+        <div className="infra-category-block">
+          {concreteCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Deformations</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={concreteSurfaceDeformationFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Asphalt' && showCracking && (
+        <div className="infra-category-block">
+          {asphaltCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Cracking</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={asphaltCrackingFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={asphaltCrackingQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Asphalt' && showPatches && (
+        <div className="infra-category-block">
+          {asphaltCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Patches &amp; Potholes</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={asphaltPatchesPotholesFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+        </div>
+      )}
+
+      {trailDistressSurface === 'Asphalt' && showDeformations && (
+        <div className="infra-category-block">
+          {asphaltCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Deformations</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={asphaltSurfaceDeformationFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={asphaltSurfaceDeformationQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+
+      {trailDistressSurface === 'Asphalt' && showDefects && (
+        <div className="infra-category-block">
+          {asphaltCategory === 'ALL Distress' && (
+            <h3 className="infra-category-subheading">Surface Defects</h3>
+          )}
+          <div className="distress-fields">
+            <InfraDistressFieldList
+              fields={asphaltSurfaceDefectFields}
+              assessment={assessment}
+              onChange={onChange}
+            />
+          </div>
+          <CollapsibleQuestionBox
+            group={asphaltSurfaceDefectQuestions}
+            assessment={assessment}
+            onChange={onChange}
+          />
+        </div>
+      )}
+    </section>
+  )
+}
+
+export function InfrastructureForm({
+  assetId,
+  assetType,
+  assessment,
+  onChange,
+  onSubmit,
+  isSaved,
+  validationErrors,
+  validationLabels,
+  showValidationAlert,
+  assetPresenceOptions,
+  safetyHazardOptions,
+  graffitiOptions,
+}: InfrastructureFormProps) {
+  const isPresent = assessment['Asset Present'] === 'Yes'
+
+  const curbPrimaryDistress = filterDistressByMaterial(curbDistressFields, assessment)
+  const bridgeSupportDistress = filterDistressByMaterial(bridgePrimaryDistressFields, assessment)
+  const bridgeWalkwayDistress = filterDistressByMaterial(bridgeSecondaryDistressFields, assessment)
+  const deckFloorDistress = filterDistressByMaterial(deckPrimaryDistressFields, assessment)
+  const deckRailingDistress = filterDistressByMaterial(deckSecondaryDistressFields, assessment)
+  const retainingDistress = filterDistressByMaterial(retainingDistressFields, assessment)
 
   const isTrailOrRoad = assetType === 'trails' || assetType === 'roads'
 
@@ -564,6 +988,122 @@ export function InfrastructureForm({
             </>
           )}
 
+          {/* DECKS / RAISED PLATFORMS */}
+          {assetType === 'deskRaisedPlatforms' && (
+            <>
+              <section className="assessment-section component-section">
+                <h2>Primary Characteristics (Floor/Structures)</h2>
+                <div className="distress-fields">
+                  {deckPrimaryFields.map((field) => {
+                    const key = field.fieldKey ?? field.label
+                    return (
+                      <InfraAttributeInput
+                        key={key}
+                        field={field}
+                        value={assessment[key] ?? ''}
+                        onChange={onChange}
+                        hasError={validationErrors.includes(key)}
+                      />
+                    )
+                  })}
+                  <InfraAnyDistressSelect
+                    value={assessment['Any Distress? (floor)'] ?? ''}
+                    onChange={(val) => onChange('Any Distress? (floor)', val)}
+                    hasError={validationErrors.includes('Any Distress? (floor)')}
+                  />
+                </div>
+
+                {assessment['Any Distress? (floor)'] === 'Yes' && (
+                  <section className="assessment-section component-section">
+                    <h2>Primary Distress</h2>
+                    <p className="field-helper distress-reminder">Major Affect Stability or Function.</p>
+                    <div className="distress-fields component-distress-fields">
+                      <InfraDistressFieldList
+                        fields={deckFloorDistress}
+                        assessment={assessment}
+                        onChange={onChange}
+                      />
+                    </div>
+                  </section>
+                )}
+              </section>
+
+              <section className="assessment-section component-section">
+                <h2>Secondary Characteristics (Railing)</h2>
+                <div className="distress-fields">
+                  {deckSecondaryFields.map((field) => {
+                    const key = field.fieldKey ?? field.label
+                    return (
+                      <InfraAttributeInput
+                        key={key}
+                        field={field}
+                        value={assessment[key] ?? ''}
+                        onChange={onChange}
+                        hasError={validationErrors.includes(key)}
+                      />
+                    )
+                  })}
+                  <InfraAnyDistressSelect
+                    value={assessment['Any Distress? (railing)'] ?? ''}
+                    onChange={(val) => onChange('Any Distress? (railing)', val)}
+                    hasError={validationErrors.includes('Any Distress? (railing)')}
+                  />
+                </div>
+
+                {assessment['Any Distress? (railing)'] === 'Yes' && (
+                  <section className="assessment-section component-section">
+                    <h2>Secondary Distress</h2>
+                    <p className="field-helper distress-reminder">Major Affect Stability or Function.</p>
+                    <div className="distress-fields component-distress-fields">
+                      <InfraDistressFieldList
+                        fields={deckRailingDistress}
+                        assessment={assessment}
+                        onChange={onChange}
+                      />
+                    </div>
+                  </section>
+                )}
+              </section>
+            </>
+          )}
+
+          {/* PADS */}
+          {assetType === 'pads' && (
+            <>
+              <section className="assessment-section component-section">
+                <h2>Primary Characteristics</h2>
+                <div className="distress-fields">
+                  {padPrimaryFields.map((field) => {
+                    const key = field.fieldKey ?? field.label
+                    return (
+                      <InfraAttributeInput
+                        key={key}
+                        field={field}
+                        value={assessment[key] ?? ''}
+                        onChange={onChange}
+                        hasError={validationErrors.includes(key)}
+                      />
+                    )
+                  })}
+                  <InfraAnyDistressSelect
+                    value={assessment['Any Distress?'] ?? ''}
+                    onChange={(val) => onChange('Any Distress?', val)}
+                    hasError={validationErrors.includes('Any Distress?')}
+                  />
+                </div>
+              </section>
+
+              {assessment['Any Distress?'] === 'Yes' && (
+                <SurfaceDistressSection
+                  title="Pad Distress"
+                  assessment={assessment}
+                  onChange={onChange}
+                  validationErrors={validationErrors}
+                />
+              )}
+            </>
+          )}
+
           {/* RETAINING STRUCTURES */}
           {assetType === 'retainingStructures' && (
             <section className="assessment-section component-section">
@@ -625,408 +1165,12 @@ export function InfrastructureForm({
                 </div>
               </section>
 
-              <section className="assessment-section component-section">
-                <h2>{assetType === 'trails' ? 'Trail Distress' : 'Road Distress'}</h2>
-                <div className="distress-fields">
-                  <label className="distress-field">
-                    <span>
-                      Surface Type or Hazards/Graffiti
-                      <span className="required-asterisk">*</span>
-                    </span>
-                    <span className={`select-wrap${validationErrors.includes('Surface Type or Hazards/Graffiti') ? ' select-wrap--error' : ''}`}>
-                      <select
-                        value={trailDistressSurface}
-                        onChange={(event) => onChange('Surface Type or Hazards/Graffiti', event.target.value)}
-                        className={!trailDistressSurface ? 'select--empty' : ''}
-                        style={{ color: trailDistressSurface ? '#20342f' : '#9aa79f' }}
-                      >
-                        <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                        {trailDistressSurfaceOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                      <InfraSelectChevron />
-                    </span>
-                    {validationErrors.includes('Surface Type or Hazards/Graffiti') && (
-                      <span className="field-error-text">Required</span>
-                    )}
-                  </label>
-
-                  {trailDistressSurface === 'Asphalt' && (
-                    <label className="distress-field">
-                      <span>
-                        Asphalt Distress Category
-                        <span className="required-asterisk">*</span>
-                      </span>
-                      <span className={`select-wrap${validationErrors.includes('Asphalt Distress Category') ? ' select-wrap--error' : ''}`}>
-                        <select
-                          value={asphaltCategory}
-                          onChange={(event) => onChange('Asphalt Distress Category', event.target.value)}
-                          className={!asphaltCategory ? 'select--empty' : ''}
-                          style={{ color: asphaltCategory ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {asphaltDistressCategoryOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                        <InfraSelectChevron />
-                      </span>
-                      {validationErrors.includes('Asphalt Distress Category') && (
-                        <span className="field-error-text">Required</span>
-                      )}
-                    </label>
-                  )}
-
-                  {trailDistressSurface === 'Concrete' && (
-                    <label className="distress-field">
-                      <span>
-                        Concrete Distress Category
-                        <span className="required-asterisk">*</span>
-                      </span>
-                      <span className={`select-wrap${validationErrors.includes('Concrete Distress Category') ? ' select-wrap--error' : ''}`}>
-                        <select
-                          value={concreteCategory}
-                          onChange={(event) => onChange('Concrete Distress Category', event.target.value)}
-                          className={!concreteCategory ? 'select--empty' : ''}
-                          style={{ color: concreteCategory ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {concreteDistressCategoryOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                        <InfraSelectChevron />
-                      </span>
-                      {validationErrors.includes('Concrete Distress Category') && (
-                        <span className="field-error-text">Required</span>
-                      )}
-                    </label>
-                  )}
-
-                  {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && (
-                    <label className="distress-field">
-                      <span>
-                        Gravel/Shale/Crushed Rock Distress Category
-                        <span className="required-asterisk">*</span>
-                      </span>
-                      <span className={`select-wrap${validationErrors.includes('Gravel/Shale/Crushed Rock Distress Category') ? ' select-wrap--error' : ''}`}>
-                        <select
-                          value={gravelCategory}
-                          onChange={(event) => onChange('Gravel/Shale/Crushed Rock Distress Category', event.target.value)}
-                          className={!gravelCategory ? 'select--empty' : ''}
-                          style={{ color: gravelCategory ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {gravelDistressCategoryOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                        <InfraSelectChevron />
-                      </span>
-                      {validationErrors.includes('Gravel/Shale/Crushed Rock Distress Category') && (
-                        <span className="field-error-text">Required</span>
-                      )}
-                    </label>
-                  )}
-
-                  {trailDistressSurface === 'Paving Stone/Brick' && (
-                    <label className="distress-field">
-                      <span>
-                        Paving Stone/Brick Distress Category
-                        <span className="required-asterisk">*</span>
-                      </span>
-                      <span className={`select-wrap${validationErrors.includes('Paving Stone/Brick Distress Category') ? ' select-wrap--error' : ''}`}>
-                        <select
-                          value={pavingCategory}
-                          onChange={(event) => onChange('Paving Stone/Brick Distress Category', event.target.value)}
-                          className={!pavingCategory ? 'select--empty' : ''}
-                          style={{ color: pavingCategory ? '#20342f' : '#9aa79f' }}
-                        >
-                          <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                          {pavingStoneDistressCategoryOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                        <InfraSelectChevron />
-                      </span>
-                      {validationErrors.includes('Paving Stone/Brick Distress Category') && (
-                        <span className="field-error-text">Required</span>
-                      )}
-                    </label>
-                  )}
-                </div>
-
-                {trailDistressSurface === 'Graffiti/Drainage/Hazard Issues' && (
-                  <div className="infra-category-block">
-                    <p className="field-helper distress-reminder">
-                      Report ALL Trip Hazards as separate point from distress reporting
-                    </p>
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={trailHazardGraffitiFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDeformations && (
-                  <div className="infra-category-block">
-                    {gravelCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Deformations</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={gravelSurfaceDeformationFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={gravelSurfaceDeformationQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDefects && (
-                  <div className="infra-category-block">
-                    {gravelCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Defects</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={gravelSurfaceDefectFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Gravel/Shale/Crushed Rock' && showGravelDrainage && (
-                  <div className="infra-category-block">
-                    {gravelCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Drainage</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={gravelDrainageFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Paving Stone/Brick' && showPavingBlocks && (
-                  <div className="infra-category-block">
-                    {pavingCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Block Deficiencies</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={pavingBlockDeficiencyFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Paving Stone/Brick' && showPavingSurface && (
-                  <div className="infra-category-block">
-                    {pavingCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Defects and Deformations</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={pavingSurfaceDefectDeformationFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={pavingSurfaceDeformationQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Paving Stone/Brick' && showPavingJoints && (
-                  <div className="infra-category-block">
-                    {pavingCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Joint Deficiencies</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={pavingJointDeficiencyFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Concrete' && showConcreteDeepCracking && (
-                  <div className="infra-category-block">
-                    {concreteCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Deep Cracking</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={concreteDeepCrackingFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={concreteDeepCrackingQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Concrete' && showConcretePatches && (
-                  <div className="infra-category-block">
-                    {concreteCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Patches &amp; Spalling</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={concretePatchesSpallingFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Concrete' && showConcreteDefects && (
-                  <div className="infra-category-block">
-                    {concreteCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Defects/Shallow Cracks</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={concreteSurfaceDefectsFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={concreteSurfaceDefectsQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Concrete' && showConcreteDeformations && (
-                  <div className="infra-category-block">
-                    {concreteCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Deformations</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={concreteSurfaceDeformationFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Asphalt' && showCracking && (
-                  <div className="infra-category-block">
-                    {asphaltCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Cracking</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={asphaltCrackingFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={asphaltCrackingQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Asphalt' && showPatches && (
-                  <div className="infra-category-block">
-                    {asphaltCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Patches &amp; Potholes</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={asphaltPatchesPotholesFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Asphalt' && showDeformations && (
-                  <div className="infra-category-block">
-                    {asphaltCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Deformations</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={asphaltSurfaceDeformationFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={asphaltSurfaceDeformationQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-
-                {trailDistressSurface === 'Asphalt' && showDefects && (
-                  <div className="infra-category-block">
-                    {asphaltCategory === 'ALL Distress' && (
-                      <h3 className="infra-category-subheading">Surface Defects</h3>
-                    )}
-                    <div className="distress-fields">
-                      <InfraDistressFieldList
-                        fields={asphaltSurfaceDefectFields}
-                        assessment={assessment}
-                        onChange={onChange}
-                      />
-                    </div>
-                    <CollapsibleQuestionBox
-                      group={asphaltSurfaceDefectQuestions}
-                      assessment={assessment}
-                      onChange={onChange}
-                    />
-                  </div>
-                )}
-              </section>
+              <SurfaceDistressSection
+                title={assetType === 'trails' ? 'Trail Distress' : 'Road Distress'}
+                assessment={assessment}
+                onChange={onChange}
+                validationErrors={validationErrors}
+              />
             </>
           )}
 
