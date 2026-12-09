@@ -741,6 +741,7 @@ type EngineeredLineAsset = {
   coordinates: string
   examplePhoto?: string
   description?: string
+  examples?: AssetExample[]
   shapes: GeometryPoint[][]
 }
 
@@ -805,8 +806,9 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'roads',
     name: 'North Park Access Road',
     coordinates: '53.630740°N 113.556210°W',
-    examplePhoto: '',
-    description: '',
+    examplePhoto: '/assets/examples/roads-example-1.jpg',
+    description:
+      'An asphalt roadway segment showing noticeable surface wear. Interconnected alligator cracking, light spalling, 25–50 mm potholes, and moderate weathering are present, with binder and fine aggregate worn away.',
     shapes: [
       [
         { x: 646, y: 88.3 }, { x: 675.9, y: 78.9 }, { x: 756.8, y: 53.9 }, { x: 835.7, y: 42.2 }, { x: 917.3, y: 46.9 }, { x: 986.9, y: 69.5 }, { x: 1081.8, y: 128.1 },
@@ -818,8 +820,26 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'curbGutter',
     name: 'Parking Lot Curb & Gutter',
     coordinates: '53.630835°N 113.556980°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Curb',
+        photo: '/assets/examples/curbGutter-curb-example.png',
+        description:
+          'A concrete curb and gutter edge meets the roadway at a raised sidewalk. The edge and drainage gutter are intact, with only minimal visible cracking, chipping, or settlement.',
+      },
+      {
+        title: 'Curb and Gutter',
+        photo: '/assets/examples/curbGutter-example-1.jpg',
+        description:
+          'A concrete curb around a raised planting bed holds soil in place rather than meeting a street. Small areas along the top edge are broken or chipped, but the curb still retains the soil securely.',
+      },
+      {
+        title: 'Curb Access Ramp',
+        photo: '/assets/examples/curbGutter-curb-access-ramp.jpg',
+        description:
+          'A concrete curb access ramp provides a smooth transition between the sidewalk and roadway. The surface and raised sides are in good condition, with no cracking, chipping, or vertical trip hazards.',
+      },
+    ],
     shapes: [
       [
         { x: 732.9, y: 215.6 }, { x: 788.6, y: 196.1 }, { x: 857.6, y: 184.4 }, { x: 916.6, y: 65.6 },
@@ -831,8 +851,20 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'trails',
     name: 'Perimeter Multi-Use Trail',
     coordinates: '53.630985°N 113.555890°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Boulevard',
+        photo: '/assets/examples/trails-example-1.jpg',
+        description:
+          'An asphalt trail segment with traffic access. Moderate transverse cracking and interconnected alligator cracking with light spalling are present, along with minor surface weathering as the aggregate begins to wear.',
+      },
+      {
+        title: 'Monolithic',
+        photo: '/assets/examples/trails-monolithic.png',
+        description:
+          'A monolithic concrete sidewalk and rolled curb are poured together beside the roadway. The panels and joints are smooth and level, with no visible cracking, chipping, lifting, or vertical trip hazards.',
+      },
+    ],
     shapes: [
       [
         { x: 592.3, y: 124.2 }, { x: 498.1, y: 96.1 }, { x: 405.9, y: 98.4 }, { x: 344.9, y: 113.3 }, { x: 326.3, y: 133.6 }, { x: 313.7, y: 143 }, { x: 282.6, y: 132.8 }, { x: 237.4, y: 133.6 }, { x: 200.3, y: 175 }, { x: 181.7, y: 228.9 }, { x: 187, y: 290.6 }, { x: 201.6, y: 354.7 }, { x: 224.2, y: 393.8 }, { x: 240.1, y: 419.5 }, { x: 250.1, y: 450 }, { x: 309.1, y: 523.5 }, { x: 349.5, y: 547.7 }, { x: 377.4, y: 571.9 }, { x: 401.3, y: 606.3 }, { x: 475, y: 658 }, { x: 524.6, y: 675 }, { x: 568.4, y: 667.2 }, { x: 590.3, y: 649.2 }, { x: 615.5, y: 602.4 },
@@ -847,8 +879,32 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'bridgesBoardwalks',
     name: 'Pond Channel Footbridge',
     coordinates: '53.630590°N 113.555310°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Major Pedestrian',
+        photo: '/assets/examples/bridgesBoardwalks-major-pedestrian.jpg',
+        description:
+          'A major pedestrian bridge with a stair approach. Update its geometry and primary characteristics; structural bridges are not assessed for condition distresses.',
+      },
+      {
+        title: 'Minor Pedestrian',
+        photo: '/assets/examples/bridgesBoardwalks-example-1.jpg',
+        description:
+          'A minor pedestrian bridge crossing. Update its geometry and primary characteristics without assessing condition distresses.',
+      },
+      {
+        title: 'Boardwalk',
+        photo: '/assets/examples/bridgesBoardwalks-boardwalk.jpg',
+        description:
+          'A wooden walkway without an engineered support system follows steep terrain and connects at the curb. Small areas of decay and weathering are visible on the planks, but the walkway remains intact.',
+      },
+      {
+        title: 'Pseudo Bridge',
+        photo: '/assets/examples/bridgesBoardwalks-pseudo-bridge.jpg',
+        description:
+          'A wooden crossing in a sand-filled playground maintains elevation over a ditch. Some planks are curled and warped by sun exposure, with minor decay along the boards.',
+      },
+    ],
     shapes: [
       [
         { x: 453, y: 235.9 }, { x: 500.8, y: 253.1 }, { x: 544.5, y: 282 }, { x: 575.1, y: 315.6 },
@@ -860,8 +916,32 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'retainingStructures',
     name: 'East Berm Retaining Structure',
     coordinates: '53.630630°N 113.556380°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Wood Wall',
+        photo: '/assets/examples/retainingStructures-wood-wall.jpg',
+        description:
+          'A wooden retaining structure holds back soil below a slope. A lower horizontal base plank has been pushed outward by soil pressure, with minor splitting along the wood planks.',
+      },
+      {
+        title: 'Concrete Wall',
+        photo: '/assets/examples/retainingStructures-example-1.jpg',
+        description:
+          'A concrete retaining wall supports the adjacent grade. Small pieces of concrete have chipped from the wall edges, though its overall stability is unaffected.',
+      },
+      {
+        title: 'Gabion Basket',
+        photo: '/assets/examples/retainingStructures-gabion-basket.jpg',
+        description:
+          'A mesh basket filled with stones retains soil while allowing water to drain. The wire cages and stone fill are secure, with no bulging, rusting, or loose connections observed.',
+      },
+      {
+        title: 'Riprap',
+        photo: '/assets/examples/retainingStructures-riprap.png',
+        description:
+          'Large angular stones retain a sloped embankment and help prevent erosion while allowing water to drain. The stones are seated in place with no washout or displacement observed.',
+      },
+    ],
     shapes: [
       [
         { x: 1239, y: 233.6 }, { x: 1228.4, y: 289.1 }, { x: 1207.8, y: 398.5 }, { x: 1187.2, y: 464.1 }, { x: 1158.1, y: 565.6 }, { x: 1123.6, y: 682.1 },
@@ -873,8 +953,9 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'stairs',
     name: 'South Terrace Stairs',
     coordinates: '53.631140°N 113.556710°W',
-    examplePhoto: '',
-    description: '',
+    examplePhoto: '/assets/examples/stairs-example-1.jpg',
+    description:
+      'Wooden stairs connect a slope along the pathway. The treads and stringers are intact with no structural damage; general graffiti is visible on the wood surfaces.',
     shapes: [
       [
         { x: 660.6, y: 427.4 }, { x: 676.5, y: 459.4 }, { x: 695.1, y: 489.9 },
@@ -886,8 +967,32 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'deskRaisedPlatforms',
     name: 'Pondside Raised Platform',
     coordinates: '53.630615°N 113.555420°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Deck',
+        photo: '/assets/examples/deskRaisedPlatforms-deck.jpg',
+        description:
+          'A floating wooden deck sits along the water. Its decking planks and surrounding framing are in good condition, with no major wear, splitting, or loose boards observed.',
+      },
+      {
+        title: 'View Point',
+        photo: '/assets/examples/deskRaisedPlatforms-example-1.jpg',
+        description:
+          'A wooden viewpoint deck overlooking a pond is enclosed by a black metal railing. The planks show low to moderate wear, minor splitting, and early rotting; the railing has minor surface rust.',
+      },
+      {
+        title: 'Dock',
+        photo: '/assets/examples/deskRaisedPlatforms-dock.png',
+        description:
+          'A wooden dock extends over the water with a black metal railing along its sides and end. The deck boards show minor splitting and localized rotting, and the railing has minor rusting.',
+      },
+      {
+        title: 'Boat Launch',
+        photo: '/assets/examples/deskRaisedPlatforms-boat-launch.jpg',
+        description:
+          'A timber boat launch and trail access structure leads down to a dock. The wood planks show minor splitting and rotting, with a few weeds along the edges and joints.',
+      },
+    ],
     shapes: [
       [
         { x: 543.9, y: 243 }, { x: 553.8, y: 193.8 }, { x: 575.7, y: 211.7 }, { x: 591.6, y: 243 }, { x: 580.4, y: 275.8 },
@@ -899,8 +1004,14 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'openSpaceStructures',
     name: 'Central Park Shelter Structure',
     coordinates: '53.630910°N 113.556150°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Picnic Shelter',
+        photo: '/assets/examples/openSpaceStructures-picnic-shelter.png',
+        description:
+          'Picnic tables sit on paved concrete pads in a grassy, tree-lined park area, with no obvious damage visible in the photo. Update geometry and primary attributes only; condition distresses are not assessed for open-space structures.',
+      },
+    ],
     shapes: [
       [
         { x: 787.3, y: 284.4 }, { x: 816.5, y: 283.6 }, { x: 830.4, y: 314.1 }, { x: 815.2, y: 342.2 }, { x: 790.6, y: 341.4 }, { x: 774.7, y: 313.3 },
@@ -912,8 +1023,32 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'pads',
     name: 'Picnic Area Concrete Pad',
     coordinates: '53.631095°N 113.556490°W',
-    examplePhoto: '',
-    description: '',
+    examples: [
+      {
+        title: 'Pad',
+        photo: '/assets/examples/pads-example-1.jpg',
+        description:
+          'A concrete open-space pad is in good condition, with no visible cracking, chipping, settlement, or trip hazards.',
+      },
+      {
+        title: 'Parking Lot',
+        photo: '/assets/examples/pads-parking-lot.jpg',
+        description:
+          'An asphalt parking lot shows moderate pavement deterioration, including interconnected alligator cracking, light spalling, and potholes 25–50 mm deep. The deterioration does not affect overall stability.',
+      },
+      {
+        title: 'Plaza',
+        photo: '/assets/examples/pads-plaza.jpg',
+        description:
+          'A paved downtown plaza has low-severity edge cracking around its perimeter, without breakup. Non-permanent chalk markings are present and are not counted as graffiti.',
+      },
+      {
+        title: 'Curb Access Ramp',
+        photo: '/assets/examples/curbGutter-curb-access-ramp.jpg',
+        description:
+          'A concrete curb access ramp provides a smooth transition between the sidewalk and roadway. The surface and raised sides are in good condition, with no cracking, chipping, or vertical trip hazards.',
+      },
+    ],
     shapes: [
       [
         { x: 734.9, y: 621.9 }, { x: 784.6, y: 622.7 }, { x: 784.6, y: 659.4 }, { x: 734.9, y: 658.6 },
@@ -921,6 +1056,14 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     ],
   },
 ]
+
+function getEngineeredExamples(asset: EngineeredLineAsset): AssetExample[] {
+  const examples = asset.examples?.filter((example) => example.photo.trim() !== '')
+  if (examples && examples.length > 0) return examples
+  return asset.examplePhoto?.trim()
+    ? [{ photo: asset.examplePhoto, description: asset.description, title: 'Example 1' }]
+    : []
+}
 
 type AssessmentField = {
   label: string
@@ -1737,10 +1880,12 @@ function EngineeredMapGeometries({
   selectedId,
   onSelect,
   savedIds,
+  assessments,
 }: {
   selectedId: string
   onSelect: (asset: EngineeredLineAsset) => void
   savedIds: string[]
+  assessments: Record<string, Record<string, string>>
 }) {
   // Render polygons underneath lines so overlapping line assets remain easy to click
   const orderedAssets = [...defaultEngineeredAssets].sort((a, b) => {
@@ -1783,7 +1928,7 @@ function EngineeredMapGeometries({
         const type = engineeredAssetTypes.find((item) => item.id === asset.type) ?? engineeredAssetTypes[0]
         const isPolygon = type.kind === 'polygon'
         const isSelected = asset.id === selectedId
-        const isCompleted = savedIds.includes(asset.id)
+        const isCompleted = isEngineeredAssetFullyAssessed(asset, savedIds, assessments)
         const ShapeTag = isPolygon ? 'polygon' : 'polyline'
         return (
           <g
@@ -1975,6 +2120,21 @@ function parseAssessmentKey(key: string): { assetId: string; exampleIndex: numbe
   return { assetId: key, exampleIndex: 0 }
 }
 
+function getEngineeredAssessmentKey(assetId: string, exampleIndex = 0): string {
+  const asset = defaultEngineeredAssets.find((item) => item.id === assetId)
+  return getEngineeredExamples(asset ?? defaultEngineeredAssets[0]).length > 1
+    ? `${assetId}__ex${exampleIndex}`
+    : assetId
+}
+
+function parseEngineeredAssessmentKey(key: string): { assetId: string; exampleIndex: number } {
+  const match = key.match(/^(.+)__ex(\d+)$/)
+  if (match) {
+    return { assetId: match[1], exampleIndex: parseInt(match[2], 10) }
+  }
+  return { assetId: key, exampleIndex: 0 }
+}
+
 function isAssetFullyAssessed(
   asset: Asset,
   savedIds: string[],
@@ -1990,6 +2150,26 @@ function isAssetFullyAssessed(
       (val) => val !== undefined && val !== null && String(val).trim() !== ''
     )
     if (!hasConditionEntry) return false
+  }
+  return true
+}
+
+function isEngineeredAssetFullyAssessed(
+  asset: EngineeredLineAsset,
+  savedIds: string[],
+  assessments: Record<string, Record<string, string>>
+): boolean {
+  const examples = getEngineeredExamples(asset)
+  const examplesCount = examples.length > 0 ? examples.length : 1
+  for (let idx = 0; idx < examplesCount; idx++) {
+    const key = getEngineeredAssessmentKey(asset.id, idx)
+    const isSaved = savedIds.includes(key) || (idx === 0 && savedIds.includes(asset.id))
+    if (!isSaved) return false
+    const data = assessments[key] ?? (idx === 0 ? assessments[asset.id] ?? {} : {})
+    const hasAssessmentData = Object.values(data).some(
+      (val) => val !== undefined && val !== null && String(val).trim() !== ''
+    )
+    if (!hasAssessmentData) return false
   }
   return true
 }
@@ -2383,6 +2563,7 @@ function App() {
   }, [savedEngineeredIds])
 
   const [selectedExampleIndex, setSelectedExampleIndex] = useState(0)
+  const [selectedEngineeredExampleIndex, setSelectedEngineeredExampleIndex] = useState(0)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isMagnifierActive, setIsMagnifierActive] = useState(false)
@@ -2407,8 +2588,15 @@ function App() {
 
   const selectedEngineeredAsset = defaultEngineeredAssets.find((asset) => asset.id === selectedEngineeredId) ?? defaultEngineeredAssets[0]
   const selectedEngineeredType = engineeredAssetTypes.find((type) => type.id === selectedEngineeredAsset.type) ?? engineeredAssetTypes[0]
-  const currentEngineeredAssessment = engineeredAssessments[selectedEngineeredAsset.id] ?? {}
-  const isCurrentEngineeredSaved = savedEngineeredIds.includes(selectedEngineeredAsset.id)
+  const currentEngineeredExamples = getEngineeredExamples(selectedEngineeredAsset)
+  const activeEngineeredExample = currentEngineeredExamples[selectedEngineeredExampleIndex] ?? currentEngineeredExamples[0]
+  const activeEngineeredKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
+  const currentEngineeredAssessment = engineeredAssessments[activeEngineeredKey]
+    ?? (selectedEngineeredExampleIndex === 0 ? engineeredAssessments[selectedEngineeredAsset.id] ?? {} : {})
+  const isCurrentEngineeredSaved = savedEngineeredIds.includes(activeEngineeredKey)
+    || (selectedEngineeredExampleIndex === 0 && savedEngineeredIds.includes(selectedEngineeredAsset.id))
+  const activeEngineeredPhotoUrl = activeEngineeredExample?.photo || ''
+  const activeEngineeredDescription = activeEngineeredExample?.description ?? selectedEngineeredAsset.description ?? ''
 
   const currentExamples = selectedAsset.examples && selectedAsset.examples.length > 0
     ? selectedAsset.examples
@@ -2424,6 +2612,13 @@ function App() {
   const activePhotoUrl = activeExample?.photo || ''
   const activeDescription = activeExample?.description ?? selectedAsset.description ?? ''
   const hasPhoto = Boolean(activePhotoUrl)
+  const modalPhotoUrl = activeLayer === 'engineered' ? activeEngineeredPhotoUrl : activePhotoUrl
+  const modalDescription = activeLayer === 'engineered' ? activeEngineeredDescription : activeDescription
+  const modalAssetId = activeLayer === 'engineered' ? selectedEngineeredAsset.id : selectedAsset.id
+  const modalAssetName = activeLayer === 'engineered' ? selectedEngineeredAsset.name : selectedAsset.name
+  const modalExampleTitle = activeLayer === 'engineered'
+    ? activeEngineeredExample?.title
+    : activeExample?.title
   const componentDefinitions = smartFormComponents[selectedAsset.type]
 
   const savedEntries = savedIds.map((key) => {
@@ -2467,15 +2662,27 @@ function App() {
     )
   })
 
-  const savedEngineeredEntries = savedEngineeredIds.map((id) => {
-    const asset = defaultEngineeredAssets.find((a) => a.id === id)
+  const savedEngineeredEntries = savedEngineeredIds.map((key) => {
+    const { assetId, exampleIndex } = parseEngineeredAssessmentKey(key)
+    const asset = defaultEngineeredAssets.find((a) => a.id === assetId)
     if (!asset) return null
     const typeInfo = engineeredAssetTypes.find((t) => t.id === asset.type) ?? engineeredAssetTypes[0]
-    const assessmentData = engineeredAssessments[id] ?? {}
+    const examples = getEngineeredExamples(asset)
+    const example = examples[exampleIndex] ?? examples[0]
+    const assessmentData = engineeredAssessments[key] ?? (exampleIndex === 0 ? engineeredAssessments[asset.id] ?? {} : {})
     const entries = Object.entries(assessmentData).filter(
       ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
     )
-    return { asset, typeInfo, entries }
+    return {
+      key,
+      asset,
+      typeInfo,
+      exampleIndex,
+      example,
+      photoUrl: example?.photo || asset.examplePhoto || '',
+      exampleTitle: examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : '',
+      entries,
+    }
   }).filter((item): item is NonNullable<typeof item> => item !== null)
 
   const isAttachedUtility = selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes'
@@ -2637,13 +2844,15 @@ function App() {
     closeImageModal()
   }
 
-  function chooseEngineeredAsset(asset: EngineeredLineAsset) {
+  function chooseEngineeredAsset(asset: EngineeredLineAsset, exampleIndex = 0) {
     setActiveLayer('engineered')
     setSelectedEngineeredId(asset.id)
+    setSelectedEngineeredExampleIndex(exampleIndex)
     setInfraValidationErrors([])
     setInfraValidationLabels({})
     setShowInfraValidationAlert(false)
     setIsPanelOpen(true)
+    closeImageModal()
   }
 
   useEffect(() => {
@@ -2670,11 +2879,17 @@ function App() {
   }
 
   function updateEngineeredField(name: string, value: string) {
+    const currentKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
     setEngineeredAssessments((current) => ({
       ...current,
-      [selectedEngineeredAsset.id]: { ...(current[selectedEngineeredAsset.id] ?? {}), [name]: value },
+      [currentKey]: {
+        ...(current[currentKey] ?? (selectedEngineeredExampleIndex === 0 ? current[selectedEngineeredAsset.id] ?? {} : {})),
+        [name]: value,
+      },
     }))
-    setSavedEngineeredIds((current) => current.filter((id) => id !== selectedEngineeredAsset.id))
+    setSavedEngineeredIds((current) => current.filter(
+      (key) => key !== currentKey && (selectedEngineeredExampleIndex !== 0 || key !== selectedEngineeredAsset.id)
+    ))
     if (infraValidationErrors.includes(name) && value.trim() !== '') {
       setInfraValidationErrors((prev) => prev.filter((k) => k !== name))
     }
@@ -2714,9 +2929,10 @@ function App() {
     setInfraValidationErrors([])
     setInfraValidationLabels({})
     setShowInfraValidationAlert(false)
+    const currentKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
     setSavedEngineeredIds((current) => [
-      selectedEngineeredAsset.id,
-      ...current.filter((id) => id !== selectedEngineeredAsset.id),
+      currentKey,
+      ...current.filter((key) => key !== currentKey && (selectedEngineeredExampleIndex !== 0 || key !== selectedEngineeredAsset.id)),
     ])
   }
 
@@ -2765,6 +2981,7 @@ function App() {
                 selectedId={selectedEngineeredAsset.id}
                 onSelect={chooseEngineeredAsset}
                 savedIds={savedEngineeredIds}
+                assessments={engineeredAssessments}
               />
             )}
           </div>
@@ -2864,12 +3081,46 @@ function App() {
                   <span className="location-label">SAMPLE LOCATION</span>
                 </div>
 
-                <div className="asset-image-wrap">
-                  {selectedEngineeredAsset.examplePhoto ? (
+                {currentEngineeredExamples.length > 1 && (
+                  <div className="example-tabs" role="tablist" aria-label="Infrastructure examples">
+                    {currentEngineeredExamples.map((example, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        role="tab"
+                        aria-selected={selectedEngineeredExampleIndex === idx}
+                        className={`example-tab${selectedEngineeredExampleIndex === idx ? ' example-tab--active' : ''}`}
+                        onClick={() => {
+                          setSelectedEngineeredExampleIndex(idx)
+                          setInfraValidationErrors([])
+                          setInfraValidationLabels({})
+                          setShowInfraValidationAlert(false)
+                        }}
+                      >
+                        {example.title || `Example ${idx + 1}`}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div
+                  className={`asset-image-wrap${activeEngineeredPhotoUrl ? ' asset-image-wrap--clickable' : ''}`}
+                  onClick={() => activeEngineeredPhotoUrl && setIsImageModalOpen(true)}
+                  role={activeEngineeredPhotoUrl ? 'button' : undefined}
+                  tabIndex={activeEngineeredPhotoUrl ? 0 : undefined}
+                  aria-label={activeEngineeredPhotoUrl ? `Enlarge ${activeEngineeredExample?.title ?? 'example'} inspection photo` : undefined}
+                  onKeyDown={(event) => {
+                    if (activeEngineeredPhotoUrl && (event.key === 'Enter' || event.key === ' ')) {
+                      event.preventDefault()
+                      setIsImageModalOpen(true)
+                    }
+                  }}
+                >
+                  {activeEngineeredPhotoUrl ? (
                     <img
                       className="uploaded-photo"
-                      src={selectedEngineeredAsset.examplePhoto}
-                      alt={`${selectedEngineeredAsset.name} inspection scenario`}
+                      src={activeEngineeredPhotoUrl}
+                      alt={`${selectedEngineeredAsset.name} inspection scenario${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''}`}
                     />
                   ) : (
                     <img
@@ -2879,22 +3130,31 @@ function App() {
                     />
                   )}
                   <span className="image-tag">
-                    {selectedEngineeredAsset.examplePhoto ? 'EXAMPLE PHOTO' : 'SAMPLE IMAGE'}
+                    {activeEngineeredPhotoUrl
+                      ? (activeEngineeredExample?.title ? activeEngineeredExample.title.toUpperCase() : 'EXAMPLE PHOTO')
+                      : 'SAMPLE IMAGE'}
                   </span>
+                  {activeEngineeredPhotoUrl && (
+                    <span className="zoom-hint-badge" aria-hidden="true">
+                      🔍 Click to expand
+                    </span>
+                  )}
                 </div>
                 <p className="image-caption">
-                  {selectedEngineeredAsset.name} · illustrative preview
+                  {activeEngineeredPhotoUrl
+                    ? `${selectedEngineeredAsset.name}${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''} · Click photo to enlarge & inspect`
+                    : `${selectedEngineeredAsset.name} · illustrative preview`}
                 </p>
 
-                <div className="asset-inspection-note">
-                  <div className="inspection-note-header">
-                    <span className="inspection-note-icon" aria-hidden="true">📋</span>
-                    <strong>Field Observation / Physical Inspection</strong>
+                {activeEngineeredDescription && (
+                  <div className="asset-inspection-note">
+                    <div className="inspection-note-header">
+                      <span className="inspection-note-icon" aria-hidden="true">📋</span>
+                      <strong>Field Observation / Physical Inspection</strong>
+                    </div>
+                    <p className="inspection-note-body">{activeEngineeredDescription}</p>
                   </div>
-                  <p className="inspection-note-body">
-                    {selectedEngineeredAsset.description || 'Field observation and physical inspection description to be filled in.'}
-                  </p>
-                </div>
+                )}
 
                 <InfrastructureForm
                   assetId={selectedEngineeredAsset.id}
@@ -3490,12 +3750,12 @@ function App() {
         </aside>
       </section>
 
-      {isImageModalOpen && activePhotoUrl && (
+      {isImageModalOpen && modalPhotoUrl && (
         <div
           className="image-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={`Enlarged inspection view for ${selectedAsset.name}`}
+          aria-label={`Enlarged inspection view for ${modalAssetName}`}
           onClick={(e) => {
             if (e.target === e.currentTarget) closeImageModal()
           }}
@@ -3503,7 +3763,7 @@ function App() {
           <div className="image-modal-dialog">
             <header className="image-modal-header">
               <div className="image-modal-title">
-                <strong>{selectedAsset.id} · {selectedAsset.name}</strong>
+                <strong>{modalAssetId} · {modalAssetName}{modalExampleTitle ? ` · ${modalExampleTitle}` : ''}</strong>
                 <span className="image-modal-type-tag">TRAINING INSPECTION</span>
               </div>
               <div className="image-modal-controls">
@@ -3588,8 +3848,8 @@ function App() {
                   <img
                     ref={modalImgRef}
                     className={`image-modal-img ${zoomLevel > 1 ? 'image-modal-img--zoomed' : ''}`}
-                    src={activePhotoUrl}
-                    alt={`Enlarged view of ${selectedAsset.name}`}
+                    src={modalPhotoUrl}
+                    alt={`Enlarged view of ${modalAssetName}${modalExampleTitle ? ` (${modalExampleTitle})` : ''}`}
                     onClick={() => {
                       if (!isMagnifierActive) {
                         setZoomLevel((z) => (z > 1 ? 1 : 2))
@@ -3603,7 +3863,7 @@ function App() {
                       style={{
                         left: `${lensState.x}px`,
                         top: `${lensState.y}px`,
-                        backgroundImage: `url(${activePhotoUrl})`,
+                        backgroundImage: `url(${modalPhotoUrl})`,
                         backgroundSize: `${lensState.bgWidth}px ${lensState.bgHeight}px`,
                         backgroundPosition: `${lensState.bgX}px ${lensState.bgY}px`,
                       }}
@@ -3613,13 +3873,13 @@ function App() {
               </div>
             </div>
 
-            {activeDescription && (
+            {modalDescription && (
               <footer className="image-modal-footer">
                 <div className="image-modal-footer-header">
                   <span aria-hidden="true">📋</span>
                   <strong>Field Observation / Physical Inspection</strong>
                 </div>
-                <p>{activeDescription}</p>
+                <p>{modalDescription}</p>
               </footer>
             )}
           </div>
@@ -3714,7 +3974,7 @@ function App() {
                 ) : (
                   <div className="inventory-cards-list">
                     {savedEngineeredEntries.map((item) => (
-                      <article className="inventory-card" key={item.asset.id}>
+                      <article className="inventory-card" key={item.key}>
                         <div className="inventory-card-header">
                           <div className="inventory-card-identity">
                             <span
@@ -3727,6 +3987,9 @@ function App() {
                               <div className="inventory-card-title-row">
                                 <strong>{item.asset.id}</strong>
                                 <span className="inventory-card-name">· {item.asset.name}</span>
+                                {item.exampleTitle && (
+                                  <span className="inventory-card-example-tag">{item.exampleTitle}</span>
+                                )}
                                 <span className="inventory-card-type-label">{item.typeInfo.label}</span>
                               </div>
                               <span className="inventory-card-coords">{item.asset.coordinates}</span>
@@ -3738,7 +4001,7 @@ function App() {
                               type="button"
                               className="inventory-card-btn inventory-card-btn--primary"
                               onClick={() => {
-                                chooseEngineeredAsset(item.asset)
+                                chooseEngineeredAsset(item.asset, item.exampleIndex)
                                 setIsInventoryOpen(false)
                               }}
                             >
@@ -3748,10 +4011,11 @@ function App() {
                               type="button"
                               className="inventory-card-btn inventory-card-btn--danger"
                               onClick={() => {
-                                setSavedEngineeredIds((current) => current.filter((id) => id !== item.asset.id))
+                                setSavedEngineeredIds((current) => current.filter((key) => key !== item.key))
                                 setEngineeredAssessments((current) => {
                                   const next = { ...current }
-                                  delete next[item.asset.id]
+                                  delete next[item.key]
+                                  if (item.exampleIndex === 0) delete next[item.asset.id]
                                   return next
                                 })
                               }}
@@ -3761,24 +4025,50 @@ function App() {
                           </div>
                         </div>
 
-                        <div className="inventory-card-content">
-                          {item.entries.length === 0 ? (
-                            <p className="inventory-card-empty-note">
-                              Draft saved without custom form field values.
-                            </p>
-                          ) : (
-                            <div className="inventory-fields-grid">
-                              {item.entries.map(([label, val]) => (
-                                <div
-                                  key={label}
-                                  className={`inventory-field-chip${label === 'Field Notes' ? ' inventory-field-chip--full' : ''}`}
-                                >
-                                  <span className="inventory-field-label">{label}:</span>
-                                  <strong className="inventory-field-value">{val}</strong>
-                                </div>
-                              ))}
+                        <div className="inventory-card-body">
+                          {item.photoUrl && (
+                            <div
+                              className="inventory-card-photo-box"
+                              onClick={() => {
+                                setActiveLayer('engineered')
+                                setSelectedEngineeredId(item.asset.id)
+                                setSelectedEngineeredExampleIndex(item.exampleIndex)
+                                setIsImageModalOpen(true)
+                              }}
+                              role="button"
+                              tabIndex={0}
+                              aria-label={`Inspect photo for ${item.asset.name} ${item.exampleTitle}`}
+                              title="Click to inspect photo in high resolution"
+                            >
+                              <img
+                                src={item.photoUrl}
+                                alt={`${item.asset.name} ${item.exampleTitle}`}
+                                className="inventory-card-thumb"
+                                loading="lazy"
+                              />
+                              <span className="inventory-card-photo-hint">🔍 Enlarge</span>
                             </div>
                           )}
+
+                          <div className="inventory-card-content">
+                            {item.entries.length === 0 ? (
+                              <p className="inventory-card-empty-note">
+                                Draft saved without custom form field values.
+                              </p>
+                            ) : (
+                              <div className="inventory-fields-grid">
+                                {item.entries.map(([label, val]) => (
+                                  <div
+                                    key={label}
+                                    className={`inventory-field-chip${label === 'Field Notes' ? ' inventory-field-chip--full' : ''}`}
+                                  >
+                                    <span className="inventory-field-label">{label}:</span>
+                                    <strong className="inventory-field-value">{val}</strong>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </article>
                     ))}
@@ -3910,7 +4200,7 @@ function App() {
                   </span>
                 ) : (
                   <span>
-                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {savedEngineeredIds.length} of {defaultEngineeredAssets.length} infrastructure assets assessed
+                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedEngineeredIds.map((key) => parseEngineeredAssessmentKey(key).assetId)).size} of {defaultEngineeredAssets.length} infrastructure assets assessed
                   </span>
                 )}
               </div>
