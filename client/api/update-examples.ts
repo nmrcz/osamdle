@@ -127,67 +127,78 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       'Content-Type': 'application/json',
     }
 
-    async function getFileSha(filePath: string): Promise<string | undefined> {
-      const getRes = await fetch(
-        `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${filePath}?ref=${branch}`,
-        { headers }
-      )
-      if (getRes.status === 404) return undefined
-      if (!getRes.ok) {
-        throw new Error(`Failed to check GitHub file ${filePath}: ${getRes.status} ${getRes.statusText}`)
-      }
-      const data = (await getRes.json()) as { sha?: string }
-      return data.sha
-    }
-
-    if (imageFileName && imageContent) {
-      const imagePath = `${basePath}/assets/examples/${imageFileName}`
-      const imageSha = await getFileSha(imagePath)
-
-      const imgPutRes = await fetch(
-        `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${imagePath}`,
+    async function githubRequest<T>(
+      path: string,
+      method = 'GET',
+      payload?: Record<string, unknown>
+    ): Promise<T> {
+      const response = await fetch(
+        `https://api.github.com/repos/${repoOwner}/${repoName}${path}`,
         {
-          method: 'PUT',
+          method,
           headers,
-          body: JSON.stringify({
-            message: `Add example image ${imageFileName}`,
-            content: imageContent,
-            branch,
-            ...(imageSha ? { sha: imageSha } : {}),
-          }),
+          ...(payload ? { body: JSON.stringify(payload) } : {}),
         }
       )
-
-      if (!imgPutRes.ok) {
-        const errText = await imgPutRes.text()
-        return res.status(500).json({ error: `Failed to upload image to GitHub: ${errText}` })
+      if (!response.ok) {
+        const errorBody = await response.text()
+        throw new Error(`GitHub API request failed (${response.status}): ${errorBody}`)
       }
+      return await response.json() as T
     }
 
     const jsonPath = `${basePath}/examples.json`
-    const jsonSha = await getFileSha(jsonPath)
     const encodedJson = Buffer.from(JSON.stringify(examplesPayload, null, 2), 'utf-8').toString('base64')
-
-    const jsonPutRes = await fetch(
-      `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${jsonPath}`,
-      {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify({
-          message: 'Update distress examples via OSAMdle editor',
-          content: encodedJson,
-          branch,
-          ...(jsonSha ? { sha: jsonSha } : {}),
-        }),
-      }
+    const encodedBranch = branch.split('/').map(encodeURIComponent).join('/')
+    const branchRef = await githubRequest<{ object: { sha: string } }>(
+      `/git/ref/heads/${encodedBranch}`
+    )
+    const parentCommit = await githubRequest<{ tree: { sha: string } }>(
+      `/git/commits/${branchRef.object.sha}`
     )
 
-    if (!jsonPutRes.ok) {
-      const errText = await jsonPutRes.text()
-      return res.status(500).json({ error: `Failed to update examples.json on GitHub: ${errText}` })
+    const jsonBlob = await githubRequest<{ sha: string }>('/git/blobs', 'POST', {
+      content: encodedJson,
+      encoding: 'base64',
+    })
+    const treeEntries: {
+      path: string
+      mode: '100644'
+      type: 'blob'
+      sha: string
+    }[] = [
+      { path: jsonPath, mode: '100644', type: 'blob', sha: jsonBlob.sha },
+    ]
+
+    if (imageFileName && imageContent) {
+      const imageBlob = await githubRequest<{ sha: string }>('/git/blobs', 'POST', {
+        content: imageContent,
+        encoding: 'base64',
+      })
+      treeEntries.push({
+        path: `${basePath}/assets/examples/${imageFileName}`,
+        mode: '100644',
+        type: 'blob',
+        sha: imageBlob.sha,
+      })
     }
 
-    return res.status(200).json({ ok: true })
+    const tree = await githubRequest<{ sha: string }>('/git/trees', 'POST', {
+      base_tree: parentCommit.tree.sha,
+      tree: treeEntries,
+    })
+    const commit = await githubRequest<{ sha: string }>('/git/commits', 'POST', {
+      message: 'Update distress examples via OSAMdle editor',
+      tree: tree.sha,
+      parents: [branchRef.object.sha],
+    })
+    await githubRequest(
+      `/git/refs/heads/${encodedBranch}`,
+      'PATCH',
+      { sha: commit.sha }
+    )
+
+    return res.status(200).json({ ok: true, commit: commit.sha })
   } catch (error) {
     return res.status(500).json({
       error: error instanceof Error ? error.message : 'Unexpected server error',
