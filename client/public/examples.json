@@ -2,12 +2,6 @@
   "amenity": {
     "HY-001": [
       {
-        "id": "custom-1797020246544",
-        "title": "Lake",
-        "photo": "/assets/examples/HY-001-custom-1797020246544.jpg",
-        "description": "A nice lake with a great view!"
-      },
-      {
         "title": "Example 1",
         "photo": "/assets/examples/hydroFeaturesPolygon-example-1.jpg",
         "description": "A nice pond with three fountain sprays, all looking in good condition and wildlife seems to enjoy the water!",
