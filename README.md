@@ -32,4 +32,15 @@ npm run lint
 
 ## Deploying to Vercel
 
-This repository is pre-configured with `vercel.json`. You can import the repository directly into Vercel and it will build and deploy automatically.
+Set the Vercel project root directory to `client` so Vercel deploys the app and the API handlers in `client/api`.
+
+Configure these environment variables in the Vercel project:
+
+- `EXAMPLES_ADMIN_PASSWORD`: the private password required to manage examples.
+- `GITHUB_TOKEN`: a GitHub token with Contents write access to this repository.
+- `GITHUB_OWNER`: repository owner.
+- `GITHUB_REPO`: repository name.
+- `GITHUB_BRANCH`: target branch (defaults to `main`).
+- `REPO_BASE_PATH`: path to the public directory in the repository (defaults to `client/public`).
+
+Do not use a `VITE_` prefix for the admin password or GitHub token; Vite exposes prefixed values to browser code. For local testing of the API routes, run `vercel dev` from the `client` directory with the same environment variables configured. `npm run dev` starts Vite only, so API-backed example changes require the Vercel development server.

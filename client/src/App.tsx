@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useState, useRef, type CSSProperties, type FormEvent, type ChangeEvent } from 'react'
 import './App.css'
 import { InfrastructureForm } from './InfrastructureForm'
 import { getMissingInfraMandatoryFields, type EngineeredLineType } from './infrastructureConfig'
@@ -31,6 +31,7 @@ type AssetType =
   | 'sportsFixturesPolygon'
 
 type AssetExample = {
+  id?: string
   photo: string
   description?: string
   title?: string
@@ -802,16 +803,42 @@ const defaultGeometries: MapGeometries = {
 
 const defaultEngineeredAssets: EngineeredLineAsset[] = [
   {
-    id: 'RD-001',
-    type: 'roads',
-    name: 'North Park Access Road',
-    coordinates: '53.630740°N 113.556210°W',
-    examplePhoto: '/assets/examples/roads-example-1.jpg',
+    id: 'BB-001',
+    type: 'bridgesBoardwalks',
+    name: 'Pond Channel Footbridge',
+    coordinates: '53.630590°N 113.555310°W',
+    examplePhoto: '/assets/examples/bridgesBoardwalks-example-1.jpg',
     description:
-      'An asphalt roadway segment showing noticeable surface wear. Interconnected alligator cracking, light spalling, 25–50 mm potholes, and moderate weathering are present, with binder and fine aggregate worn away.',
+      'One of the major pedestrian bridges in Alberta Avenue over 97 Street, which is a busy road. Located at 115 Avenue, this enclosed steel bridge allows residents to safely cross without delaying traffic. The steps are painted red with some minor paint wear and debris on the landings, while the metal framing and chain-link enclosure remain intact.',
+    examples: [
+      {
+        title: 'Major Pedestrian',
+        photo: '/assets/examples/bridgesBoardwalks-example-1.jpg',
+        description:
+          'One of the major pedestrian bridges in Alberta Avenue over 97 Street, which is a busy road. Located at 115 Avenue, this enclosed steel bridge allows residents to safely cross without delaying traffic. The steps are painted red with some minor paint wear and debris on the landings, while the metal framing and chain-link enclosure remain intact.',
+      },
+      {
+        title: 'Minor Pedestrian',
+        photo: '/assets/examples/bridgesBoardwalks-example-2.jpg',
+        description:
+          'A minor pedestrian bridge crossing in Donsdale. As a structural pedestrian bridge, the technician updates the geometry and primary characteristics, with no condition distresses assessed.',
+      },
+      {
+        title: 'Boardwalk',
+        photo: '/assets/examples/bridgesBoardwalks-example-3.jpg',
+        description:
+          'These wooden walkways do not have an engineered support system and help connect a continuous path above steep slanted terrain that meets the curb. There are small amounts of decay and weathering on the wooden walk planks, though the walkway remains intact.',
+      },
+      {
+        title: 'Pseudo Bridge',
+        photo: '/assets/examples/bridgesBoardwalks-example-4.jpg',
+        description:
+          'Pseudo bridges are not necessarily a structural bridge; this wooden one is found in a sand-filled playground and is used to keep elevation across a dip. Some of the wooden planks are curled up and warped by the effect of the sun, with minor decay along the boards.',
+      },
+    ],
     shapes: [
       [
-        { x: 646, y: 88.3 }, { x: 675.9, y: 78.9 }, { x: 756.8, y: 53.9 }, { x: 835.7, y: 42.2 }, { x: 917.3, y: 46.9 }, { x: 986.9, y: 69.5 }, { x: 1081.8, y: 128.1 },
+        { x: 453, y: 235.9 }, { x: 500.8, y: 253.1 }, { x: 544.5, y: 282 }, { x: 575.1, y: 315.6 },
       ],
     ],
   },
@@ -820,24 +847,21 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'curbGutter',
     name: 'Parking Lot Curb & Gutter',
     coordinates: '53.630835°N 113.556980°W',
+    examplePhoto: '/assets/examples/curbGutter-example-1.jpg',
+    description:
+      'A standard concrete curb and gutter edge where a raised sidewalk meets the roadway. The concrete edge and drainage gutter appear intact with small amounts of visible cracking, chipping, or settlement observed.',
     examples: [
       {
         title: 'Curb',
-        photo: '/assets/examples/curbGutter-curb-example.png',
+        photo: '/assets/examples/curbGutter-example-1.jpg',
         description:
-          'A concrete curb and gutter edge meets the roadway at a raised sidewalk. The edge and drainage gutter are intact, with only minimal visible cracking, chipping, or settlement.',
+          'A standard concrete curb and gutter edge where a raised sidewalk meets the roadway. The concrete edge and drainage gutter appear intact with small amounts of visible cracking, chipping, or settlement observed.',
       },
       {
         title: 'Curb and Gutter',
-        photo: '/assets/examples/curbGutter-example-1.jpg',
+        photo: '/assets/examples/curbGutter-example-2.jpg',
         description:
-          'A concrete curb around a raised planting bed holds soil in place rather than meeting a street. Small areas along the top edge are broken or chipped, but the curb still retains the soil securely.',
-      },
-      {
-        title: 'Curb Access Ramp',
-        photo: '/assets/examples/curbGutter-curb-access-ramp.jpg',
-        description:
-          'A concrete curb access ramp provides a smooth transition between the sidewalk and roadway. The surface and raised sides are in good condition, with no cracking, chipping, or vertical trip hazards.',
+          'A concrete curb edge that is used around a raised bed to hold the soil in place rather than meeting a street. Along the top edge of the concrete curb, there are some small bits broken off and chipped away, though it still holds the soil securely.',
       },
     ],
     shapes: [
@@ -847,22 +871,109 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     ],
   },
   {
+    id: 'RS-001',
+    type: 'retainingStructures',
+    name: 'East Berm Retaining Structure',
+    coordinates: '53.630630°N 113.556380°W',
+    examplePhoto: '/assets/examples/retainingStructures-example-1.jpg',
+    description:
+      'A wooden retaining structure built to hold back the soil bed along the slope. One of the lower horizontal base planks is pushed outward and displaced from the soil pressure behind it, and there is minor splitting along the wood planks.',
+    examples: [
+      {
+        title: 'Wall (Wood)',
+        photo: '/assets/examples/retainingStructures-example-1.jpg',
+        description:
+          'A wooden retaining structure built to hold back the soil bed along the slope. One of the lower horizontal base planks is pushed outward and displaced from the soil pressure behind it, and there is minor splitting along the wood planks.',
+      },
+      {
+        title: 'Wall (Concrete)',
+        photo: '/assets/examples/retainingStructures-example-2.jpg',
+        description:
+          'A concrete retaining wall structure in the downtown area supporting the adjacent grade. Small bits of concrete are broken off along the edges of the wall, though its overall stability is unaffected.',
+      },
+      {
+        title: 'Gabion Basket',
+        photo: '/assets/examples/retainingStructures-example-3.jpg',
+        description:
+          'Wire mesh baskets filled with stones that act as a retaining wall to hold the soil back while allowing water to drain through. The wire cages and stone fill are secure with no bulging, rusting, or loose connections observed.',
+      },
+      {
+        title: 'Riprap',
+        photo: '/assets/examples/retainingStructures-example-4.jpg',
+        description:
+          'Large angular stones placed along the sloped embankment to retain soil and prevent erosion while allowing water to drain. The stones are properly seated in place with no washout or displacement observed.',
+      },
+    ],
+    shapes: [
+      [
+        { x: 1239, y: 233.6 }, { x: 1228.4, y: 289.1 }, { x: 1207.8, y: 398.5 }, { x: 1187.2, y: 464.1 }, { x: 1158.1, y: 565.6 }, { x: 1123.6, y: 682.1 },
+      ],
+    ],
+  },
+  {
+    id: 'RD-001',
+    type: 'roads',
+    name: 'North Park Access Road',
+    coordinates: '53.630740°N 113.556210°W',
+    examplePhoto: '/assets/examples/roads-example-1.jpg',
+    description:
+      'An asphalt roadway segment showing noticeable surface wear. There is an interconnected network of alligator cracks with light spalling, potholes between 25 mm and 50 mm deep, and moderate weathering where the binder and fine aggregate have worn away.',
+    examples: [
+      {
+        title: 'Example 1',
+        photo: '/assets/examples/roads-example-1.jpg',
+        description:
+          'An asphalt roadway segment showing noticeable surface wear. There is an interconnected network of alligator cracks with light spalling, potholes between 25 mm and 50 mm deep, and moderate weathering where the binder and fine aggregate have worn away.',
+      },
+    ],
+    shapes: [
+      [
+        { x: 646, y: 88.3 }, { x: 675.9, y: 78.9 }, { x: 756.8, y: 53.9 }, { x: 835.7, y: 42.2 }, { x: 917.3, y: 46.9 }, { x: 986.9, y: 69.5 }, { x: 1081.8, y: 128.1 },
+      ],
+    ],
+  },
+  {
+    id: 'ST-001',
+    type: 'stairs',
+    name: 'South Terrace Stairs',
+    coordinates: '53.631140°N 113.556710°W',
+    examplePhoto: '/assets/examples/stairs-example-1.jpg',
+    description:
+      'A set of wooden stairs connecting the slope along the pathway. The wooden treads and stringers are intact with no structural damage, though general graffiti is visible on the wood surfaces.',
+    examples: [
+      {
+        title: 'Example 1',
+        photo: '/assets/examples/stairs-example-1.jpg',
+        description:
+          'A set of wooden stairs connecting the slope along the pathway. The wooden treads and stringers are intact with no structural damage, though general graffiti is visible on the wood surfaces.',
+      },
+    ],
+    shapes: [
+      [
+        { x: 660.6, y: 427.4 }, { x: 676.5, y: 459.4 }, { x: 695.1, y: 489.9 },
+      ],
+    ],
+  },
+  {
     id: 'TR-001',
     type: 'trails',
     name: 'Perimeter Multi-Use Trail',
     coordinates: '53.630985°N 113.555890°W',
+    examplePhoto: '/assets/examples/trails-example-1.jpg',
+    description:
+      'An asphalt trail segment with traffic access, which is one of the few trails that allows vehicles (alligator cracks typically apply only to roads for traffic). The asphalt shows moderate transverse cracking, interconnected alligator cracking with light spalling, and minor surface weathering where the aggregate has started to wear.',
     examples: [
       {
         title: 'Boulevard',
         photo: '/assets/examples/trails-example-1.jpg',
         description:
-          'An asphalt trail segment with traffic access. Moderate transverse cracking and interconnected alligator cracking with light spalling are present, along with minor surface weathering as the aggregate begins to wear.',
+          'An asphalt trail segment with traffic access, which is one of the few trails that allows vehicles (alligator cracks typically apply only to roads for traffic). The asphalt shows moderate transverse cracking, interconnected alligator cracking with light spalling, and minor surface weathering where the aggregate has started to wear.',
       },
       {
         title: 'Monolithic',
-        photo: '/assets/examples/trails-monolithic.png',
+        photo: '/assets/examples/trails-example-2.jpg',
         description:
-          'A monolithic concrete sidewalk and rolled curb are poured together beside the roadway. The panels and joints are smooth and level, with no visible cracking, chipping, lifting, or vertical trip hazards.',
+          'A monolithic concrete sidewalk and rolled curb that is poured together as a single continuous piece directly beside the roadway, separating the grass boulevard and residential driveway from the asphalt street. The concrete panels and joint seams are smooth, level, and in good condition with no visible cracking, chipping, spalling, or vertical trip hazards observed.',
       },
     ],
     shapes: [
@@ -875,122 +986,37 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     ],
   },
   {
-    id: 'BB-001',
-    type: 'bridgesBoardwalks',
-    name: 'Pond Channel Footbridge',
-    coordinates: '53.630590°N 113.555310°W',
-    examples: [
-      {
-        title: 'Major Pedestrian',
-        photo: '/assets/examples/bridgesBoardwalks-major-pedestrian.jpg',
-        description:
-          'A major pedestrian bridge with a stair approach. Update its geometry and primary characteristics; structural bridges are not assessed for condition distresses.',
-      },
-      {
-        title: 'Minor Pedestrian',
-        photo: '/assets/examples/bridgesBoardwalks-example-1.jpg',
-        description:
-          'A minor pedestrian bridge crossing. Update its geometry and primary characteristics without assessing condition distresses.',
-      },
-      {
-        title: 'Boardwalk',
-        photo: '/assets/examples/bridgesBoardwalks-boardwalk.jpg',
-        description:
-          'A wooden walkway without an engineered support system follows steep terrain and connects at the curb. Small areas of decay and weathering are visible on the planks, but the walkway remains intact.',
-      },
-      {
-        title: 'Pseudo Bridge',
-        photo: '/assets/examples/bridgesBoardwalks-pseudo-bridge.jpg',
-        description:
-          'A wooden crossing in a sand-filled playground maintains elevation over a ditch. Some planks are curled and warped by sun exposure, with minor decay along the boards.',
-      },
-    ],
-    shapes: [
-      [
-        { x: 453, y: 235.9 }, { x: 500.8, y: 253.1 }, { x: 544.5, y: 282 }, { x: 575.1, y: 315.6 },
-      ],
-    ],
-  },
-  {
-    id: 'RS-001',
-    type: 'retainingStructures',
-    name: 'East Berm Retaining Structure',
-    coordinates: '53.630630°N 113.556380°W',
-    examples: [
-      {
-        title: 'Wood Wall',
-        photo: '/assets/examples/retainingStructures-wood-wall.jpg',
-        description:
-          'A wooden retaining structure holds back soil below a slope. A lower horizontal base plank has been pushed outward by soil pressure, with minor splitting along the wood planks.',
-      },
-      {
-        title: 'Concrete Wall',
-        photo: '/assets/examples/retainingStructures-example-1.jpg',
-        description:
-          'A concrete retaining wall supports the adjacent grade. Small pieces of concrete have chipped from the wall edges, though its overall stability is unaffected.',
-      },
-      {
-        title: 'Gabion Basket',
-        photo: '/assets/examples/retainingStructures-gabion-basket.jpg',
-        description:
-          'A mesh basket filled with stones retains soil while allowing water to drain. The wire cages and stone fill are secure, with no bulging, rusting, or loose connections observed.',
-      },
-      {
-        title: 'Riprap',
-        photo: '/assets/examples/retainingStructures-riprap.png',
-        description:
-          'Large angular stones retain a sloped embankment and help prevent erosion while allowing water to drain. The stones are seated in place with no washout or displacement observed.',
-      },
-    ],
-    shapes: [
-      [
-        { x: 1239, y: 233.6 }, { x: 1228.4, y: 289.1 }, { x: 1207.8, y: 398.5 }, { x: 1187.2, y: 464.1 }, { x: 1158.1, y: 565.6 }, { x: 1123.6, y: 682.1 },
-      ],
-    ],
-  },
-  {
-    id: 'ST-001',
-    type: 'stairs',
-    name: 'South Terrace Stairs',
-    coordinates: '53.631140°N 113.556710°W',
-    examplePhoto: '/assets/examples/stairs-example-1.jpg',
-    description:
-      'Wooden stairs connect a slope along the pathway. The treads and stringers are intact with no structural damage; general graffiti is visible on the wood surfaces.',
-    shapes: [
-      [
-        { x: 660.6, y: 427.4 }, { x: 676.5, y: 459.4 }, { x: 695.1, y: 489.9 },
-      ],
-    ],
-  },
-  {
     id: 'DR-001',
     type: 'deskRaisedPlatforms',
     name: 'Pondside Raised Platform',
     coordinates: '53.630615°N 113.555420°W',
+    examplePhoto: '/assets/examples/deskRaisedPlatforms-example-1.jpg',
+    description:
+      'A floating wooden deck located along the water in the River Valley at Rundle. The wooden decking planks and surrounding framing are in good condition with no major wear, splitting, or loose boards observed.',
     examples: [
       {
         title: 'Deck',
-        photo: '/assets/examples/deskRaisedPlatforms-deck.jpg',
+        photo: '/assets/examples/deskRaisedPlatforms-example-1.jpg',
         description:
-          'A floating wooden deck sits along the water. Its decking planks and surrounding framing are in good condition, with no major wear, splitting, or loose boards observed.',
+          'A floating wooden deck located along the water in the River Valley at Rundle. The wooden decking planks and surrounding framing are in good condition with no major wear, splitting, or loose boards observed.',
       },
       {
         title: 'View Point',
-        photo: '/assets/examples/deskRaisedPlatforms-example-1.jpg',
+        photo: '/assets/examples/deskRaisedPlatforms-example-2.jpg',
         description:
-          'A wooden viewpoint deck overlooking a pond is enclosed by a black metal railing. The planks show low to moderate wear, minor splitting, and early rotting; the railing has minor surface rust.',
+          'A wooden viewpoint deck overlooking the pond at Mill Woods Golf Course enclosed by a black metal railing. The wooden deck planks show low wearing with minor splitting and early rotting, while the metal railing has minor surface rusting.',
       },
       {
         title: 'Dock',
-        photo: '/assets/examples/deskRaisedPlatforms-dock.png',
+        photo: '/assets/examples/deskRaisedPlatforms-example-3.jpg',
         description:
-          'A wooden dock extends over the water with a black metal railing along its sides and end. The deck boards show minor splitting and localized rotting, and the railing has minor rusting.',
+          'A wooden dock extending out over the water with a black metal railing along the sides and end. The wooden deck boards show minor splitting and localized rotting from moisture exposure, and the metal railing shows minor rusting.',
       },
       {
         title: 'Boat Launch',
-        photo: '/assets/examples/deskRaisedPlatforms-boat-launch.jpg',
+        photo: '/assets/examples/deskRaisedPlatforms-example-4.jpg',
         description:
-          'A timber boat launch and trail access structure leads down to a dock. The wood planks show minor splitting and rotting, with a few weeds along the edges and joints.',
+          'A timber boat launch and trail access structure leading down to a dock in Chappelle. The wood planks show minor splitting and rotting, with a few weeds encroaching along the edges and joints.',
       },
     ],
     shapes: [
@@ -1004,12 +1030,15 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'openSpaceStructures',
     name: 'Central Park Shelter Structure',
     coordinates: '53.630910°N 113.556150°W',
+    examplePhoto: '/assets/examples/openSpaceStructures-example-1.jpg',
+    description:
+      'Covered and open-air park structures located within open spaces. As open space structures, the technician verifies and updates the geometry and primary attributes without assessing condition distresses.',
     examples: [
       {
         title: 'Picnic Shelter',
-        photo: '/assets/examples/openSpaceStructures-picnic-shelter.png',
+        photo: '/assets/examples/openSpaceStructures-example-1.jpg',
         description:
-          'Picnic tables sit on paved concrete pads in a grassy, tree-lined park area, with no obvious damage visible in the photo. Update geometry and primary attributes only; condition distresses are not assessed for open-space structures.',
+          'Covered and open-air park structures located within open spaces. As open space structures, the technician verifies and updates the geometry and primary attributes without assessing condition distresses.',
       },
     ],
     shapes: [
@@ -1023,30 +1052,33 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     type: 'pads',
     name: 'Picnic Area Concrete Pad',
     coordinates: '53.631095°N 113.556490°W',
+    examplePhoto: '/assets/examples/pads-example-1.jpg',
+    description:
+      'A concrete open space pad surface in good condition with no visible cracking, chipping, settlement, or trip hazards observed.',
     examples: [
       {
         title: 'Pad',
         photo: '/assets/examples/pads-example-1.jpg',
         description:
-          'A concrete open-space pad is in good condition, with no visible cracking, chipping, settlement, or trip hazards.',
+          'A concrete open space pad surface in good condition with no visible cracking, chipping, settlement, or trip hazards observed.',
       },
       {
         title: 'Parking Lot',
-        photo: '/assets/examples/pads-parking-lot.jpg',
+        photo: '/assets/examples/pads-example-2.jpg',
         description:
-          'An asphalt parking lot shows moderate pavement deterioration, including interconnected alligator cracking, light spalling, and potholes 25–50 mm deep. The deterioration does not affect overall stability.',
+          'An asphalt parking lot surface showing moderate pavement deterioration. There is an interconnected network of alligator cracking with light spalling and potholes 25 mm to 50 mm deep across the asphalt, though it does not affect overall stability.',
       },
       {
         title: 'Plaza',
-        photo: '/assets/examples/pads-plaza.jpg',
+        photo: '/assets/examples/pads-example-3.jpg',
         description:
-          'A paved downtown plaza has low-severity edge cracking around its perimeter, without breakup. Non-permanent chalk markings are present and are not counted as graffiti.',
+          'A paved downtown plaza area with low-severity edge cracking along the pavement perimeter where minor cracks are forming without breakup. Non-permanent chalk markings are visible on the surface and are not counted as graffiti.',
       },
       {
         title: 'Curb Access Ramp',
-        photo: '/assets/examples/curbGutter-curb-access-ramp.jpg',
+        photo: '/assets/examples/pads-example-4.jpg',
         description:
-          'A concrete curb access ramp provides a smooth transition between the sidewalk and roadway. The surface and raised sides are in good condition, with no cracking, chipping, or vertical trip hazards.',
+          'A concrete curb access ramp providing a smooth transition between the sidewalk and roadway. The concrete surface and flared sides are in good condition with no cracking, chipping, or vertical trip hazards observed.',
       },
     ],
     shapes: [
@@ -1056,14 +1088,6 @@ const defaultEngineeredAssets: EngineeredLineAsset[] = [
     ],
   },
 ]
-
-function getEngineeredExamples(asset: EngineeredLineAsset): AssetExample[] {
-  const examples = asset.examples?.filter((example) => example.photo.trim() !== '')
-  if (examples && examples.length > 0) return examples
-  return asset.examplePhoto?.trim()
-    ? [{ photo: asset.examplePhoto, description: asset.description, title: 'Example 1' }]
-    : []
-}
 
 type AssessmentField = {
   label: string
@@ -1821,16 +1845,79 @@ const poleSportsDistressOrder = ['Netting Damage', 'Structure Damage', 'Loose Co
 const signStructureOptions = ['U Channel', 'Post', 'Other', 'Unknown']
 const secondarySportsFixtureTypes = ['Backstop', 'Backstop with Canopy', 'Teaching Station']
 
+function getInitialExamples(asset: {
+  id: string
+  examplePhoto?: string
+  description?: string
+  examples?: AssetExample[]
+}): AssetExample[] {
+  if (asset.examples) {
+    return asset.examples.map((ex, i) => ({
+      ...ex,
+      id: ex.id ?? `${asset.id}-default-${i}`,
+    }))
+  }
+  if (asset.examplePhoto) {
+    return [
+      {
+        id: `${asset.id}-default-0`,
+        photo: asset.examplePhoto,
+        description: asset.description ?? '',
+        title: 'Example 1',
+      },
+    ]
+  }
+  return []
+}
+
+function getAssessmentKey(assetId: string, exampleIndex = 0, totalExamples = 1): string {
+  if (totalExamples > 1 || exampleIndex > 0) {
+    return `${assetId}__ex${exampleIndex}`
+  }
+  return assetId
+}
+
+function parseAssessmentKey(key: string): { assetId: string; exampleIndex: number } {
+  const match = key.match(/^(.+)__ex(\d+)$/)
+  if (match) {
+    return { assetId: match[1], exampleIndex: parseInt(match[2], 10) }
+  }
+  return { assetId: key, exampleIndex: 0 }
+}
+
+function isAssetFullyAssessed(
+  asset: { id: string; examplePhoto?: string; description?: string; examples?: AssetExample[] },
+  savedIds: string[],
+  assessments: Record<string, Record<string, string>>,
+  customExamplesMap?: Record<string, AssetExample[]>
+): boolean {
+  const examples = customExamplesMap?.[asset.id] ?? getInitialExamples(asset)
+  const examplesCount = examples.length > 0 ? examples.length : 1
+  for (let idx = 0; idx < examplesCount; idx++) {
+    const key = getAssessmentKey(asset.id, idx, examplesCount)
+    const isSaved = savedIds.includes(key) || (idx === 0 && savedIds.includes(asset.id))
+    if (!isSaved) return false
+    const data = assessments[key] ?? (idx === 0 ? assessments[asset.id] ?? {} : {})
+    const hasConditionEntry = Object.values(data).some(
+      (val) => val !== undefined && val !== null && String(val).trim() !== ''
+    )
+    if (!hasConditionEntry) return false
+  }
+  return true
+}
+
 function MapAssetGeometries({
   selectedAsset,
   onSelect,
   savedIds,
   assessments,
+  customExamplesMap,
 }: {
   selectedAsset: Asset
   onSelect: (asset: Asset) => void
   savedIds: string[]
   assessments: Record<string, Record<string, string>>
+  customExamplesMap: Record<string, AssetExample[]>
 }) {
   return (
     <svg
@@ -1844,7 +1931,7 @@ function MapAssetGeometries({
         if (!geometry) return null
         const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
         const isSelected = asset.id === selectedAsset.id
-        const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
+        const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments, customExamplesMap)
         return (
           <g
             className={`map-geometry map-geometry--${geometry.kind} map-geometry--${asset.type}${isSelected ? ' map-geometry--selected' : ''}${isCompleted ? ' map-geometry--completed' : ''}`}
@@ -1881,13 +1968,14 @@ function EngineeredMapGeometries({
   onSelect,
   savedIds,
   assessments,
+  customExamplesMap,
 }: {
   selectedId: string
   onSelect: (asset: EngineeredLineAsset) => void
   savedIds: string[]
   assessments: Record<string, Record<string, string>>
+  customExamplesMap: Record<string, AssetExample[]>
 }) {
-  // Render polygons underneath lines so overlapping line assets remain easy to click
   const orderedAssets = [...defaultEngineeredAssets].sort((a, b) => {
     const aKind = engineeredAssetTypes.find((item) => item.id === a.type)?.kind ?? 'line'
     const bKind = engineeredAssetTypes.find((item) => item.id === b.type)?.kind ?? 'line'
@@ -1928,7 +2016,7 @@ function EngineeredMapGeometries({
         const type = engineeredAssetTypes.find((item) => item.id === asset.type) ?? engineeredAssetTypes[0]
         const isPolygon = type.kind === 'polygon'
         const isSelected = asset.id === selectedId
-        const isCompleted = isEngineeredAssetFullyAssessed(asset, savedIds, assessments)
+        const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments, customExamplesMap)
         const ShapeTag = isPolygon ? 'polygon' : 'polyline'
         return (
           <g
@@ -1981,13 +2069,6 @@ function EngineeredMapGeometries({
       })}
     </svg>
   )
-}
-
-function AssetIllustration({ type }: { type: AssetType }) {
-  const assetType = assetTypes.find((item) => item.id === type)
-  if (!assetType) throw new Error(`Unknown asset type: ${type}`)
-
-  return <img className="asset-illustration" src={assetType.icon} alt={`${assetType.label} icon`} />
 }
 
 function SelectChevron() {
@@ -2101,77 +2182,6 @@ function AnyDistressField({
       {hasError && <span className="field-error-text">Required</span>}
     </label>
   )
-}
-
-function getAssessmentKey(assetId: string, exampleIndex = 0): string {
-  const asset = demoAssets.find((a) => a.id === assetId)
-  const numExamples = asset?.examples?.length ?? (asset?.examplePhoto ? 1 : 0)
-  if (numExamples > 1) {
-    return `${assetId}__ex${exampleIndex}`
-  }
-  return assetId
-}
-
-function parseAssessmentKey(key: string): { assetId: string; exampleIndex: number } {
-  const match = key.match(/^(.+)__ex(\d+)$/)
-  if (match) {
-    return { assetId: match[1], exampleIndex: parseInt(match[2], 10) }
-  }
-  return { assetId: key, exampleIndex: 0 }
-}
-
-function getEngineeredAssessmentKey(assetId: string, exampleIndex = 0): string {
-  const asset = defaultEngineeredAssets.find((item) => item.id === assetId)
-  return getEngineeredExamples(asset ?? defaultEngineeredAssets[0]).length > 1
-    ? `${assetId}__ex${exampleIndex}`
-    : assetId
-}
-
-function parseEngineeredAssessmentKey(key: string): { assetId: string; exampleIndex: number } {
-  const match = key.match(/^(.+)__ex(\d+)$/)
-  if (match) {
-    return { assetId: match[1], exampleIndex: parseInt(match[2], 10) }
-  }
-  return { assetId: key, exampleIndex: 0 }
-}
-
-function isAssetFullyAssessed(
-  asset: Asset,
-  savedIds: string[],
-  assessments: Record<string, Record<string, string>>
-): boolean {
-  const examplesCount = asset.examples && asset.examples.length > 0 ? asset.examples.length : 1
-  for (let idx = 0; idx < examplesCount; idx++) {
-    const key = getAssessmentKey(asset.id, idx)
-    const isSaved = savedIds.includes(key) || (idx === 0 && savedIds.includes(asset.id))
-    if (!isSaved) return false
-    const data = assessments[key] ?? (idx === 0 ? assessments[asset.id] ?? {} : {})
-    const hasConditionEntry = Object.values(data).some(
-      (val) => val !== undefined && val !== null && String(val).trim() !== ''
-    )
-    if (!hasConditionEntry) return false
-  }
-  return true
-}
-
-function isEngineeredAssetFullyAssessed(
-  asset: EngineeredLineAsset,
-  savedIds: string[],
-  assessments: Record<string, Record<string, string>>
-): boolean {
-  const examples = getEngineeredExamples(asset)
-  const examplesCount = examples.length > 0 ? examples.length : 1
-  for (let idx = 0; idx < examplesCount; idx++) {
-    const key = getEngineeredAssessmentKey(asset.id, idx)
-    const isSaved = savedIds.includes(key) || (idx === 0 && savedIds.includes(asset.id))
-    if (!isSaved) return false
-    const data = assessments[key] ?? (idx === 0 ? assessments[asset.id] ?? {} : {})
-    const hasAssessmentData = Object.values(data).some(
-      (val) => val !== undefined && val !== null && String(val).trim() !== ''
-    )
-    if (!hasAssessmentData) return false
-  }
-  return true
 }
 
 const requiredFieldsByAssetType: Record<AssetType, string[]> = {
@@ -2478,20 +2488,51 @@ function getMissingMandatoryFields(
 }
 
 type LayerType = 'amenity' | 'engineered'
+type ExampleModalMode = 'add' | 'edit' | 'remove' | null
 
 const STORAGE_KEY_AMENITY_ASSESSMENTS = 'osamdle_amenity_assessments_v1'
 const STORAGE_KEY_AMENITY_SAVED_IDS = 'osamdle_amenity_saved_ids_v1'
 const STORAGE_KEY_ENGINEERED_ASSESSMENTS = 'osamdle_engineered_assessments_v1'
 const STORAGE_KEY_ENGINEERED_SAVED_IDS = 'osamdle_engineered_saved_ids_v1'
+const STORAGE_KEY_AMENITY_EXAMPLES = 'osamdle_amenity_examples_v1'
+const STORAGE_KEY_ENGINEERED_EXAMPLES = 'osamdle_engineered_examples_v1'
 const STORAGE_KEY_LEGACY_ASSESSMENTS = 'osamdle_assessments_v1'
 const STORAGE_KEY_LEGACY_SAVED_IDS = 'osamdle_saved_ids_v1'
 
 function App() {
   const [selectedId, setSelectedId] = useState('SI-001')
-  const [selectedEngineeredId, setSelectedEngineeredId] = useState('RD-001')
+  const [selectedEngineeredId, setSelectedEngineeredId] = useState('BB-001')
+  const [selectedEngineeredExampleIndex, setSelectedEngineeredExampleIndex] = useState(0)
   const [isPanelOpen, setIsPanelOpen] = useState(true)
   const [activeLayer, setActiveLayer] = useState<LayerType>('amenity')
   const [inventoryModalLayer, setInventoryModalLayer] = useState<LayerType>('amenity')
+
+  // Password gate & GitHub sync state
+  const [adminPassword, setAdminPassword] = useState('')
+  const [isExamplesUnlocked, setIsExamplesUnlocked] = useState(false)
+  const [pendingAdminView, setPendingAdminView] = useState<boolean | null>(null)
+  const [passwordInput, setPasswordInput] = useState('')
+  const [passwordError, setPasswordError] = useState('')
+  const [isVerifyingPassword, setIsVerifyingPassword] = useState(false)
+  const [isSyncingGitHub, setIsSyncingGitHub] = useState(false)
+
+  const [amenityExamplesMap, setAmenityExamplesMap] = useState<Record<string, AssetExample[]>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_AMENITY_EXAMPLES)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  const [engineeredExamplesMap, setEngineeredExamplesMap] = useState<Record<string, AssetExample[]>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_ENGINEERED_EXAMPLES)
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
 
   const [assessments, setAssessments] = useState<Record<string, Record<string, string>>>(() => {
     try {
@@ -2530,6 +2571,48 @@ function App() {
   const [isInventoryOpen, setIsInventoryOpen] = useState(false)
   const [inventorySearch, setInventorySearch] = useState('')
 
+  // Add / Edit / Remove Example Modal state
+  const [exampleModalMode, setExampleModalMode] = useState<ExampleModalMode>(null)
+  const [exampleFormTitle, setExampleFormTitle] = useState('')
+  const [exampleFormDescription, setExampleFormDescription] = useState('')
+  const [exampleFormPhoto, setExampleFormPhoto] = useState('')
+  const [exampleFormError, setExampleFormError] = useState('')
+  const [exampleConfirmText, setExampleConfirmText] = useState('')
+
+  // Fetch synced examples.json from repo on load
+  useEffect(() => {
+    fetch('/examples.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return
+        if (data.amenity && Object.keys(data.amenity).length > 0) {
+          setAmenityExamplesMap(data.amenity)
+        }
+        if (data.engineered && Object.keys(data.engineered).length > 0) {
+          setEngineeredExamplesMap(data.engineered)
+        }
+      })
+      .catch(() => {
+        // Fallback to localStorage / hardcoded defaults
+      })
+  }, [])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_AMENITY_EXAMPLES, JSON.stringify(amenityExamplesMap))
+    } catch (err) {
+      console.error('Failed to save amenity examples to localStorage', err)
+    }
+  }, [amenityExamplesMap])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_ENGINEERED_EXAMPLES, JSON.stringify(engineeredExamplesMap))
+    } catch (err) {
+      console.error('Failed to save engineered examples to localStorage', err)
+    }
+  }, [engineeredExamplesMap])
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_AMENITY_ASSESSMENTS, JSON.stringify(assessments))
@@ -2563,7 +2646,6 @@ function App() {
   }, [savedEngineeredIds])
 
   const [selectedExampleIndex, setSelectedExampleIndex] = useState(0)
-  const [selectedEngineeredExampleIndex, setSelectedEngineeredExampleIndex] = useState(0)
   const [isImageModalOpen, setIsImageModalOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isMagnifierActive, setIsMagnifierActive] = useState(false)
@@ -2588,52 +2670,52 @@ function App() {
 
   const selectedEngineeredAsset = defaultEngineeredAssets.find((asset) => asset.id === selectedEngineeredId) ?? defaultEngineeredAssets[0]
   const selectedEngineeredType = engineeredAssetTypes.find((type) => type.id === selectedEngineeredAsset.type) ?? engineeredAssetTypes[0]
-  const currentEngineeredExamples = getEngineeredExamples(selectedEngineeredAsset)
-  const activeEngineeredExample = currentEngineeredExamples[selectedEngineeredExampleIndex] ?? currentEngineeredExamples[0]
-  const activeEngineeredKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
-  const currentEngineeredAssessment = engineeredAssessments[activeEngineeredKey]
-    ?? (selectedEngineeredExampleIndex === 0 ? engineeredAssessments[selectedEngineeredAsset.id] ?? {} : {})
-  const isCurrentEngineeredSaved = savedEngineeredIds.includes(activeEngineeredKey)
-    || (selectedEngineeredExampleIndex === 0 && savedEngineeredIds.includes(selectedEngineeredAsset.id))
+
+  const currentEngineeredExamples = engineeredExamplesMap[selectedEngineeredAsset.id] ?? getInitialExamples(selectedEngineeredAsset)
+  const safeEngineeredExampleIndex = Math.min(selectedEngineeredExampleIndex, Math.max(0, currentEngineeredExamples.length - 1))
+
+  const activeEngineeredKey = getAssessmentKey(selectedEngineeredAsset.id, safeEngineeredExampleIndex, currentEngineeredExamples.length)
+  const currentEngineeredAssessment =
+    engineeredAssessments[activeEngineeredKey] ??
+    (safeEngineeredExampleIndex === 0 ? (engineeredAssessments[selectedEngineeredAsset.id] ?? {}) : {})
+  const isCurrentEngineeredSaved =
+    savedEngineeredIds.includes(activeEngineeredKey) ||
+    (safeEngineeredExampleIndex === 0 && savedEngineeredIds.includes(selectedEngineeredAsset.id))
+
+  const activeEngineeredExample = currentEngineeredExamples[safeEngineeredExampleIndex] ?? currentEngineeredExamples[0]
   const activeEngineeredPhotoUrl = activeEngineeredExample?.photo || ''
-  const activeEngineeredDescription = activeEngineeredExample?.description ?? selectedEngineeredAsset.description ?? ''
+  const activeEngineeredDescription = activeEngineeredExample?.description ?? ''
+  const hasEngineeredPhoto = Boolean(activeEngineeredPhotoUrl)
 
-  const currentExamples = selectedAsset.examples && selectedAsset.examples.length > 0
-    ? selectedAsset.examples
-    : selectedAsset.examplePhoto
-      ? [{ photo: selectedAsset.examplePhoto, description: selectedAsset.description, title: 'Example 1' }]
-      : []
+  const currentExamples = amenityExamplesMap[selectedAsset.id] ?? getInitialExamples(selectedAsset)
+  const safeExampleIndex = Math.min(selectedExampleIndex, Math.max(0, currentExamples.length - 1))
 
-  const activeKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
-  const assetAssessment = assessments[activeKey] ?? (selectedExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
-  const isCurrentSaved = savedIds.includes(activeKey) || (selectedExampleIndex === 0 && savedIds.includes(selectedAsset.id))
+  const activeKey = getAssessmentKey(selectedAsset.id, safeExampleIndex, currentExamples.length)
+  const assetAssessment = assessments[activeKey] ?? (safeExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
+  const isCurrentSaved = savedIds.includes(activeKey) || (safeExampleIndex === 0 && savedIds.includes(selectedAsset.id))
 
-  const activeExample = currentExamples[selectedExampleIndex] ?? currentExamples[0]
+  const activeExample = currentExamples[safeExampleIndex] ?? currentExamples[0]
   const activePhotoUrl = activeExample?.photo || ''
-  const activeDescription = activeExample?.description ?? selectedAsset.description ?? ''
+  const activeDescription = activeExample?.description ?? ''
   const hasPhoto = Boolean(activePhotoUrl)
-  const modalPhotoUrl = activeLayer === 'engineered' ? activeEngineeredPhotoUrl : activePhotoUrl
-  const modalDescription = activeLayer === 'engineered' ? activeEngineeredDescription : activeDescription
-  const modalAssetId = activeLayer === 'engineered' ? selectedEngineeredAsset.id : selectedAsset.id
-  const modalAssetName = activeLayer === 'engineered' ? selectedEngineeredAsset.name : selectedAsset.name
-  const modalExampleTitle = activeLayer === 'engineered'
-    ? activeEngineeredExample?.title
-    : activeExample?.title
   const componentDefinitions = smartFormComponents[selectedAsset.type]
+
+  const modalAssetId = activeLayer === 'amenity' ? selectedAsset.id : selectedEngineeredAsset.id
+  const modalAssetName = activeLayer === 'amenity'
+    ? (activeExample?.title ? `${selectedAsset.name} (${activeExample.title})` : selectedAsset.name)
+    : (activeEngineeredExample?.title ? `${selectedEngineeredAsset.name} (${activeEngineeredExample.title})` : selectedEngineeredAsset.name)
+  const modalPhotoUrl = activeLayer === 'amenity' ? activePhotoUrl : activeEngineeredPhotoUrl
+  const modalDescription = activeLayer === 'amenity' ? activeDescription : activeEngineeredDescription
 
   const savedEntries = savedIds.map((key) => {
     const { assetId, exampleIndex } = parseAssessmentKey(key)
     const asset = demoAssets.find((a) => a.id === assetId)
     if (!asset) return null
     const typeInfo = assetTypes.find((t) => t.id === asset.type) ?? assetTypes[0]
-    const examples = asset.examples && asset.examples.length > 0
-      ? asset.examples
-      : asset.examplePhoto
-        ? [{ photo: asset.examplePhoto, description: asset.description, title: 'Example 1' }]
-        : []
+    const examples = amenityExamplesMap[asset.id] ?? getInitialExamples(asset)
     const example = examples[exampleIndex] ?? examples[0]
     const photoUrl = example?.photo || asset.examplePhoto || ''
-    const exampleTitle = examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : ''
+    const exampleTitle = examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : (example?.title ?? '')
     const assessmentData = assessments[key] ?? (exampleIndex === 0 ? (assessments[asset.id] ?? {}) : {})
     const entries = Object.entries(assessmentData).filter(
       ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
@@ -2663,26 +2745,19 @@ function App() {
   })
 
   const savedEngineeredEntries = savedEngineeredIds.map((key) => {
-    const { assetId, exampleIndex } = parseEngineeredAssessmentKey(key)
+    const { assetId, exampleIndex } = parseAssessmentKey(key)
     const asset = defaultEngineeredAssets.find((a) => a.id === assetId)
     if (!asset) return null
     const typeInfo = engineeredAssetTypes.find((t) => t.id === asset.type) ?? engineeredAssetTypes[0]
-    const examples = getEngineeredExamples(asset)
+    const examples = engineeredExamplesMap[asset.id] ?? getInitialExamples(asset)
     const example = examples[exampleIndex] ?? examples[0]
-    const assessmentData = engineeredAssessments[key] ?? (exampleIndex === 0 ? engineeredAssessments[asset.id] ?? {} : {})
+    const photoUrl = example?.photo || asset.examplePhoto || ''
+    const exampleTitle = examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : (example?.title ?? '')
+    const assessmentData = engineeredAssessments[key] ?? (exampleIndex === 0 ? (engineeredAssessments[asset.id] ?? {}) : {})
     const entries = Object.entries(assessmentData).filter(
       ([, val]) => val !== undefined && val !== null && String(val).trim() !== ''
     )
-    return {
-      key,
-      asset,
-      typeInfo,
-      exampleIndex,
-      example,
-      photoUrl: example?.photo || asset.examplePhoto || '',
-      exampleTitle: examples.length > 1 ? (example?.title || `Example ${exampleIndex + 1}`) : '',
-      entries,
-    }
+    return { key, asset, typeInfo, exampleIndex, photoUrl, exampleTitle, entries }
   }).filter((item): item is NonNullable<typeof item> => item !== null)
 
   const isAttachedUtility = selectedAsset.type === 'utilityPoint' && assetAssessment['Is Attached to building?'] === 'Yes'
@@ -2799,6 +2874,386 @@ function App() {
     setLensState({ x: 0, y: 0, bgWidth: 0, bgHeight: 0, bgX: 0, bgY: 0, visible: false })
   }
 
+  function closeExampleModal() {
+    setExampleModalMode(null)
+    setExampleFormTitle('')
+    setExampleFormDescription('')
+    setExampleFormPhoto('')
+    setExampleFormError('')
+    setExampleConfirmText('')
+  }
+
+  function triggerExampleAction(mode: Exclude<ExampleModalMode, null>) {
+    if (!isExamplesUnlocked) return
+    if (mode === 'add') openAddExampleModal()
+    if (mode === 'edit') openEditExampleModal()
+    if (mode === 'remove') openRemoveExampleModal()
+  }
+
+  function requestAdminViewToggle() {
+    setPendingAdminView(!isExamplesUnlocked)
+    setPasswordInput('')
+    setPasswordError('')
+  }
+
+  function closeAdminPasswordPrompt() {
+    if (isVerifyingPassword) return
+    setPendingAdminView(null)
+    setPasswordInput('')
+    setPasswordError('')
+  }
+
+  async function handlePasswordSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (pendingAdminView === null) return
+    setIsVerifyingPassword(true)
+    setPasswordError('')
+    try {
+      const response = await fetch('/api/verify-examples-password', {
+        method: 'POST',
+        headers: { 'x-admin-password': passwordInput },
+      })
+      const result = await response.json().catch(() => ({})) as { error?: string }
+      if (!response.ok) {
+        setPasswordError(result.error || (response.status === 401 ? 'Incorrect password. Please try again.' : 'Unable to verify password.'))
+        return
+      }
+
+      const shouldEnableAdminView = pendingAdminView
+      setAdminPassword(shouldEnableAdminView ? passwordInput : '')
+      setIsExamplesUnlocked(shouldEnableAdminView)
+      setPendingAdminView(null)
+      setPasswordInput('')
+
+    } catch (error) {
+      console.error('Failed to verify examples admin password:', error)
+      setPasswordError('Unable to verify password. Please try again.')
+    } finally {
+      setIsVerifyingPassword(false)
+    }
+  }
+
+  async function syncExamplesToGitHub(
+    nextAmenityMap: Record<string, AssetExample[]>,
+    nextEngineeredMap: Record<string, AssetExample[]>,
+    newImage?: { fileName: string; base64Data: string }
+  ) {
+    setIsSyncingGitHub(true)
+    try {
+      const response = await fetch('/api/update-examples', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPassword,
+        },
+        body: JSON.stringify({
+          examplesPayload: {
+            amenity: nextAmenityMap,
+            engineered: nextEngineeredMap,
+          },
+          newImage,
+        }),
+      })
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({ error: 'GitHub sync failed' }))
+        throw new Error(err.error || 'GitHub sync failed')
+      }
+    } catch (err) {
+      console.error('Failed to push example updates to GitHub:', err)
+      alert(
+        err instanceof Error
+          ? `Saved in browser, but GitHub sync failed: ${err.message}`
+          : 'Saved in browser, but GitHub sync failed.'
+      )
+    } finally {
+      setIsSyncingGitHub(false)
+    }
+  }
+
+  function openAddExampleModal() {
+    setExampleModalMode('add')
+    setExampleFormTitle('')
+    setExampleFormDescription('')
+    setExampleFormPhoto('')
+    setExampleFormError('')
+    setExampleConfirmText('')
+  }
+
+  function openEditExampleModal() {
+    const targetExample = activeLayer === 'amenity' ? activeExample : activeEngineeredExample
+    if (!targetExample) return
+    setExampleModalMode('edit')
+    setExampleFormTitle(targetExample.title ?? '')
+    setExampleFormDescription(targetExample.description ?? '')
+    setExampleFormPhoto(targetExample.photo ?? '')
+    setExampleFormError('')
+    setExampleConfirmText('')
+  }
+
+  function openRemoveExampleModal() {
+    const targetList = activeLayer === 'amenity' ? currentExamples : currentEngineeredExamples
+    if (targetList.length === 0) return
+    setExampleModalMode('remove')
+    setExampleFormError('')
+    setExampleConfirmText('')
+  }
+
+  function handleExamplePhotoUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp']
+    if (!allowedImageTypes.includes(file.type)) {
+      setExampleFormError('Choose a JPG, PNG, or WEBP image.')
+      e.target.value = ''
+      return
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setExampleFormError('Image files must be 2 MB or smaller.')
+      e.target.value = ''
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setExampleFormPhoto(reader.result)
+        setExampleFormError('')
+      }
+    }
+    reader.onerror = () => setExampleFormError('Unable to read the selected image. Please try another file.')
+    reader.readAsDataURL(file)
+  }
+
+  function shiftAssessmentKeysOnPrepend(
+    assetId: string,
+    records: Record<string, Record<string, string>>,
+    saved: string[]
+  ): { nextRecords: Record<string, Record<string, string>>; nextSaved: string[] } {
+    const nextRecords: Record<string, Record<string, string>> = {}
+    Object.entries(records).forEach(([k, val]) => {
+      const parsed = parseAssessmentKey(k)
+      if (parsed.assetId !== assetId) {
+        nextRecords[k] = val
+      } else {
+        const newIdx = parsed.exampleIndex + 1
+        nextRecords[`${assetId}__ex${newIdx}`] = val
+      }
+    })
+
+    const nextSaved = saved.map((k) => {
+      const parsed = parseAssessmentKey(k)
+      if (parsed.assetId !== assetId) return k
+      const newIdx = parsed.exampleIndex + 1
+      return `${assetId}__ex${newIdx}`
+    })
+
+    return { nextRecords, nextSaved }
+  }
+
+  function shiftAssessmentKeysOnRemove(
+    assetId: string,
+    removedIndex: number,
+    newCount: number,
+    records: Record<string, Record<string, string>>,
+    saved: string[]
+  ): { nextRecords: Record<string, Record<string, string>>; nextSaved: string[] } {
+    const nextRecords: Record<string, Record<string, string>> = {}
+    Object.entries(records).forEach(([k, val]) => {
+      const parsed = parseAssessmentKey(k)
+      if (parsed.assetId !== assetId) {
+        nextRecords[k] = val
+      } else if (parsed.exampleIndex < removedIndex) {
+        const newKey = getAssessmentKey(assetId, parsed.exampleIndex, newCount)
+        nextRecords[newKey] = val
+      } else if (parsed.exampleIndex > removedIndex) {
+        const newIdx = parsed.exampleIndex - 1
+        const newKey = getAssessmentKey(assetId, newIdx, newCount)
+        nextRecords[newKey] = val
+      }
+    })
+
+    const nextSaved: string[] = []
+    saved.forEach((k) => {
+      const parsed = parseAssessmentKey(k)
+      if (parsed.assetId !== assetId) {
+        nextSaved.push(k)
+      } else if (parsed.exampleIndex < removedIndex) {
+        nextSaved.push(getAssessmentKey(assetId, parsed.exampleIndex, newCount))
+      } else if (parsed.exampleIndex > removedIndex) {
+        nextSaved.push(getAssessmentKey(assetId, parsed.exampleIndex - 1, newCount))
+      }
+    })
+
+    return { nextRecords, nextSaved }
+  }
+
+  async function handleSaveExampleModal(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    if (exampleModalMode === 'add') {
+      if (!exampleFormTitle.trim() || !exampleFormPhoto.trim() || !exampleFormDescription.trim()) {
+        setExampleFormError('Title, Photo, and Description are all mandatory fields.')
+        return
+      }
+
+      const targetId = activeLayer === 'amenity' ? selectedAsset.id : selectedEngineeredAsset.id
+      let storedPhotoUrl = exampleFormPhoto.trim()
+      let newImagePayload: { fileName: string; base64Data: string } | undefined
+
+      if (storedPhotoUrl.startsWith('data:image/')) {
+        const mimeMatch = storedPhotoUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,/)
+        const ext = mimeMatch?.[1]?.replace('jpeg', 'jpg') || 'jpg'
+        const fileName = `${targetId}-custom-${Date.now()}.${ext}`
+        newImagePayload = { fileName, base64Data: storedPhotoUrl }
+        storedPhotoUrl = `/assets/examples/${fileName}`
+      }
+
+      const newExample: AssetExample = {
+        id: `custom-${Date.now()}`,
+        title: exampleFormTitle.trim(),
+        photo: storedPhotoUrl,
+        description: exampleFormDescription.trim(),
+      }
+
+      if (activeLayer === 'amenity') {
+        const existing = amenityExamplesMap[selectedAsset.id] ?? getInitialExamples(selectedAsset)
+        // Descending order: prepend new example at index 0
+        const updatedList = [newExample, ...existing]
+        const nextAmenityMap = { ...amenityExamplesMap, [selectedAsset.id]: updatedList }
+        setAmenityExamplesMap(nextAmenityMap)
+
+        const shifted = shiftAssessmentKeysOnPrepend(selectedAsset.id, assessments, savedIds)
+        setAssessments(shifted.nextRecords)
+        setSavedIds(shifted.nextSaved)
+        setSelectedExampleIndex(0)
+        closeExampleModal()
+        await syncExamplesToGitHub(nextAmenityMap, engineeredExamplesMap, newImagePayload)
+      } else {
+        const existing = engineeredExamplesMap[selectedEngineeredAsset.id] ?? getInitialExamples(selectedEngineeredAsset)
+        // Descending order: prepend new example at index 0
+        const updatedList = [newExample, ...existing]
+        const nextEngineeredMap = { ...engineeredExamplesMap, [selectedEngineeredAsset.id]: updatedList }
+        setEngineeredExamplesMap(nextEngineeredMap)
+
+        const shifted = shiftAssessmentKeysOnPrepend(
+          selectedEngineeredAsset.id,
+          engineeredAssessments,
+          savedEngineeredIds
+        )
+        setEngineeredAssessments(shifted.nextRecords)
+        setSavedEngineeredIds(shifted.nextSaved)
+        setSelectedEngineeredExampleIndex(0)
+        closeExampleModal()
+        await syncExamplesToGitHub(amenityExamplesMap, nextEngineeredMap, newImagePayload)
+      }
+      return
+    }
+
+    if (exampleModalMode === 'edit') {
+      if (!exampleFormTitle.trim() || !exampleFormPhoto.trim() || !exampleFormDescription.trim()) {
+        setExampleFormError('Title, Photo, and Description are all mandatory fields.')
+        return
+      }
+      if (exampleConfirmText.trim() !== 'Confirm') {
+        setExampleFormError('Please type "Confirm" in the confirmation box to save your changes.')
+        return
+      }
+
+      const targetId = activeLayer === 'amenity' ? selectedAsset.id : selectedEngineeredAsset.id
+      let storedPhotoUrl = exampleFormPhoto.trim()
+      let newImagePayload: { fileName: string; base64Data: string } | undefined
+
+      if (storedPhotoUrl.startsWith('data:image/')) {
+        const mimeMatch = storedPhotoUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,/)
+        const ext = mimeMatch?.[1]?.replace('jpeg', 'jpg') || 'jpg'
+        const fileName = `${targetId}-custom-${Date.now()}.${ext}`
+        newImagePayload = { fileName, base64Data: storedPhotoUrl }
+        storedPhotoUrl = `/assets/examples/${fileName}`
+      }
+
+      if (activeLayer === 'amenity') {
+        const existing = amenityExamplesMap[selectedAsset.id] ?? getInitialExamples(selectedAsset)
+        const updatedList = existing.map((item, idx) =>
+          idx === safeExampleIndex
+            ? {
+                ...item,
+                title: exampleFormTitle.trim(),
+                photo: storedPhotoUrl,
+                description: exampleFormDescription.trim(),
+              }
+            : item
+        )
+        const nextAmenityMap = { ...amenityExamplesMap, [selectedAsset.id]: updatedList }
+        setAmenityExamplesMap(nextAmenityMap)
+        closeExampleModal()
+        await syncExamplesToGitHub(nextAmenityMap, engineeredExamplesMap, newImagePayload)
+      } else {
+        const existing = engineeredExamplesMap[selectedEngineeredAsset.id] ?? getInitialExamples(selectedEngineeredAsset)
+        const updatedList = existing.map((item, idx) =>
+          idx === safeEngineeredExampleIndex
+            ? {
+                ...item,
+                title: exampleFormTitle.trim(),
+                photo: storedPhotoUrl,
+                description: exampleFormDescription.trim(),
+              }
+            : item
+        )
+        const nextEngineeredMap = { ...engineeredExamplesMap, [selectedEngineeredAsset.id]: updatedList }
+        setEngineeredExamplesMap(nextEngineeredMap)
+        closeExampleModal()
+        await syncExamplesToGitHub(amenityExamplesMap, nextEngineeredMap, newImagePayload)
+      }
+      return
+    }
+
+    if (exampleModalMode === 'remove') {
+      if (exampleConfirmText.trim() !== 'Confirm') {
+        setExampleFormError('Please type "Confirm" in the confirmation box to remove this example.')
+        return
+      }
+
+      if (activeLayer === 'amenity') {
+        const existing = amenityExamplesMap[selectedAsset.id] ?? getInitialExamples(selectedAsset)
+        const updatedList = existing.filter((_, idx) => idx !== safeExampleIndex)
+        const nextAmenityMap = { ...amenityExamplesMap, [selectedAsset.id]: updatedList }
+        setAmenityExamplesMap(nextAmenityMap)
+
+        const shifted = shiftAssessmentKeysOnRemove(
+          selectedAsset.id,
+          safeExampleIndex,
+          updatedList.length,
+          assessments,
+          savedIds
+        )
+        setAssessments(shifted.nextRecords)
+        setSavedIds(shifted.nextSaved)
+        setSelectedExampleIndex(Math.max(0, safeExampleIndex - 1))
+        closeExampleModal()
+        await syncExamplesToGitHub(nextAmenityMap, engineeredExamplesMap)
+      } else {
+        const existing = engineeredExamplesMap[selectedEngineeredAsset.id] ?? getInitialExamples(selectedEngineeredAsset)
+        const updatedList = existing.filter((_, idx) => idx !== safeEngineeredExampleIndex)
+        const nextEngineeredMap = { ...engineeredExamplesMap, [selectedEngineeredAsset.id]: updatedList }
+        setEngineeredExamplesMap(nextEngineeredMap)
+
+        const shifted = shiftAssessmentKeysOnRemove(
+          selectedEngineeredAsset.id,
+          safeEngineeredExampleIndex,
+          updatedList.length,
+          engineeredAssessments,
+          savedEngineeredIds
+        )
+        setEngineeredAssessments(shifted.nextRecords)
+        setSavedEngineeredIds(shifted.nextSaved)
+        setSelectedEngineeredExampleIndex(Math.max(0, safeEngineeredExampleIndex - 1))
+        closeExampleModal()
+        await syncExamplesToGitHub(amenityExamplesMap, nextEngineeredMap)
+      }
+    }
+  }
+
   function handleMagnifierMove(e: React.MouseEvent<HTMLDivElement>) {
     if (!isMagnifierActive) return
     const img = modalImgRef.current
@@ -2858,38 +3313,44 @@ function App() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (pendingAdminView !== null && !isVerifyingPassword) {
+          setPendingAdminView(null)
+          setPasswordInput('')
+          setPasswordError('')
+        }
+        if (exampleModalMode) closeExampleModal()
         if (isImageModalOpen) closeImageModal()
         if (isInventoryOpen) setIsInventoryOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isImageModalOpen, isInventoryOpen])
+  }, [pendingAdminView, isVerifyingPassword, exampleModalMode, isImageModalOpen, isInventoryOpen])
 
   function updateDistress(name: string, value: string) {
-    const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
+    const currentKey = getAssessmentKey(selectedAsset.id, safeExampleIndex, currentExamples.length)
     setAssessments((current) => ({
       ...current,
-      [currentKey]: { ...(current[currentKey] ?? (selectedExampleIndex === 0 ? current[selectedAsset.id] : {})), [name]: value },
+      [currentKey]: { ...(current[currentKey] ?? (safeExampleIndex === 0 ? current[selectedAsset.id] : {})), [name]: value },
     }))
-    setSavedIds((current) => current.filter((id) => id !== currentKey && (selectedExampleIndex !== 0 || id !== selectedAsset.id)))
+    setSavedIds((current) => current.filter((id) => id !== currentKey && (safeExampleIndex !== 0 || id !== selectedAsset.id)))
     if (validationErrors.includes(name) && value.trim() !== '') {
       setValidationErrors((prev) => prev.filter((k) => k !== name))
     }
   }
 
   function updateEngineeredField(name: string, value: string) {
-    const currentKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
+    const currentKey = getAssessmentKey(selectedEngineeredAsset.id, safeEngineeredExampleIndex, currentEngineeredExamples.length)
     setEngineeredAssessments((current) => ({
       ...current,
       [currentKey]: {
-        ...(current[currentKey] ?? (selectedEngineeredExampleIndex === 0 ? current[selectedEngineeredAsset.id] ?? {} : {})),
+        ...(current[currentKey] ?? (safeEngineeredExampleIndex === 0 ? current[selectedEngineeredAsset.id] : {})),
         [name]: value,
       },
     }))
-    setSavedEngineeredIds((current) => current.filter(
-      (key) => key !== currentKey && (selectedEngineeredExampleIndex !== 0 || key !== selectedEngineeredAsset.id)
-    ))
+    setSavedEngineeredIds((current) =>
+      current.filter((id) => id !== currentKey && (safeEngineeredExampleIndex !== 0 || id !== selectedEngineeredAsset.id))
+    )
     if (infraValidationErrors.includes(name) && value.trim() !== '') {
       setInfraValidationErrors((prev) => prev.filter((k) => k !== name))
     }
@@ -2897,8 +3358,8 @@ function App() {
 
   function saveAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const currentKey = getAssessmentKey(selectedAsset.id, selectedExampleIndex)
-    const currentAssessment = assessments[currentKey] ?? (selectedExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
+    const currentKey = getAssessmentKey(selectedAsset.id, safeExampleIndex, currentExamples.length)
+    const currentAssessment = assessments[currentKey] ?? (safeExampleIndex === 0 ? (assessments[selectedAsset.id] ?? {}) : {})
     const missing = getMissingMandatoryFields(selectedAsset, currentAssessment, secondaryAttributeLabels)
 
     if (missing.length > 0) {
@@ -2914,6 +3375,7 @@ function App() {
 
   function saveEngineeredAssessment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const currentKey = getAssessmentKey(selectedEngineeredAsset.id, safeEngineeredExampleIndex, currentEngineeredExamples.length)
     const missing = getMissingInfraMandatoryFields(selectedEngineeredAsset.type, currentEngineeredAssessment)
     if (missing.length > 0) {
       const labelMap: Record<string, string> = {}
@@ -2929,12 +3391,13 @@ function App() {
     setInfraValidationErrors([])
     setInfraValidationLabels({})
     setShowInfraValidationAlert(false)
-    const currentKey = getEngineeredAssessmentKey(selectedEngineeredAsset.id, selectedEngineeredExampleIndex)
     setSavedEngineeredIds((current) => [
       currentKey,
-      ...current.filter((key) => key !== currentKey && (selectedEngineeredExampleIndex !== 0 || key !== selectedEngineeredAsset.id)),
+      ...current.filter((id) => id !== currentKey),
     ])
   }
+
+  const editingTargetExample = activeLayer === 'amenity' ? activeExample : activeEngineeredExample
 
   return (
     <main className="map-app" aria-label="osamdle">
@@ -2948,12 +3411,13 @@ function App() {
                   onSelect={chooseAsset}
                   savedIds={savedIds}
                   assessments={assessments}
+                  customExamplesMap={amenityExamplesMap}
                 />
                 {pinAssets.map((asset) => {
                   const type = assetTypes.find((item) => item.id === asset.type) ?? assetTypes[0]
                   const isSelected = asset.id === selectedAsset.id
                   const isSaved = savedIds.some((k) => parseAssessmentKey(k).assetId === asset.id)
-                  const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments)
+                  const isCompleted = isAssetFullyAssessed(asset, savedIds, assessments, amenityExamplesMap)
                   return (
                     <button
                       className={`map-pin map-pin--${asset.type}${isSelected ? ' map-pin--selected' : ''}${isSaved ? ' map-pin--saved' : ''}${isCompleted ? ' map-pin--completed' : ''}`}
@@ -2982,14 +3446,26 @@ function App() {
                 onSelect={chooseEngineeredAsset}
                 savedIds={savedEngineeredIds}
                 assessments={engineeredAssessments}
+                customExamplesMap={engineeredExamplesMap}
               />
             )}
           </div>
 
           <div className={`map-attribution${isPanelOpen ? ' map-attribution--panel-open' : ''}`}>
-            OSAMdle 2027
+            OSAMdle 2027 {isSyncingGitHub ? '· Syncing to GitHub...' : ''}
           </div>
         </div>
+
+        <button
+          className={`admin-view-toggle${isExamplesUnlocked ? ' admin-view-toggle--active' : ''}`}
+          type="button"
+          onClick={requestAdminViewToggle}
+          aria-pressed={isExamplesUnlocked}
+          title={isExamplesUnlocked ? 'Verify password to turn Admin View off' : 'Verify password to turn Admin View on'}
+        >
+          <span>Admin View</span>
+          <span className="admin-view-status">{isExamplesUnlocked ? 'On' : 'Off'}</span>
+        </button>
 
         {/* Top-Right Inventory Button */}
         <button
@@ -3081,83 +3557,140 @@ function App() {
                   <span className="location-label">SAMPLE LOCATION</span>
                 </div>
 
-                {currentEngineeredExamples.length > 1 && (
-                  <div className="example-tabs" role="tablist" aria-label="Infrastructure examples">
-                    {currentEngineeredExamples.map((example, idx) => (
+                {/* Infrastructure Example Tabs + Add/Edit/Remove Bar */}
+                <div className="example-tabs-bar">
+                  <div className="example-tabs-row">
+                    {isExamplesUnlocked && (
                       <button
-                        key={idx}
                         type="button"
-                        role="tab"
-                        aria-selected={selectedEngineeredExampleIndex === idx}
-                        className={`example-tab${selectedEngineeredExampleIndex === idx ? ' example-tab--active' : ''}`}
-                        onClick={() => {
-                          setSelectedEngineeredExampleIndex(idx)
-                          setInfraValidationErrors([])
-                          setInfraValidationLabels({})
-                          setShowInfraValidationAlert(false)
-                        }}
+                        className="example-add-btn"
+                        onClick={() => triggerExampleAction('add')}
+                        title="Add new example"
+                        aria-label="Add new example"
                       >
-                        {example.title || `Example ${idx + 1}`}
+                        +
                       </button>
-                    ))}
+                    )}
+                    <div className="example-tabs" role="tablist" aria-label="Infrastructure training examples">
+                      {currentEngineeredExamples.map((example, idx) => (
+                        <button
+                          key={example.id ?? idx}
+                          type="button"
+                          role="tab"
+                          aria-selected={safeEngineeredExampleIndex === idx}
+                          className={`example-tab${safeEngineeredExampleIndex === idx ? ' example-tab--active' : ''}`}
+                          onClick={() => {
+                            setSelectedEngineeredExampleIndex(idx)
+                            setInfraValidationErrors([])
+                            setInfraValidationLabels({})
+                            setShowInfraValidationAlert(false)
+                          }}
+                        >
+                          {example.title || `Example ${idx + 1}`}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                )}
-
-                <div
-                  className={`asset-image-wrap${activeEngineeredPhotoUrl ? ' asset-image-wrap--clickable' : ''}`}
-                  onClick={() => activeEngineeredPhotoUrl && setIsImageModalOpen(true)}
-                  role={activeEngineeredPhotoUrl ? 'button' : undefined}
-                  tabIndex={activeEngineeredPhotoUrl ? 0 : undefined}
-                  aria-label={activeEngineeredPhotoUrl ? `Enlarge ${activeEngineeredExample?.title ?? 'example'} inspection photo` : undefined}
-                  onKeyDown={(event) => {
-                    if (activeEngineeredPhotoUrl && (event.key === 'Enter' || event.key === ' ')) {
-                      event.preventDefault()
-                      setIsImageModalOpen(true)
-                    }
-                  }}
-                >
-                  {activeEngineeredPhotoUrl ? (
-                    <img
-                      className="uploaded-photo"
-                      src={activeEngineeredPhotoUrl}
-                      alt={`${selectedEngineeredAsset.name} inspection scenario${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''}`}
-                    />
-                  ) : (
-                    <img
-                      className="asset-illustration"
-                      src={selectedEngineeredType.icon}
-                      alt={`${selectedEngineeredType.label} icon`}
-                    />
-                  )}
-                  <span className="image-tag">
-                    {activeEngineeredPhotoUrl
-                      ? (activeEngineeredExample?.title ? activeEngineeredExample.title.toUpperCase() : 'EXAMPLE PHOTO')
-                      : 'SAMPLE IMAGE'}
-                  </span>
-                  {activeEngineeredPhotoUrl && (
-                    <span className="zoom-hint-badge" aria-hidden="true">
-                      🔍 Click to expand
-                    </span>
+                  {isExamplesUnlocked && currentEngineeredExamples.length > 0 && (
+                    <div className="example-manage-actions">
+                      <button
+                        type="button"
+                        className="example-manage-btn"
+                        onClick={() => triggerExampleAction('edit')}
+                        title="Edit active example"
+                      >
+                        ✎ Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="example-manage-btn example-manage-btn--danger"
+                        onClick={() => triggerExampleAction('remove')}
+                        title="Remove active example"
+                      >
+                        🗑 Remove
+                      </button>
+                    </div>
                   )}
                 </div>
-                <p className="image-caption">
-                  {activeEngineeredPhotoUrl
-                    ? `${selectedEngineeredAsset.name}${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''} · Click photo to enlarge & inspect`
-                    : `${selectedEngineeredAsset.name} · illustrative preview`}
-                </p>
 
-                {activeEngineeredDescription && (
-                  <div className="asset-inspection-note">
-                    <div className="inspection-note-header">
-                      <span className="inspection-note-icon" aria-hidden="true">📋</span>
-                      <strong>Field Observation / Physical Inspection</strong>
-                    </div>
-                    <p className="inspection-note-body">{activeEngineeredDescription}</p>
+                {currentEngineeredExamples.length === 0 ? (
+                  <div
+                    className={`empty-examples-placeholder${isExamplesUnlocked ? ' empty-examples-placeholder--interactive' : ''}`}
+                    onClick={isExamplesUnlocked ? () => triggerExampleAction('add') : undefined}
+                    role={isExamplesUnlocked ? 'button' : undefined}
+                    tabIndex={isExamplesUnlocked ? 0 : undefined}
+                    onKeyDown={isExamplesUnlocked ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        triggerExampleAction('add')
+                      }
+                    } : undefined}
+                  >
+                    <strong>{isExamplesUnlocked ? 'Add new example!' : 'No examples yet. Enable Admin View to add one.'}</strong>
                   </div>
+                ) : (
+                  <>
+                    <div
+                      className={`asset-image-wrap${hasEngineeredPhoto ? ' asset-image-wrap--clickable' : ''}`}
+                      onClick={() => hasEngineeredPhoto && setIsImageModalOpen(true)}
+                      role={hasEngineeredPhoto ? 'button' : undefined}
+                      tabIndex={hasEngineeredPhoto ? 0 : undefined}
+                      aria-label={hasEngineeredPhoto ? `Enlarge inspection photo for ${selectedEngineeredAsset.name}` : undefined}
+                      onKeyDown={(event) => {
+                        if (hasEngineeredPhoto && (event.key === 'Enter' || event.key === ' ')) {
+                          event.preventDefault()
+                          setIsImageModalOpen(true)
+                        }
+                      }}
+                    >
+                      {activeEngineeredPhotoUrl ? (
+                        <img
+                          className="uploaded-photo"
+                          src={activeEngineeredPhotoUrl}
+                          alt={
+                            activeEngineeredExample?.title
+                              ? `${selectedEngineeredAsset.name} inspection scenario (${activeEngineeredExample.title})`
+                              : `${selectedEngineeredAsset.name} inspection scenario`
+                          }
+                        />
+                      ) : (
+                        <img
+                          className="asset-illustration"
+                          src={selectedEngineeredType.icon}
+                          alt={`${selectedEngineeredType.label} icon`}
+                        />
+                      )}
+                      <span className="image-tag">
+                        {activeEngineeredPhotoUrl
+                          ? (activeEngineeredExample?.title ? activeEngineeredExample.title.toUpperCase() : 'EXAMPLE PHOTO')
+                          : 'SAMPLE IMAGE'}
+                      </span>
+                      {hasEngineeredPhoto && (
+                        <span className="zoom-hint-badge" aria-hidden="true">
+                          🔍 Click to expand
+                        </span>
+                      )}
+                    </div>
+                    <p className="image-caption">
+                      {activeEngineeredPhotoUrl
+                        ? `${selectedEngineeredAsset.name}${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''} · Click photo to enlarge & inspect`
+                        : `${selectedEngineeredAsset.name} · illustrative preview`}
+                    </p>
+
+                    {activeEngineeredDescription && (
+                      <div className="asset-inspection-note">
+                        <div className="inspection-note-header">
+                          <span className="inspection-note-icon" aria-hidden="true">📋</span>
+                          <strong>Field Observation / Physical Inspection</strong>
+                        </div>
+                        <p className="inspection-note-body">{activeEngineeredDescription}</p>
+                      </div>
+                    )}
+                  </>
                 )}
 
                 <InfrastructureForm
-                  assetId={selectedEngineeredAsset.id}
+                  assetId={activeEngineeredKey}
                   assetType={selectedEngineeredAsset.type}
                   assessment={currentEngineeredAssessment}
                   onChange={updateEngineeredField}
@@ -3180,78 +3713,135 @@ function App() {
               <span className="location-label">SAMPLE LOCATION</span>
             </div>
 
-            {currentExamples.length > 1 && (
-              <div className="example-tabs" role="tablist" aria-label="Asset training examples">
-                {currentExamples.map((example, idx) => (
+            {/* Amenity Example Tabs + Add/Edit/Remove Bar */}
+            <div className="example-tabs-bar">
+              <div className="example-tabs-row">
+                {isExamplesUnlocked && (
                   <button
-                    key={idx}
                     type="button"
-                    role="tab"
-                    aria-selected={selectedExampleIndex === idx}
-                    className={`example-tab${selectedExampleIndex === idx ? ' example-tab--active' : ''}`}
-                    onClick={() => {
-                      setSelectedExampleIndex(idx)
-                      setValidationErrors([])
-                      setShowValidationAlert(false)
-                    }}
+                    className="example-add-btn"
+                    onClick={() => triggerExampleAction('add')}
+                    title="Add new example"
+                    aria-label="Add new example"
                   >
-                    {example.title || `Example ${idx + 1}`}
+                    +
                   </button>
-                ))}
+                )}
+                <div className="example-tabs" role="tablist" aria-label="Asset training examples">
+                  {currentExamples.map((example, idx) => (
+                    <button
+                      key={example.id ?? idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={safeExampleIndex === idx}
+                      className={`example-tab${safeExampleIndex === idx ? ' example-tab--active' : ''}`}
+                      onClick={() => {
+                        setSelectedExampleIndex(idx)
+                        setValidationErrors([])
+                        setShowValidationAlert(false)
+                      }}
+                    >
+                      {example.title || `Example ${idx + 1}`}
+                    </button>
+                  ))}
+                </div>
               </div>
-            )}
-
-            <div
-              className={`asset-image-wrap${hasPhoto ? ' asset-image-wrap--clickable' : ''}`}
-              onClick={() => hasPhoto && setIsImageModalOpen(true)}
-              role={hasPhoto ? 'button' : undefined}
-              tabIndex={hasPhoto ? 0 : undefined}
-              aria-label={hasPhoto ? `Enlarge inspection photo for ${selectedAsset.name}` : undefined}
-              onKeyDown={(event) => {
-                if (hasPhoto && (event.key === 'Enter' || event.key === ' ')) {
-                  event.preventDefault()
-                  setIsImageModalOpen(true)
-                }
-              }}
-            >
-              {activePhotoUrl ? (
-                <img
-                  className="uploaded-photo"
-                  src={activePhotoUrl}
-                  alt={
-                    activeExample?.title
-                      ? `${selectedAsset.name} inspection scenario (${activeExample.title})`
-                      : `${selectedAsset.name} inspection scenario`
-                  }
-                />
-              ) : (
-                <AssetIllustration type={selectedAsset.type} />
-              )}
-              <span className="image-tag">
-                {activePhotoUrl
-                  ? (activeExample?.title ? activeExample.title.toUpperCase() : 'EXAMPLE PHOTO')
-                  : 'SAMPLE IMAGE'}
-              </span>
-              {hasPhoto && (
-                <span className="zoom-hint-badge" aria-hidden="true">
-                  🔍 Click to expand
-                </span>
+              {isExamplesUnlocked && currentExamples.length > 0 && (
+                <div className="example-manage-actions">
+                  <button
+                    type="button"
+                    className="example-manage-btn"
+                    onClick={() => triggerExampleAction('edit')}
+                    title="Edit active example"
+                  >
+                    ✎ Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="example-manage-btn example-manage-btn--danger"
+                    onClick={() => triggerExampleAction('remove')}
+                    title="Remove active example"
+                  >
+                    🗑 Remove
+                  </button>
+                </div>
               )}
             </div>
-            <p className="image-caption">
-              {activePhotoUrl
-                ? `${selectedAsset.name}${activeExample?.title ? ` (${activeExample.title})` : ''} · Click photo to enlarge & inspect`
-                : `${selectedAsset.name} · illustrative preview`}
-            </p>
 
-            {activeDescription && (
-              <div className="asset-inspection-note">
-                <div className="inspection-note-header">
-                  <span className="inspection-note-icon" aria-hidden="true">📋</span>
-                  <strong>Field Observation / Physical Inspection</strong>
-                </div>
-                <p className="inspection-note-body">{activeDescription}</p>
+            {currentExamples.length === 0 ? (
+              <div
+                className={`empty-examples-placeholder${isExamplesUnlocked ? ' empty-examples-placeholder--interactive' : ''}`}
+                onClick={isExamplesUnlocked ? () => triggerExampleAction('add') : undefined}
+                role={isExamplesUnlocked ? 'button' : undefined}
+                tabIndex={isExamplesUnlocked ? 0 : undefined}
+                onKeyDown={isExamplesUnlocked ? (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    triggerExampleAction('add')
+                  }
+                } : undefined}
+              >
+                <strong>{isExamplesUnlocked ? 'Add new example!' : 'No examples yet. Enable Admin View to add one.'}</strong>
               </div>
+            ) : (
+              <>
+                <div
+                  className={`asset-image-wrap${hasPhoto ? ' asset-image-wrap--clickable' : ''}`}
+                  onClick={() => hasPhoto && setIsImageModalOpen(true)}
+                  role={hasPhoto ? 'button' : undefined}
+                  tabIndex={hasPhoto ? 0 : undefined}
+                  aria-label={hasPhoto ? `Enlarge inspection photo for ${selectedAsset.name}` : undefined}
+                  onKeyDown={(event) => {
+                    if (hasPhoto && (event.key === 'Enter' || event.key === ' ')) {
+                      event.preventDefault()
+                      setIsImageModalOpen(true)
+                    }
+                  }}
+                >
+                  {activePhotoUrl ? (
+                    <img
+                      className="uploaded-photo"
+                      src={activePhotoUrl}
+                      alt={
+                        activeExample?.title
+                          ? `${selectedAsset.name} inspection scenario (${activeExample.title})`
+                          : `${selectedAsset.name} inspection scenario`
+                      }
+                    />
+                  ) : (
+                    <img
+                      className="asset-illustration"
+                      src={selectedType.icon}
+                      alt={`${selectedType.label} icon`}
+                    />
+                  )}
+                  <span className="image-tag">
+                    {activePhotoUrl
+                      ? (activeExample?.title ? activeExample.title.toUpperCase() : 'EXAMPLE PHOTO')
+                      : 'SAMPLE IMAGE'}
+                  </span>
+                  {hasPhoto && (
+                    <span className="zoom-hint-badge" aria-hidden="true">
+                      🔍 Click to expand
+                    </span>
+                  )}
+                </div>
+                <p className="image-caption">
+                  {activePhotoUrl
+                    ? `${selectedAsset.name}${activeExample?.title ? ` (${activeExample.title})` : ''} · Click photo to enlarge & inspect`
+                    : `${selectedAsset.name} · illustrative preview`}
+                </p>
+
+                {activeDescription && (
+                  <div className="asset-inspection-note">
+                    <div className="inspection-note-header">
+                      <span className="inspection-note-icon" aria-hidden="true">📋</span>
+                      <strong>Field Observation / Physical Inspection</strong>
+                    </div>
+                    <p className="inspection-note-body">{activeDescription}</p>
+                  </div>
+                )}
+              </>
             )}
 
             <form className="assessment-form" onSubmit={saveAssessment}>
@@ -3750,6 +4340,282 @@ function App() {
         </aside>
       </section>
 
+      {/* Password Gate Modal */}
+      {pendingAdminView !== null && (
+        <div
+          className="example-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Admin View Password Required"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !isVerifyingPassword) closeAdminPasswordPrompt()
+          }}
+        >
+          <div className="example-modal-dialog" style={{ maxWidth: 420 }}>
+            <header className="example-modal-header">
+              <div>
+                <p className="section-eyebrow">ADMIN VIEW</p>
+                <h2>{pendingAdminView ? 'Enable Admin View' : 'Disable Admin View'}</h2>
+              </div>
+              <button
+                type="button"
+                className="close-panel"
+                onClick={closeAdminPasswordPrompt}
+                disabled={isVerifyingPassword}
+                aria-label="Close password prompt"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M2 2L12 12M12 2L2 12" />
+                </svg>
+              </button>
+            </header>
+
+            <form className="example-modal-body" onSubmit={handlePasswordSubmit}>
+              <label className="distress-field">
+                <span>
+                  Admin Password
+                  <span className="required-asterisk">*</span>
+                </span>
+                <input
+                  className={`assessment-text-input${passwordError ? ' assessment-text-input--error' : ''}`}
+                  type="password"
+                  value={passwordInput}
+                  required
+                  onChange={(e) => {
+                    setPasswordInput(e.target.value)
+                    setPasswordError('')
+                  }}
+                  placeholder="Enter the Admin View password"
+                  autoFocus
+                />
+                {passwordError && <span className="field-error-text">{passwordError}</span>}
+              </label>
+
+              <div className="example-modal-footer">
+                <button
+                  type="button"
+                  className="inventory-modal-close-btn"
+                  onClick={closeAdminPasswordPrompt}
+                  disabled={isVerifyingPassword}
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="save-button example-modal-submit-btn" disabled={isVerifyingPassword}>
+                  {isVerifyingPassword ? 'Checking…' : pendingAdminView ? 'Enable Admin View' : 'Disable Admin View'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add / Edit / Remove Example Modal */}
+      {exampleModalMode && (
+        <div
+          className="example-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={
+            exampleModalMode === 'add'
+              ? 'Add New Example'
+              : exampleModalMode === 'edit'
+                ? 'Edit Example'
+                : 'Remove Example'
+          }
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeExampleModal()
+          }}
+        >
+          <div className="example-modal-dialog">
+            <header className="example-modal-header">
+              <div>
+                <p className="section-eyebrow">
+                  {activeLayer === 'amenity' ? selectedType.label.toUpperCase() : selectedEngineeredType.label.toUpperCase()}
+                </p>
+                <h2>
+                  {exampleModalMode === 'add'
+                    ? 'Add New Distress Example'
+                    : exampleModalMode === 'edit'
+                      ? `Edit Example: ${editingTargetExample?.title ?? ''}`
+                      : `Remove Example: ${editingTargetExample?.title ?? ''}`}
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="close-panel"
+                onClick={closeExampleModal}
+                aria-label="Close modal"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M2 2L12 12M12 2L2 12" />
+                </svg>
+              </button>
+            </header>
+
+            <form className="example-modal-body" onSubmit={handleSaveExampleModal}>
+              {exampleModalMode === 'remove' ? (
+                <>
+                  <div className="example-remove-warning">
+                    <strong>Are you sure you want to remove "{editingTargetExample?.title || 'this example'}"?</strong>
+                    <p>
+                      This will delete the example tab, its photo, description, and any saved assessment draft associated with it.
+                    </p>
+                  </div>
+
+                  <label className="distress-field">
+                    <span>
+                      Type <strong>Confirm</strong> to remove this example
+                      <span className="required-asterisk">*</span>
+                    </span>
+                    <input
+                      className="assessment-text-input"
+                      type="text"
+                      value={exampleConfirmText}
+                      onChange={(e) => {
+                        setExampleConfirmText(e.target.value)
+                        setExampleFormError('')
+                      }}
+                      placeholder="Confirm"
+                      autoFocus
+                    />
+                  </label>
+                </>
+              ) : (
+                <>
+                  <label className="distress-field">
+                    <span>
+                      Title of Asset Example
+                      <span className="required-asterisk">*</span>
+                    </span>
+                    <input
+                      className="assessment-text-input"
+                      type="text"
+                      value={exampleFormTitle}
+                      onChange={(e) => {
+                        setExampleFormTitle(e.target.value)
+                        setExampleFormError('')
+                      }}
+                      placeholder="e.g. Wooden Bollard"
+                    />
+                  </label>
+
+                  <div className="distress-field">
+                    <span>
+                      Photo Attachment
+                      <span className="required-asterisk">*</span>
+                    </span>
+
+                    {exampleFormPhoto ? (
+                      <div className="example-photo-preview-box">
+                        <img
+                          src={exampleFormPhoto}
+                          alt="Example preview"
+                          className="example-photo-preview-img"
+                        />
+                        <div className="example-photo-preview-actions">
+                          <small className="field-helper">
+                            Only one photo can be attached at a time. Delete the existing photo to upload a new one.
+                          </small>
+                          <button
+                            type="button"
+                            className="example-delete-photo-btn"
+                            onClick={() => setExampleFormPhoto('')}
+                          >
+                            🗑 Delete Existing Photo
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <label className="example-photo-dropzone">
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={handleExamplePhotoUpload}
+                        />
+                        <span className="example-dropzone-icon" aria-hidden="true">📷</span>
+                        <div>
+                          <strong>Click to attach a photo</strong>
+                          <small>PNG, JPG, or WEBP (1 photo maximum)</small>
+                        </div>
+                      </label>
+                    )}
+                  </div>
+
+                  <label className="distress-field">
+                    <span>
+                      Description
+                      <span className="required-asterisk">*</span>
+                    </span>
+                    <textarea
+                      className="assessment-text-input assessment-text-input--textarea"
+                      rows={4}
+                      value={exampleFormDescription}
+                      onChange={(e) => {
+                        setExampleFormDescription(e.target.value)
+                        setExampleFormError('')
+                      }}
+                      placeholder="Describe the field observations, materials, and observed distresses..."
+                    />
+                  </label>
+
+                  {exampleModalMode === 'edit' && (
+                    <label className="distress-field">
+                      <span>
+                        Type <strong>Confirm</strong> to apply changes
+                        <span className="required-asterisk">*</span>
+                      </span>
+                      <input
+                        className="assessment-text-input"
+                        type="text"
+                        value={exampleConfirmText}
+                        onChange={(e) => {
+                          setExampleConfirmText(e.target.value)
+                          setExampleFormError('')
+                        }}
+                        placeholder="Confirm"
+                      />
+                    </label>
+                  )}
+                </>
+              )}
+
+              {exampleFormError && (
+                <div className="validation-alert" role="alert">
+                  <div className="validation-alert-header">
+                    <span className="validation-alert-icon" aria-hidden="true">⚠️</span>
+                    <strong>{exampleFormError}</strong>
+                  </div>
+                </div>
+              )}
+
+              <div className="example-modal-footer">
+                <button
+                  type="button"
+                  className="inventory-modal-close-btn"
+                  onClick={closeExampleModal}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className={`save-button example-modal-submit-btn${exampleModalMode === 'remove' ? ' example-modal-submit-btn--danger' : ''}`}
+                  disabled={
+                    (exampleModalMode === 'edit' || exampleModalMode === 'remove') &&
+                    exampleConfirmText.trim() !== 'Confirm'
+                  }
+                >
+                  {exampleModalMode === 'add'
+                    ? 'Add Example'
+                    : exampleModalMode === 'edit'
+                      ? 'Confirm Changes'
+                      : 'Confirm Removal'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {isImageModalOpen && modalPhotoUrl && (
         <div
           className="image-modal-backdrop"
@@ -3763,7 +4629,7 @@ function App() {
           <div className="image-modal-dialog">
             <header className="image-modal-header">
               <div className="image-modal-title">
-                <strong>{modalAssetId} · {modalAssetName}{modalExampleTitle ? ` · ${modalExampleTitle}` : ''}</strong>
+                <strong>{modalAssetId} · {modalAssetName}</strong>
                 <span className="image-modal-type-tag">TRAINING INSPECTION</span>
               </div>
               <div className="image-modal-controls">
@@ -3849,7 +4715,7 @@ function App() {
                     ref={modalImgRef}
                     className={`image-modal-img ${zoomLevel > 1 ? 'image-modal-img--zoomed' : ''}`}
                     src={modalPhotoUrl}
-                    alt={`Enlarged view of ${modalAssetName}${modalExampleTitle ? ` (${modalExampleTitle})` : ''}`}
+                    alt={`Enlarged view of ${modalAssetName}`}
                     onClick={() => {
                       if (!isMagnifierActive) {
                         setZoomLevel((z) => (z > 1 ? 1 : 2))
@@ -4011,7 +4877,7 @@ function App() {
                               type="button"
                               className="inventory-card-btn inventory-card-btn--danger"
                               onClick={() => {
-                                setSavedEngineeredIds((current) => current.filter((key) => key !== item.key))
+                                setSavedEngineeredIds((current) => current.filter((id) => id !== item.key))
                                 setEngineeredAssessments((current) => {
                                   const next = { ...current }
                                   delete next[item.key]
@@ -4147,6 +5013,7 @@ function App() {
                           <div
                             className="inventory-card-photo-box"
                             onClick={() => {
+                              setActiveLayer('amenity')
                               setSelectedId(item.asset.id)
                               setSelectedExampleIndex(item.exampleIndex)
                               setIsImageModalOpen(true)
@@ -4200,7 +5067,7 @@ function App() {
                   </span>
                 ) : (
                   <span>
-                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedEngineeredIds.map((key) => parseEngineeredAssessmentKey(key).assetId)).size} of {defaultEngineeredAssets.length} infrastructure assets assessed
+                    {savedEngineeredIds.length} {savedEngineeredIds.length === 1 ? 'assessment draft' : 'assessment drafts'} saved · {new Set(savedEngineeredIds.map((k) => parseAssessmentKey(k).assetId)).size} of {defaultEngineeredAssets.length} infrastructure assets assessed
                   </span>
                 )}
               </div>
