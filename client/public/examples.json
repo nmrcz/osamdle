@@ -51,6 +51,14 @@
         "description": "A parking stopper found in a parking lot that is measured to be about ~0.2m. The metal rods that connect it to the pavement leads to some small cracking and chipping.",
         "id": "PC-001-default-0"
       }
+    ],
+    "BR-001": [
+      {
+        "title": "Bike Rake",
+        "photo": "/assets/examples/bikeRack-example-1.jpg",
+        "description": "There is visible rusting but not too much on the galvanized steel. The majority of the bars are bent outwards limiting the space between each other. This would limit the amount of bikes being able to be stored here because of the bent bars. When checking if the base is loose, the bike rack doesn&rsquo;t move.",
+        "id": "BR-001-default-0"
+      }
     ]
   },
   "engineered": {
