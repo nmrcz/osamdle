@@ -95,6 +95,14 @@
         "description": "An asphalt roadway segment showing noticeable surface wear. There is an interconnected network of alligator cracks with light spalling, potholes between 25 mm and 50 mm deep, and moderate weathering where the binder and fine aggregate have worn away.",
         "id": "RD-001-default-0"
       }
+    ],
+    "ST-001": [
+      {
+        "title": "Wooden Stairs",
+        "photo": "/assets/examples/stairs-example-1.jpg",
+        "description": "A set of wooden stairs connecting the slope along the pathway. The wooden treads and stringers are intact with no structural damage, though general graffiti is visible on the wood surfaces.",
+        "id": "ST-001-default-0"
+      }
     ]
   }
 }
