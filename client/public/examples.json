@@ -21,5 +21,32 @@
       }
     ]
   },
-  "engineered": {}
+  "engineered": {
+    "BB-001": [
+      {
+        "title": "Major Pedestrian",
+        "photo": "/assets/examples/bridgesBoardwalks-example-1.jpg",
+        "description": "One of the major pedestrian bridges in Alberta Avenue over 97 Street, which is a busy road. Located at 115 Avenue, this enclosed steel bridge allows residents to safely cross without delaying traffic. The steps are painted red with some minor paint wear and debris on the landings, while the metal framing and chain-link enclosure remain intact.",
+        "id": "BB-001-default-0"
+      },
+      {
+        "title": "Minor Pedestrian",
+        "photo": "/assets/examples/BB-001-custom-1797344457520.png",
+        "description": "A minor pedestrian bridge crossing in Donsdale. As a structural pedestrian bridge, the technician updates the geometry and primary characteristics, with no condition distresses assessed.",
+        "id": "BB-001-default-1"
+      },
+      {
+        "title": "Boardwalk",
+        "photo": "/assets/examples/bridgesBoardwalks-example-3.jpg",
+        "description": "These wooden walkways do not have an engineered support system and help connect a continuous path above steep slanted terrain that meets the curb. There are small amounts of decay and weathering on the wooden walk planks, though the walkway remains intact.",
+        "id": "BB-001-default-2"
+      },
+      {
+        "title": "Pseudo Bridge",
+        "photo": "/assets/examples/bridgesBoardwalks-example-4.jpg",
+        "description": "Pseudo bridges are not necessarily a structural bridge; this wooden one is found in a sand-filled playground and is used to keep elevation across a dip. Some of the wooden planks are curled up and warped by the effect of the sun, with minor decay along the boards.",
+        "id": "BB-001-default-3"
+      }
+    ]
+  }
 }
