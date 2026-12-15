@@ -143,6 +143,32 @@
         "description": "A timber boat launch and trail access structure leading down to a dock in Chappelle. The wood planks show minor splitting and rotting, with a few weeds encroaching along the edges and joints.",
         "id": "DR-001-default-3"
       }
+    ],
+    "PD-001": [
+      {
+        "title": "Pad",
+        "photo": "/assets/examples/pads-example-1.jpg",
+        "description": "A concrete open space pad surface in good condition with no visible cracking, chipping, settlement, or trip hazards observed.",
+        "id": "PD-001-default-0"
+      },
+      {
+        "title": "Parking Lot",
+        "photo": "/assets/examples/PD-001-custom-1797345461512.png",
+        "description": "An asphalt parking lot surface showing moderate pavement deterioration. There is an interconnected network of alligator cracking with light spalling and potholes 25 mm to 50 mm deep across the asphalt, though it does not affect overall stability.",
+        "id": "PD-001-default-1"
+      },
+      {
+        "title": "Plaza",
+        "photo": "/assets/examples/pads-example-3.jpg",
+        "description": "A paved downtown plaza area with low-severity edge cracking along the pavement perimeter where minor cracks are forming without breakup. Non-permanent chalk markings are visible on the surface and are not counted as graffiti.",
+        "id": "PD-001-default-2"
+      },
+      {
+        "title": "Curb Access Ramp",
+        "photo": "/assets/examples/pads-example-4.jpg",
+        "description": "A concrete curb access ramp providing a smooth transition between the sidewalk and roadway. The concrete surface and flared sides are in good condition with no cracking, chipping, or vertical trip hazards observed.",
+        "id": "PD-001-default-3"
+      }
     ]
   }
 }
