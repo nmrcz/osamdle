@@ -67,6 +67,14 @@
         "description": "This five tier seating area is painted in a blue color that has gone through some decent weathering damage. The metal supports show small amounts of rust and the wooden planks used for seating have various small splits and holes along the planks and its edges. Most of the paint is removed on the planks where people would make contact.",
         "id": "BL-001-default-0"
       }
+    ],
+    "UP-001": [
+      {
+        "title": "Utility Point",
+        "photo": "/assets/examples/utilityPoint-example-1.jpg",
+        "description": "A green utility box, that has a few stickers that are very important, the top of the box is severely rusting and closely eating at the material integrity and also removing the paint. The concrete base that it rests on seems to be in good condition, the rusting has dripped over top of it.",
+        "id": "UP-001-default-0"
+      }
     ]
   },
   "engineered": {
