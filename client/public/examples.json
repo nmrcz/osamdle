@@ -19,6 +19,14 @@
         "description": "A nice pond with three fountain sprays, all looking in good condition and wildlife seems to enjoy the water!",
         "id": "HY-001-default-0"
       }
+    ],
+    "PL-001": [
+      {
+        "title": "PLAQUE",
+        "photo": "/assets/examples/plaque-example-1.jpg",
+        "description": "A small silver plate with no visible fastener or screw to secure it to the bench reads to be an acknowledgement to a family. There are some scratches on the plate but only noticeable in some angles.",
+        "id": "PL-001-default-0"
+      }
     ]
   },
   "engineered": {
