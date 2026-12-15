@@ -91,6 +91,14 @@
         "description": "The aggregate support has a large crack that travels from the top of the drinking bowl to the bottom near its base. The large crack is not big enough to affect its stability. Around the edges of the fountain there are small bits broken off. When pushing the button, the faucet sends a steady stream of water that projects upwards and lands in the metal bowl.",
         "id": "DF-001-default-0"
       }
+    ],
+    "FP-001": [
+      {
+        "title": "Flag Pole",
+        "photo": "/assets/examples/flagPole-example-1.jpg",
+        "description": "Metal pole is straight with some subtle rusting.",
+        "id": "FP-001-default-0"
+      }
     ]
   },
   "engineered": {
