@@ -61,6 +61,32 @@
         "description": "A concrete curb edge that is used around a raised bed to hold the soil in place rather than meeting a street. Along the top edge of the concrete curb, there are some small bits broken off and chipped away, though it still holds the soil securely.",
         "id": "CG-001-default-1"
       }
+    ],
+    "RS-001": [
+      {
+        "title": "Wall (Wood)",
+        "photo": "/assets/examples/retainingStructures-example-1.jpg",
+        "description": "A wooden retaining structure built to hold back the soil bed along the slope. One of the lower horizontal base planks is pushed outward and displaced from the soil pressure behind it, and there is minor splitting along the wood planks.",
+        "id": "RS-001-default-0"
+      },
+      {
+        "title": "Wall (Concrete)",
+        "photo": "/assets/examples/RS-001-custom-1797344776472.png",
+        "description": "A concrete retaining wall structure in the downtown area supporting the adjacent grade. Small bits of concrete are broken off along the edges of the wall, though its overall stability is unaffected.",
+        "id": "RS-001-default-1"
+      },
+      {
+        "title": "Gabion Basket",
+        "photo": "/assets/examples/retainingStructures-example-3.jpg",
+        "description": "Wire mesh baskets filled with stones that act as a retaining wall to hold the soil back while allowing water to drain through. The wire cages and stone fill are secure with no bulging, rusting, or loose connections observed.",
+        "id": "RS-001-default-2"
+      },
+      {
+        "title": "Riprap",
+        "photo": "/assets/examples/retainingStructures-example-4.jpg",
+        "description": "Large angular stones placed along the sloped embankment to retain soil and prevent erosion while allowing water to drain. The stones are properly seated in place with no washout or displacement observed.",
+        "id": "RS-001-default-3"
+      }
     ]
   }
 }
