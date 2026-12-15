@@ -87,6 +87,14 @@
         "description": "Large angular stones placed along the sloped embankment to retain soil and prevent erosion while allowing water to drain. The stones are properly seated in place with no washout or displacement observed.",
         "id": "RS-001-default-3"
       }
+    ],
+    "RD-001": [
+      {
+        "title": "Road",
+        "photo": "/assets/examples/roads-example-1.jpg",
+        "description": "An asphalt roadway segment showing noticeable surface wear. There is an interconnected network of alligator cracks with light spalling, potholes between 25 mm and 50 mm deep, and moderate weathering where the binder and fine aggregate have worn away.",
+        "id": "RD-001-default-0"
+      }
     ]
   }
 }
