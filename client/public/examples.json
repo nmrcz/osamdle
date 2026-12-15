@@ -103,6 +103,20 @@
         "description": "A set of wooden stairs connecting the slope along the pathway. The wooden treads and stringers are intact with no structural damage, though general graffiti is visible on the wood surfaces.",
         "id": "ST-001-default-0"
       }
+    ],
+    "TR-001": [
+      {
+        "title": "Boulevard",
+        "photo": "/assets/examples/trails-example-1.jpg",
+        "description": "An asphalt trail segment with traffic access, which is one of the few trails that allows vehicles (alligator cracks typically apply only to roads for traffic). The asphalt shows moderate transverse cracking, interconnected alligator cracking with light spalling, and minor surface weathering where the aggregate has started to wear.",
+        "id": "TR-001-default-0"
+      },
+      {
+        "title": "Monolithic",
+        "photo": "/assets/examples/TR-001-custom-1797344979828.png",
+        "description": "A monolithic concrete sidewalk and rolled curb that is poured together as a single continuous piece directly beside the roadway, separating the grass boulevard and residential driveway from the asphalt street. The concrete panels and joint seams are smooth, level, and in good condition with no visible cracking, chipping, spalling, or vertical trip hazards observed.",
+        "id": "TR-001-default-1"
+      }
     ]
   }
 }
