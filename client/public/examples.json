@@ -75,6 +75,14 @@
         "description": "A green utility box, that has a few stickers that are very important, the top of the box is severely rusting and closely eating at the material integrity and also removing the paint. The concrete base that it rests on seems to be in good condition, the rusting has dripped over top of it.",
         "id": "UP-001-default-0"
       }
+    ],
+    "SA-001": [
+      {
+        "title": "Statue Art",
+        "photo": "/assets/examples/statueArt-example-1.jpg",
+        "description": "A statue of a bison, where a sign beside it says its artist is Lloyd Pinay and its Untitled (1994) art work. Some visible cracks and chips on the bison statue but only a little.",
+        "id": "SA-001-default-0"
+      }
     ]
   },
   "engineered": {
