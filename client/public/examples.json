@@ -35,6 +35,14 @@
         "description": "This is a Code Blue emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
         "id": "PH-001-default-0"
       }
+    ],
+    "UL-001": [
+      {
+        "title": "Utility Line",
+        "photo": "/assets/examples/utilityLine-example-1.jpg",
+        "description": "An electrical plug-in that helps vehicles parked get charged. Slightly rusting near the contact points of the materials.",
+        "id": "UL-001-default-0"
+      }
     ]
   },
   "engineered": {
