@@ -47,6 +47,20 @@
         "description": "Pseudo bridges are not necessarily a structural bridge; this wooden one is found in a sand-filled playground and is used to keep elevation across a dip. Some of the wooden planks are curled up and warped by the effect of the sun, with minor decay along the boards.",
         "id": "BB-001-default-3"
       }
+    ],
+    "CG-001": [
+      {
+        "title": "Curb",
+        "photo": "/assets/examples/curbGutter-example-1.jpg",
+        "description": "A standard concrete curb and gutter edge where a raised sidewalk meets the roadway. The concrete edge and drainage gutter appear intact with small amounts of visible cracking, chipping, or settlement observed.",
+        "id": "CG-001-default-0"
+      },
+      {
+        "title": "Curb and Gutter",
+        "photo": "/assets/examples/CG-001-custom-1797344622963.png",
+        "description": "A concrete curb edge that is used around a raised bed to hold the soil in place rather than meeting a street. Along the top edge of the concrete curb, there are some small bits broken off and chipped away, though it still holds the soil securely.",
+        "id": "CG-001-default-1"
+      }
     ]
   }
 }
