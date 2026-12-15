@@ -33,9 +33,6 @@ import {
   gravelSurfaceDeformationFields,
   gravelSurfaceDeformationQuestions,
   infraSeverityOptions,
-  openSpaceConditionCategories,
-  openSpaceRatingScale,
-  openSpaceStructuresPrimaryFields,
   padPrimaryFields,
   pavingBlockDeficiencyFields,
   pavingJointDeficiencyFields,
@@ -45,7 +42,6 @@ import {
   retainingDistressFields,
   retainingPrimaryFields,
   roadPrimaryFields,
-  stairsPrimaryFields,
   trailDistressSurfaceOptions,
   trailHazardGraffitiFields,
   trailPrimaryFields,
@@ -760,153 +756,6 @@ function SurfaceDistressSection({
   )
 }
 
-function OpenSpaceStructuresConditionSection({
-  assessment,
-  onChange,
-  validationErrors,
-}: {
-  assessment: Record<string, string>
-  onChange: (key: string, value: string) => void
-  validationErrors: string[]
-}) {
-  const [showObservations, setShowObservations] = useState(false)
-
-  const ratedCategories = openSpaceConditionCategories.map((cat) => {
-    const val = assessment[cat.fieldKey] ?? ''
-    const matched = cat.options.find((opt) => opt.value === val)
-    return { cat, matched }
-  })
-  const ratedCount = ratedCategories.filter((item) => Boolean(item.matched)).length
-  const totalWeightedScore = ratedCategories.reduce(
-    (sum, item) => sum + (item.matched ? item.matched.rating * item.cat.weight : 0),
-    0,
-  )
-  const ratedWeightSum = ratedCategories.reduce(
-    (sum, item) => sum + (item.matched ? item.cat.weight : 0),
-    0,
-  )
-  const observationCount = openSpaceConditionCategories.filter((cat) =>
-    Boolean((assessment[cat.observationKey] ?? '').trim()),
-  ).length
-
-  return (
-    <section className="assessment-section component-section">
-      <div className="infra-matrix-header">
-        <h2>Condition Rating Matrix</h2>
-        {ratedCount > 0 && (
-          <span className="infra-matrix-score-pill">
-            Weighted: {totalWeightedScore.toFixed(2)} / {(ratedWeightSum * 5).toFixed(2)}
-          </span>
-        )}
-      </div>
-      <p className="field-helper distress-reminder">
-        Ref: National Building Code - Alberta Edition (NBC-AE) &amp; IIMM/ISO 55000. Rate each category 1–5 matching field condition.
-      </p>
-
-      <div className="infra-matrix-scale" aria-label="Condition rating scale reference">
-        {openSpaceRatingScale.map((item) => (
-          <div key={item.rating} className={`infra-matrix-scale-chip infra-matrix-scale-chip--${item.toneClass}`}>
-            <strong>{item.shortLabel}</strong>
-            <span>{item.riskLabel}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="distress-fields">
-        {ratedCategories.map(({ cat, matched }) => {
-          const currentValue = assessment[cat.fieldKey] ?? ''
-          const hasError = validationErrors.includes(cat.fieldKey)
-          const weightedPts = matched ? (matched.rating * cat.weight).toFixed(2) : null
-          const maxPts = (5 * cat.weight).toFixed(2)
-
-          return (
-            <div className="infra-matrix-category" key={cat.fieldKey}>
-              <label className="distress-field">
-                <span className="infra-matrix-label-row">
-                  <span>
-                    {cat.label}
-                    {cat.required && <span className="required-asterisk">*</span>}
-                  </span>
-                  <span className="infra-matrix-weight-badge">Weight: {cat.weightLabel}</span>
-                </span>
-                <span className={`select-wrap${hasError ? ' select-wrap--error' : ''}`}>
-                  <select
-                    value={currentValue}
-                    onChange={(event) => onChange(cat.fieldKey, event.target.value)}
-                    className={!currentValue ? 'select--empty' : ''}
-                    style={{ color: currentValue ? '#20342f' : '#9aa79f' }}
-                  >
-                    <option value="" style={{ color: '#9aa79f' }}>No value</option>
-                    {cat.options.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.levelLabel} ({opt.riskLabel}) — {opt.description}
-                      </option>
-                    ))}
-                  </select>
-                  <InfraSelectChevron />
-                </span>
-                {hasError && <span className="field-error-text">Required</span>}
-                <small className="field-helper">{cat.criterion}</small>
-              </label>
-
-              {matched && (
-                <div className={`infra-matrix-selected-card infra-matrix-selected-card--rate-${matched.rating}`}>
-                  <div className="infra-matrix-selected-top">
-                    <span className={`infra-matrix-rating-tag infra-matrix-rating-tag--rate-${matched.rating}`}>
-                      {matched.levelLabel} · {matched.riskLabel}
-                    </span>
-                    <span className="infra-matrix-pts">
-                      {weightedPts} / {maxPts} pts
-                    </span>
-                  </div>
-                  <p>{matched.description}</p>
-                </div>
-              )}
-            </div>
-          )
-        })}
-      </div>
-
-      <div className={`infra-collapsible-box${showObservations ? ' infra-collapsible-box--open' : ''}`}>
-        <button
-          type="button"
-          className="infra-collapsible-toggle"
-          aria-expanded={showObservations}
-          onClick={() => setShowObservations((prev) => !prev)}
-        >
-          <span className="infra-collapsible-title-wrap">
-            <span className="infra-collapsible-chevron" aria-hidden="true">
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                {showObservations ? <path d="M1.5 3L5 6.5L8.5 3" /> : <path d="M3 1.5L6.5 5L3 8.5" />}
-              </svg>
-            </span>
-            <span className="infra-collapsible-title">Category Field Observations &amp; Defect Measurements</span>
-          </span>
-          <span className="infra-collapsible-meta">
-            {observationCount}/{openSpaceConditionCategories.length}
-          </span>
-        </button>
-
-        {showObservations && (
-          <div className="infra-collapsible-body">
-            {openSpaceConditionCategories.map((cat) => (
-              <label className="distress-field" key={cat.observationKey}>
-                <span>{cat.label} — Observations</span>
-                <textarea
-                  className="assessment-text-input assessment-text-input--textarea"
-                  value={assessment[cat.observationKey] ?? ''}
-                  onChange={(event) => onChange(cat.observationKey, event.target.value)}
-                  placeholder={cat.observationPlaceholder}
-                />
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
 export function InfrastructureForm({
   assetId,
   assetType,
@@ -970,29 +819,18 @@ export function InfrastructureForm({
         </label>
       </div>
 
+      {(assetType === 'stairs' || assetType === 'openSpaceStructures') &&
+        (isPresent || !(assessment['Asset Present'] ?? '').trim()) && (
+          <section className="assessment-section component-section infra-wip-box">
+            <h2>Work in Progress</h2>
+            <p className="field-helper infra-wip-note">
+              The smart form for {assetType === 'stairs' ? 'Stairs' : 'Open Space Structures'} is currently a work in progress.
+            </p>
+          </section>
+        )}
+
       {isPresent && (
         <>
-          {/* STAIRS */}
-          {assetType === 'stairs' && (
-            <section className="assessment-section component-section">
-              <h2>Primary Characteristics</h2>
-              <div className="distress-fields">
-                {stairsPrimaryFields.map((field) => {
-                  const key = field.fieldKey ?? field.label
-                  return (
-                    <InfraAttributeInput
-                      key={key}
-                      field={field}
-                      value={assessment[key] ?? ''}
-                      onChange={onChange}
-                      hasError={validationErrors.includes(key)}
-                    />
-                  )
-                })}
-              </div>
-            </section>
-          )}
-
           {/* CURBING */}
           {assetType === 'curbGutter' && (
             <>
@@ -1214,35 +1052,6 @@ export function InfrastructureForm({
                   </section>
                 )}
               </section>
-            </>
-          )}
-
-          {/* OPEN SPACE STRUCTURES */}
-          {assetType === 'openSpaceStructures' && (
-            <>
-              <section className="assessment-section component-section">
-                <h2>Primary Characteristics</h2>
-                <div className="distress-fields">
-                  {openSpaceStructuresPrimaryFields.map((field) => {
-                    const key = field.fieldKey ?? field.label
-                    return (
-                      <InfraAttributeInput
-                        key={key}
-                        field={field}
-                        value={assessment[key] ?? ''}
-                        onChange={onChange}
-                        hasError={validationErrors.includes(key)}
-                      />
-                    )
-                  })}
-                </div>
-              </section>
-
-              <OpenSpaceStructuresConditionSection
-                assessment={assessment}
-                onChange={onChange}
-                validationErrors={validationErrors}
-              />
             </>
           )}
 
