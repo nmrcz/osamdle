@@ -43,6 +43,14 @@
         "description": "An electrical plug-in that helps vehicles parked get charged. Slightly rusting near the contact points of the materials.",
         "id": "UL-001-default-0"
       }
+    ],
+    "PC-001": [
+      {
+        "title": "Prefab Curbing",
+        "photo": "/assets/examples/prefabCurbing-example-1.jpg",
+        "description": "A parking stopper found in a parking lot that is measured to be about ~0.2m. The metal rods that connect it to the pavement leads to some small cracking and chipping.",
+        "id": "PC-001-default-0"
+      }
     ]
   },
   "engineered": {
