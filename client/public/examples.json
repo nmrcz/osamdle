@@ -27,6 +27,14 @@
         "description": "A small silver plate with no visible fastener or screw to secure it to the bench reads to be an acknowledgement to a family. There are some scratches on the plate but only noticeable in some angles.",
         "id": "PL-001-default-0"
       }
+    ],
+    "PH-001": [
+      {
+        "title": "Phone",
+        "photo": "/assets/examples/phone-example-1.jpg",
+        "description": "This is a Code Blue emergency (Blufone) phones, the technician does not check if the dial tone is working. Checking the base, the post stays in place and does not move.",
+        "id": "PH-001-default-0"
+      }
     ]
   },
   "engineered": {
