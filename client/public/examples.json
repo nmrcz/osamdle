@@ -117,6 +117,32 @@
         "description": "A monolithic concrete sidewalk and rolled curb that is poured together as a single continuous piece directly beside the roadway, separating the grass boulevard and residential driveway from the asphalt street. The concrete panels and joint seams are smooth, level, and in good condition with no visible cracking, chipping, spalling, or vertical trip hazards observed.",
         "id": "TR-001-default-1"
       }
+    ],
+    "DR-001": [
+      {
+        "title": "Deck",
+        "photo": "/assets/examples/DR-001-custom-1797345012393.png",
+        "description": "A floating wooden deck located along the water in the River Valley at Rundle. The wooden decking planks and surrounding framing are in good condition with no major wear, splitting, or loose boards observed.",
+        "id": "DR-001-default-0"
+      },
+      {
+        "title": "View Point",
+        "photo": "/assets/examples/deskRaisedPlatforms-example-2.jpg",
+        "description": "A wooden viewpoint deck overlooking the pond at Mill Woods Golf Course enclosed by a black metal railing. The wooden deck planks show low wearing with minor splitting and early rotting, while the metal railing has minor surface rusting.",
+        "id": "DR-001-default-1"
+      },
+      {
+        "title": "Dock",
+        "photo": "/assets/examples/deskRaisedPlatforms-example-3.jpg",
+        "description": "A wooden dock extending out over the water with a black metal railing along the sides and end. The wooden deck boards show minor splitting and localized rotting from moisture exposure, and the metal railing shows minor rusting.",
+        "id": "DR-001-default-2"
+      },
+      {
+        "title": "Boat Launch",
+        "photo": "/assets/examples/deskRaisedPlatforms-example-4.jpg",
+        "description": "A timber boat launch and trail access structure leading down to a dock in Chappelle. The wood planks show minor splitting and rotting, with a few weeds encroaching along the edges and joints.",
+        "id": "DR-001-default-3"
+      }
     ]
   }
 }
