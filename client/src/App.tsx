@@ -286,13 +286,13 @@ const demoAssets: Asset[] = [
     coordinates: '53.631103°N 113.555279°W',
     examplePhoto: '/assets/examples/fireFixture-example-1.jpg',
     description:
-      "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seemed like it&rsquo;s in good condition.",
+      "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seems like it's in good condition.",
     examples: [
       {
         title: "Fire Pit Bowl",
         photo: "/assets/examples/fireFixture-example-1.jpg",
         description:
-          "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seemed like it&rsquo;s in good condition.",
+          "A large circular metal bowl with a metal grate on top used for large fires has some rust and weathering damage - expected for something like this. It seemes like it's in good condition.",
       },
       {
         title: "Picnic Stove",
@@ -3671,11 +3671,6 @@ function App() {
                         </span>
                       )}
                     </div>
-                    <p className="image-caption">
-                      {activeEngineeredPhotoUrl
-                        ? `${selectedEngineeredAsset.name}${activeEngineeredExample?.title ? ` (${activeEngineeredExample.title})` : ''} · Click photo to enlarge & inspect`
-                        : `${selectedEngineeredAsset.name} · illustrative preview`}
-                    </p>
 
                     {activeEngineeredDescription && (
                       <div className="asset-inspection-note">
@@ -3826,11 +3821,6 @@ function App() {
                     </span>
                   )}
                 </div>
-                <p className="image-caption">
-                  {activePhotoUrl
-                    ? `${selectedAsset.name}${activeExample?.title ? ` (${activeExample.title})` : ''} · Click photo to enlarge & inspect`
-                    : `${selectedAsset.name} · illustrative preview`}
-                </p>
 
                 {activeDescription && (
                   <div className="asset-inspection-note">
