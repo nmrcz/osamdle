@@ -249,6 +249,14 @@
         "description": "A concrete curb access ramp providing a smooth transition between the sidewalk and roadway. The concrete surface and flared sides are in good condition with no cracking, chipping, or vertical trip hazards observed.",
         "id": "PD-001-default-3"
       }
+    ],
+    "OS-001": [
+      {
+        "title": "Picnic Shelter",
+        "photo": "/assets/examples/OS-001-custom-1797350434780.jpg",
+        "description": "Covered and open-air park structures located within open spaces. As open space structures, the technician verifies and updates the geometry and primary attributes without assessing condition distresses.",
+        "id": "OS-001-default-0"
+      }
     ]
   }
 }
