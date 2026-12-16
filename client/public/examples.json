@@ -2,12 +2,6 @@
   "amenity": {
     "HY-001": [
       {
-        "id": "custom-1797021475998",
-        "title": "Lake 2",
-        "photo": "/assets/examples/HY-001-custom-1797021475998.jpg",
-        "description": "A nice lake with a great view!"
-      },
-      {
         "id": "custom-1797021008224",
         "title": "Lake",
         "photo": "/assets/examples/HY-001-custom-1797021008224.jpg",
